@@ -1,0 +1,24 @@
+label budget: how far each paradigm gets as labels are removed
+dataset          iris, 150 rows, 4 features, 3 classes
+protocol         30 split seeds, 112 training / 38 held-out rows per seed
+labelled rows    drawn only from the 112 training rows, shared by the supervised and semi-supervised runs
+
+labelled   supervised accuracy     semi-supervised accuracy   baseline
+rows       mean      sd            mean      sd               mean
+       5   0.7491   0.1620        0.8596   0.0650          0.3351
+      10   0.8447   0.0739        0.8904   0.0553          0.3158
+      15   0.8754   0.0715        0.9114   0.0505          0.3307
+      25   0.8991   0.0738        0.9132   0.0540          0.3158
+      40   0.9342   0.0462        0.9167   0.0626          0.3158
+      60   0.9456   0.0408        0.9430   0.0415          0.3307
+      84   0.9553   0.0302        0.9421   0.0355          0.3307
+     112   0.9509   0.0307        0.9456   0.0345          0.3158
+
+15-labelled paired comparison, supervised minus semi-supervised: mean -0.0360, sd 0.0777, supervised ahead on 9 of 30 seeds
+
+k-means, no labels at any point
+held-out ARI       mean 0.5936   sd 0.0794   min 0.4497   max 0.7827
+in-sample ARI      mean 0.6256   sd 0.0405
+note               ARI and accuracy are different scales; the table above does not compare them
+
+wrote label_budget.json
