@@ -1,0 +1,32 @@
+uv version: uv 0.9.5
+removed any previous environment
+Using CPython 3.12.3 interpreter at: /usr/bin/python3
+Creating virtual environment at: work/.venv-uv-cold
+Activate with: source work/.venv-uv-cold/bin/activate
+Using Python 3.12.3 environment at: work/.venv-uv-cold
+Resolved 7 packages in 1.91s
+Downloading numpy (15.0MiB)
+Downloading scikit-learn (8.7MiB)
+Downloading scipy (33.7MiB)
+ Downloading scikit-learn
+ Downloading numpy
+ Downloading scipy
+Prepared 7 packages in 5.15s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 7 packages in 6.35s
+ + cloudpickle==3.1.3
+ + joblib==1.6.0
+ + narwhals==2.29.0
+ + numpy==2.5.5
+ + scikit-learn==1.9.1
+ + scipy==1.18.1
+ + threadpoolctl==3.8.0
+elapsed_ms 13834
+python        3.12.3 (CPython)
+platform      Linux 5.15.146.1-microsoft-standard-WSL2 (x86_64)
+numpy         2.5.5
+scikit-learn  1.9.1
+pin check     all packages match requirements.txt
+first model   iris accuracy 0.9737 on 38 held-out rows
