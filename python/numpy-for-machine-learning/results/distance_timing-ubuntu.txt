@@ -1,0 +1,9 @@
+distance matrix: 600 x 400 points, 16 features, float64
+machine: 3,840,000 squared differences per run, 5 timed runs after one warm-up
+
+implementation     median ms   min      max      speedup
+python loops         1190.30   1168.16  1221.32     1.0x
+numpy broadcast        15.86     14.69    44.83    75.0x
+numpy matmul            0.93      0.92    95.47   1280.8x
+
+wrote distance_timing.json
