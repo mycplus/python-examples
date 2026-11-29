@@ -1,0 +1,37 @@
+name: python-machine-learning-setup
+
+on:
+  push:
+    paths: ['python/python-machine-learning-setup/**', '.github/workflows/python-machine-learning-setup.yml']
+  pull_request:
+    paths: ['python/python-machine-learning-setup/**', '.github/workflows/python-machine-learning-setup.yml']
+
+defaults:
+  run:
+    working-directory: python/python-machine-learning-setup
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: python/python-machine-learning-setup/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Check output matches, after the platform lines
+        run: |
+          python check_env.py | tail -n +3 | diff --strip-trailing-cr - tests/expected/check_env-tail.txt

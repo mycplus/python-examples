@@ -1,0 +1,6 @@
+python        3.12.3 (CPython)
+platform      Linux 5.15.146.1-microsoft-standard-WSL2 (x86_64)
+numpy         2.5.5
+scikit-learn  1.9.1
+pin check     all packages match requirements.txt
+first model   iris accuracy 0.9737 on 38 held-out rows
