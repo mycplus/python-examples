@@ -1,0 +1,9 @@
+input          reference (120, 4), queries (30, 4), dtype float64
+correct        column means 1.68e-15 max, row means 1.84e+00 max
+buggy          column means 2.39e+00 max, row means 7.77e-16 max
+same shape     True
+same values    False
+
+nearest neighbour of 30 unseen points
+matches        12 of 30
+differ         18 of 30
