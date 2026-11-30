@@ -1,0 +1,44 @@
+name: queue
+
+on:
+  push:
+    paths: ['data-structures/queue/**', '.github/workflows/queue.yml']
+  pull_request:
+    paths: ['data-structures/queue/**', '.github/workflows/queue.yml']
+
+defaults:
+  run:
+    working-directory: data-structures/queue
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Lint and type-check
+        shell: bash
+        run: |
+          # Pinned: new ruff releases can enable new default rules.
+          python -m pip install --quiet "ruff==0.16.9" "mypy==2.3.1"
+          ruff check .
+          mypy --strict queues.py array_queue_demo.py linked_queue_demo.py deque_demo.py tests/test_queues.py
+      - name: Unit tests
+        shell: bash
+        run: python -m unittest discover -s tests -v
+      - name: array_queue demo prints the article's output
+        shell: bash
+        run: python array_queue_demo.py | diff --strip-trailing-cr - tests/expected/array_queue.txt
+      - name: linked_queue demo prints the article's output
+        shell: bash
+        run: python linked_queue_demo.py | diff --strip-trailing-cr - tests/expected/linked_queue.txt
+      - name: deque demo prints the article's output
+        shell: bash
+        run: python deque_demo.py | diff --strip-trailing-cr - tests/expected/deque_demo.txt

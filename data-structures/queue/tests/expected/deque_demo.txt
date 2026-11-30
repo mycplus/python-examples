@@ -1,0 +1,5 @@
+deque
+push_front 2, push_back 3 -> front 2, back 3, size 2
+push_front 1, push_back 4 -> front 1, back 4, size 4
+pop_front -> 1, pop_back -> 4, size 2
+sliding window max, k = 3: 3 3 5 5 6 7
