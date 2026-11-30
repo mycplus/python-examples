@@ -15,7 +15,7 @@ Companion code for [K-Means Clustering and K-Means++: Algorithm, Python and C++]
 | `choose_k.py` | Inertia and silhouette for k = 2 to 8 on the wine data, and the cost of not scaling |
 | `tie_check.py` | How often this code and scikit-learn disagree from the same start on integer data |
 | `benchmark.py` | Time for one Lloyd run: plain Python, this NumPy code and scikit-learn, one thread |
-| `mutations.py` | Re-applies 12 plausible bugs to a copy of the code and checks the tests catch each (about 1 minute) |
+| `mutations.py` | Re-applies 13 plausible bugs to a copy of the code and checks the tests catch each (about 1 minute) |
 | `tests/` | `unittest` tests and the expected output of three programs |
 | `results/` | Outputs captured for the article, plus the data behind its figures |
 
@@ -45,8 +45,8 @@ On Windows, `.\run_all.ps1` runs the same checks and writes `results-windows.md`
 
 - Runs on Python 3.13, 3.14 and 3.15, on Linux and Windows, with the pinned versions in `requirements.txt`.
 - `ruff check`, `ruff format --check` and `mypy --strict` report nothing.
-- 21 tests: the worked example, identical labels, centres, inertia and iteration count to scikit-learn from the same start, inertia that never rises, the converged fixed point, the stopping rule under a change of units, the empty-cluster rule, k-means++ sampling odds, restarts, determinism and input validation.
+- 22 tests: the worked example, identical labels, centres, inertia and iteration count to scikit-learn from the same start, inertia that never rises, the converged fixed point, the stopping rule under a change of units, the empty-cluster rule (including a donor that must not be emptied), k-means++ sampling odds, restarts, determinism and input validation.
 - `worked_example.py`, `lloyd_report.py` and `sklearn_example.py` print exactly the output shown in the article.
-- `mutations.py` (Linux, Python 3.15): all 12 deliberate bugs make a test fail.
+- `mutations.py` (Linux, Python 3.15): all 13 deliberate bugs make a test fail.
 
 Not checked in CI: `benchmark.py`, whose timings depend on the machine, and the two experiments, which take a few minutes.

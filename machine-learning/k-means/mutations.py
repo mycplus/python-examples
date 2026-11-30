@@ -59,8 +59,14 @@ MUTANTS = [
     (
         "relocated row stays in its old cluster",
         "kmeans.py",
-        "        sums[labels[row]] -= X[row]\n        counts[labels[row]] -= 1\n",
+        "        sums[donor] -= X[row]\n        counts[donor] -= 1\n",
         "",
+    ),
+    (
+        "relocation empties a one-member cluster",
+        "kmeans.py",
+        "        while counts[owner[far[position]]] <= 1:\n",
+        "        while counts[owner[far[position]]] < 1:\n",
     ),
     (
         "tolerance not scaled by the data's variance",
