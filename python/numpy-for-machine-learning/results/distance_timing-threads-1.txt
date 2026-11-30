@@ -1,0 +1,10 @@
+# Same machine, OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+distance matrix: 600 x 400 points, 16 features, float64
+machine: 3,840,000 squared differences per run, 5 timed runs after one warm-up
+
+implementation     median ms   min      max      speedup
+python loops         1143.01   1141.48  1168.09     1.0x
+numpy broadcast        17.52     17.36    21.61    65.2x
+numpy matmul            1.02      1.01     3.71   1117.3x
+
+wrote distance_timing.json

@@ -1,0 +1,10 @@
+# Ubuntu 22.04 VM, 2 vCPUs, Python 3.14.10, NumPy 2.5.5 (scipy-openblas 0.3.34), BLAS threads at default
+distance matrix: 600 x 400 points, 16 features, float64
+machine: 3,840,000 squared differences per run, 5 timed runs after one warm-up
+
+implementation     median ms   min      max      speedup
+python loops         1169.05   1148.31  1179.13     1.0x
+numpy broadcast        17.35     17.12    24.56    67.4x
+numpy matmul            0.88      0.85     3.49   1332.1x
+
+wrote distance_timing.json

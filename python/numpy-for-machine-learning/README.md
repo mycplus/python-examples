@@ -7,7 +7,7 @@ Companion code for [NumPy for Machine Learning: Arrays, Broadcasting and Vectori
 | `distance_matrix.py` | The same pairwise distances in Python loops, a broadcast expression and a matrix product; warm-up, five timed runs, median and range written to JSON |
 | `broadcasting_bug.py` | Correct column centring against a row-centring mistake that keeps the shape and changes neighbour answers |
 | `tests/` | Eleven tests for agreement between implementations, the cancellation clip, generator reproducibility, the timing helper and the bug's effects |
-| `results/` | Captures and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | Captures and JSON from Windows 11 and Ubuntu 24.04.5, plus `distance_timing-threads-default.txt` and `distance_timing-threads-1.txt`: the same benchmark on a 2-vCPU Ubuntu 22.04 machine with BLAS threads at the default and pinned to one (`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`) |
 
 ## Method
 
