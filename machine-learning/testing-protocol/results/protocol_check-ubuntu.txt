@@ -12,7 +12,9 @@ splits where the model scored 1.0000        2 of 50
 
 paired difference model - baseline   mean 0.3484  sd 0.0114
 standard error of that difference    0.0016
-smallest difference worth reporting  0.0032 (two standard errors)
+two standard errors                  0.0032 (smallest gap this design can resolve, not a test)
+corrected standard error             0.0068 (Nadeau-Bengio, factor 1/50 + 143/426)
+effective number of independent splits  2.8 of 50
 splits where the model beats the baseline   50 of 50
 training rows shared by two splits   318.9 of 569 (56.1%) on average
 
@@ -22,9 +24,9 @@ lowest-scoring split:  0   0.9580  (-1.97 points from the mean)
 gap between the highest and lowest split     4.20 points
 
 agreement between the from-scratch fit and scikit-learn, split 0
-max prediction gap        2.554e-15  (relative 1.883e-15)
-max coefficient gap       4.774e-15  (relative 4.759e-15)
-tolerance used in this series   1e-10 relative for fitted weights
+max prediction gap        2.554e-15  (relative 4.433e-12)
+max coefficient gap       4.774e-15  (worst element-wise relative 1.303e-13, worst compactness, coefficient 0.0056)
+tolerance used in this series   1e-10 relative, element-wise, absolute floor 1e-08
 verdict                         within tolerance
 
 wrote split_scores.json
