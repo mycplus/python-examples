@@ -26,6 +26,14 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: python/python-machine-learning-setup/requirements-dev.txt
+      - name: Create the project environment
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          $bin = if ($IsWindows) { ".venv/Scripts" } else { ".venv/bin" }
+          (Resolve-Path $bin).Path | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Confirm the environment is active
+        run: python -c "import sys; assert sys.prefix != sys.base_prefix, sys.prefix; print(sys.prefix)"
       - name: Install pinned dependencies
         run: python -m pip install --quiet -r requirements-dev.txt
       - name: Lint
