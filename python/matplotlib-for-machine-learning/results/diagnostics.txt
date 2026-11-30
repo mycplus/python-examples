@@ -1,0 +1,33 @@
+data              breast cancer, 426 training and 143 test rows
+model             StandardScaler and logistic regression
+accuracy          0.9580
+brier score       0.0267
+
+learning curve    training rows, training accuracy, validation accuracy
+                    45   0.9867   0.8734
+                   127   0.9811   0.9473
+                   209   0.9876   0.9666
+                   291   0.9842   0.9666
+                   373   0.9855   0.9772
+                   455   0.9881   0.9789
+gap at full size  0.92 accuracy points
+
+confusion matrix  [[50, 3], [3, 87]]
+errors            3 false positives, 3 false negatives
+
+roc auc           0.9952
+average precision 0.9971
+
+calibration       predicted, observed
+                  0.0000   0.0000
+                  0.0004   0.0000
+                  0.1683   0.1667
+                  0.8712   0.8889
+                  0.9864   1.0000
+                  0.9972   1.0000
+                  0.9996   1.0000
+                  1.0000   1.0000
+
+residuals         mean -3.721, median absolute 40.469, max absolute 162.442
+
+wrote diagnostics.json and five figures
