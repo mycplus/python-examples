@@ -106,6 +106,13 @@ class TestLeakage(unittest.TestCase):
         after = leaky_site_encoding(frame).loc[0, "site_mean"]
         self.assertNotAlmostEqual(float(before), float(after), places=6)
 
+    def test_leaky_rows_follow_record_id(self) -> None:
+        """split() resets the index, so the leaky column must be joined by record_id."""
+        encoded = leaky_site_encoding(self.frame).set_index("record_id")
+        rows = encoded.loc[self.train["record_id"]]
+        self.assertEqual(list(rows["site"].astype(str)), list(self.train["site"].astype(str)))
+        self.assertEqual(list(rows["target"]), list(self.train["target"]))
+
     def test_correct_pipeline_fits_and_predicts(self) -> None:
         model = correct_pipeline(["site"]).fit(self.train[["site"]], self.train["target"])
         probabilities = model.predict_proba(self.test[["site"]])[:, 1]

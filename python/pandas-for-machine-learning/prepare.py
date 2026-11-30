@@ -69,3 +69,23 @@ def leaky_site_encoding(frame: pd.DataFrame) -> pd.DataFrame:
     out = frame.copy()
     out["site_mean"] = out["site"].map(means).astype(float)
     return out
+
+
+def leaky_pipeline() -> Pipeline:
+    """The same numeric preparation and model as the correct pipeline, with the
+    site replaced by the leaked ``site_mean`` column, so only the leak differs."""
+    numeric_pipe = Pipeline(
+        [("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]
+    )
+    return Pipeline(
+        [
+            (
+                "prepare",
+                ColumnTransformer(
+                    [("numeric", numeric_pipe, NUMERIC), ("site", "passthrough", ["site_mean"])],
+                    remainder="drop",
+                ),
+            ),
+            ("model", LogisticRegression(max_iter=1000)),
+        ]
+    )

@@ -20,6 +20,7 @@ from prepare import (
     NUMERIC,
     clean,
     correct_pipeline,
+    leaky_pipeline,
     leaky_site_encoding,
     read_raw,
     split,
@@ -47,9 +48,11 @@ def main() -> None:
             float(roc_auc_score(test["target"], model.predict_proba(test[["site"]])[:, 1]))
         )
 
-        encoded = leaky_site_encoding(frame)
-        train_leaky = encoded.loc[train.index]
-        test_leaky = encoded.loc[test.index]
+        # split() resets the index, so join the leaky column back by record_id,
+        # not by index label: train.index is always 0..425 after the reset.
+        encoded = leaky_site_encoding(frame).set_index("record_id")
+        train_leaky = encoded.loc[train["record_id"]]
+        test_leaky = encoded.loc[test["record_id"]]
         buggy = LogisticRegression(max_iter=1000).fit(
             train_leaky[["site_mean"]], train_leaky["target"]
         )
@@ -84,20 +87,24 @@ def main() -> None:
             float(accuracy_score(test["target"], model.predict(test[features])))
         )
 
-        encoded = leaky_site_encoding(frame)
-        numeric_train = train[NUMERIC].fillna(train[NUMERIC].median())
-        numeric_test = test[NUMERIC].fillna(train[NUMERIC].median())
-        matrix_train = np.column_stack([numeric_train.to_numpy(), encoded.loc[train.index, "site_mean"]])
-        matrix_test = np.column_stack([numeric_test.to_numpy(), encoded.loc[test.index, "site_mean"]])
-        buggy = LogisticRegression(max_iter=2000).fit(matrix_train, train["target"])
-        full_leaky.append(float(accuracy_score(test["target"], buggy.predict(matrix_test))))
+        encoded = leaky_site_encoding(frame).set_index("record_id")
+        leaky_train = train[NUMERIC].assign(
+            site_mean=encoded.loc[train["record_id"], "site_mean"].to_numpy()
+        )
+        leaky_test = test[NUMERIC].assign(
+            site_mean=encoded.loc[test["record_id"], "site_mean"].to_numpy()
+        )
+        buggy = leaky_pipeline().fit(leaky_train, train["target"])
+        full_leaky.append(float(accuracy_score(test["target"], buggy.predict(leaky_test))))
 
     print(f"all six measurements plus site, {SEEDS} seeds, accuracy on the test rows")
     print(f"correct pipeline   mean {statistics.mean(full_correct):.4f}  "
           f"sd {statistics.stdev(full_correct):.4f}")
     print(f"encoding before split   mean {statistics.mean(full_leaky):.4f}  "
           f"sd {statistics.stdev(full_leaky):.4f}")
-    print(f"difference         {statistics.mean(full_leaky) - statistics.mean(full_correct):+.4f}")
+    print(f"difference         {statistics.mean(full_leaky) - statistics.mean(full_correct):+.4f}, "
+          f"higher in {sum(b > a for a, b in zip(full_correct, full_leaky))}, "
+          f"lower in {sum(b < a for a, b in zip(full_correct, full_leaky))} of {SEEDS} seeds")
 
     RESULTS.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -111,6 +118,13 @@ def main() -> None:
             "inflation": float((leaky_array - correct_array).mean()),
         },
         "full": {"correct": full_correct, "leaky": full_leaky},
+        "full_summary": {
+            "correct_mean": statistics.mean(full_correct),
+            "correct_sd": statistics.stdev(full_correct),
+            "leaky_mean": statistics.mean(full_leaky),
+            "leaky_sd": statistics.stdev(full_leaky),
+            "difference": statistics.mean(full_leaky) - statistics.mean(full_correct),
+        },
     }
     (RESULTS / "leakage.json").write_text(json.dumps(payload, indent=2) + "\n")
     print()
