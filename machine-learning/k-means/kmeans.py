@@ -43,17 +43,26 @@ def update_centers(
     X: FloatArray, labels: IntArray, centers: FloatArray, d2_min: FloatArray
 ) -> FloatArray:
     """Mean of each cluster. An empty cluster takes the row farthest from its
-    centre, and that row leaves the cluster it was assigned to."""
+    centre, and that row leaves the cluster it was assigned to. A row is only
+    taken from a cluster that keeps at least one other member, so a donation
+    never empties a cluster and every cluster ends with at least one row."""
     k = len(centers)
     counts = np.bincount(labels, minlength=k)
     sums = np.zeros_like(centers)
     np.add.at(sums, labels, X)
+    owner = labels.copy()
     far = np.argsort(-d2_min, kind="stable")
-    for taken, j in enumerate(np.flatnonzero(counts == 0)):
-        row = far[taken]
-        sums[labels[row]] -= X[row]
-        counts[labels[row]] -= 1
+    position = 0
+    for j in np.flatnonzero(counts == 0):
+        while counts[owner[far[position]]] <= 1:
+            position += 1  # taking this row would empty its cluster
+        row = far[position]
+        position += 1
+        donor = owner[row]
+        sums[donor] -= X[row]
+        counts[donor] -= 1
         sums[j], counts[j] = X[row], 1
+        owner[row] = j
     return sums / np.maximum(counts, 1)[:, None]
 
 

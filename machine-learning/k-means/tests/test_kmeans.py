@@ -24,6 +24,7 @@ from kmeans import (
     lloyd,
     random_init,
     squared_distances,
+    update_centers,
 )
 from worked_example import POINTS
 
@@ -133,6 +134,20 @@ class LloydProperties(unittest.TestCase):
         fit = lloyd(X, start, max_iter=1)
         assert_allclose(fit.centers[:, 0], [1.0, 10.0])
         self.assertEqual(len(set(fit.labels.tolist())), 2)
+
+    def test_relocation_never_empties_the_donor(self) -> None:
+        # Two empty clusters; the second-farthest row is the only member of
+        # its cluster, so it must be skipped rather than moved.
+        X = np.array([[0.0], [1.0], [100.0]])
+        start = np.array([[0.0], [0.0], [50.0]])
+        labels = np.array([0, 0, 2])
+        d2_min = np.array([0.0, 1.0, 2500.0])
+        centers = update_centers(X, labels, start, d2_min)
+        self.assertEqual(sorted(centers[:, 0].tolist()), [0.0, 1.0, 100.0])
+        fit = lloyd(X, start, max_iter=1)
+        self.assertEqual(len(set(fit.labels.tolist())), 3)
+        for centre in fit.centers[:, 0]:
+            self.assertIn(centre, X[:, 0])
 
     def test_duplicate_rows(self) -> None:
         X = np.repeat(np.array([[0.0, 0.0], [5.0, 5.0], [9.0, 0.0]]), 4, axis=0)
