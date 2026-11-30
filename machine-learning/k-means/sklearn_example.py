@@ -2,13 +2,18 @@
 groups, and assign the held-out wines to the nearest centre."""
 
 from sklearn.cluster import KMeans
+from sklearn.datasets import load_wine
 from sklearn.metrics import adjusted_rand_score
+from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from data import wine_split
-
-X_train, X_test, _, y_test = wine_split()[:4]
+# 178 wines from three cultivars, 13 chemical features: 133 train, 45 test.
+# The same split as wine_split() in data.py.
+wine = load_wine()
+X_train, X_test, _, y_test = train_test_split(
+    wine.data, wine.target, test_size=0.25, random_state=42, stratify=wine.target
+)
 
 model = make_pipeline(StandardScaler(), KMeans(n_clusters=3, n_init=10, random_state=0))
 model.fit(X_train)
