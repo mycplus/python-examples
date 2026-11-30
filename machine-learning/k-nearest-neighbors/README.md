@@ -39,7 +39,7 @@ On Windows, `.\run_all.ps1` runs the same checks and writes `results-windows.md`
 
 - Runs on Python 3.13, 3.14 and 3.15, on Linux and Windows, with the pinned versions in `requirements.txt`.
 - `ruff check`, `ruff format --check` and `mypy --strict` report nothing.
-- 20 tests: distances against SciPy, the worked example, neighbor order and tie rules, distance-weighted votes, identical predictions, probabilities, neighbors and distances to scikit-learn on the wine data, standardization on training rows only, the committed CSV, the splitmix64 stream and a checksum shared with the C++ tests, and input validation.
+- 21 tests: distances against SciPy, the worked example, neighbor order and tie rules, distance-weighted votes, identical predictions, probabilities, neighbors and distances to scikit-learn on the wine data, standardization on training rows only and its rejection of a constant column (the same error the C++ version raises), the committed CSV, the splitmix64 stream and a checksum shared with the C++ tests, and input validation.
 - `worked_example.py`, `wine_knn.py` and `wine_experiment.py` print exactly the output shown in the article.
 - `mutations.py` (Linux, Python 3.15): all 16 deliberate bugs make a test fail.
 

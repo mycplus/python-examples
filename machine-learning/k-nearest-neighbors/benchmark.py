@@ -64,7 +64,10 @@ with threadpool_limits(limits=1):
         (tree.predict(Q) == pred).all(),
         pure_python(Q[:50].tolist()) == pred[:50].tolist(),
     ]
-    print(f"scikit-learn brute, k-d tree and pure Python agree: {all(agree)}")
+    print(
+        "scikit-learn brute and k-d tree on all 1,000 queries, "
+        f"pure Python on the first 50, agree: {all(agree)}"
+    )
 
     sample = Q[:20].tolist()
     timings = {
