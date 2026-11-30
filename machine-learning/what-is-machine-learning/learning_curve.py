@@ -1,7 +1,9 @@
 """Does more training data help? Measure it instead of assuming it.
 
 For each training fraction, fit the same pipeline on that many training rows and
-score it on the held-out rows, repeated over 20 split seeds. Writes
+score it on the held-out rows, repeated over 20 split seeds. The majority-class
+baseline is refitted on the same training rows at every size, because with very
+few rows a class tie can change which class it predicts. Writes
 results/learning_curve.json for the figure and prints a table.
 """
 
@@ -29,6 +31,7 @@ def main() -> None:
     rows = []
     for fraction in FRACTIONS:
         scores: list[float] = []
+        baselines: list[float] = []
         for seed in range(REPEATS):
             X_train, X_test, y_train, y_test = train_test_split(
                 iris.data, iris.target, test_size=0.25, random_state=seed, stratify=iris.target
@@ -39,6 +42,8 @@ def main() -> None:
                 StandardScaler(), LogisticRegression(max_iter=1000)
             ).fit(X_train[subset], y_train[subset])
             scores.append(float(accuracy_score(y_test, model.predict(X_test))))
+            dumb = DummyClassifier(strategy="most_frequent").fit(X_train[subset], y_train[subset])
+            baselines.append(float(accuracy_score(y_test, dumb.predict(X_test))))
         values = np.asarray(scores)
         rows.append(
             {
@@ -48,6 +53,7 @@ def main() -> None:
                 "sd": float(values.std(ddof=1)),
                 "min": float(values.min()),
                 "max": float(values.max()),
+                "baseline": float(np.mean(baselines)),
             }
         )
 
@@ -60,13 +66,13 @@ def main() -> None:
         baseline_scores.append(float(accuracy_score(y_test, dumb.predict(X_test))))
 
     print("learning curve: same pipeline, more training rows, 20 split seeds per row")
-    print(f"baseline accuracy over those {REPEATS} splits   "
+    print(f"baseline accuracy, full 112 rows, {REPEATS} splits   "
           f"mean {np.mean(baseline_scores):.4f}  sd {np.std(baseline_scores, ddof=1):.4f}")
     print()
-    print("training rows   fraction   mean accuracy   sd       min      max")
+    print("training rows   fraction   mean accuracy   sd       min      max      baseline")
     for row in rows:
         print(f"{row['training_rows']:>13}   {row['fraction']:>8.1f}   {row['mean']:>13.4f}   "
-              f"{row['sd']:.4f}   {row['min']:.4f}   {row['max']:.4f}")
+              f"{row['sd']:.4f}   {row['min']:.4f}   {row['max']:.4f}   {row['baseline']:.4f}")
 
     tail = [row for row in rows if row["fraction"] >= 0.5]
     plateau = sum(row["mean"] for row in tail) / len(tail)
