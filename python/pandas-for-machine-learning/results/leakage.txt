@@ -1,0 +1,16 @@
+clean rows       569
+unique sites     90
+rows per site    6.3
+missing texture  24
+
+site only, 20 split seeds, area under the ROC curve on the test rows
+correct pipeline   mean 0.5052  sd 0.0476  min 0.3870  max 0.5625
+encoding before split   mean 0.7137  sd 0.0000  min 0.7137  max 0.7137
+inflation          +0.2086 on average, higher in 20 of 20 seeds
+
+all six measurements plus site, 20 seeds, accuracy on the test rows
+correct pipeline   mean 0.9350  sd 0.0195
+encoding before split   mean 0.9122  sd 0.0190
+difference         -0.0227
+
+wrote leakage.json
