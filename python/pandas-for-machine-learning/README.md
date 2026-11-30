@@ -7,7 +7,7 @@ Companion code for [pandas for Machine Learning: Load, Clean and Split a Dataset
 | `build_dataset.py` | Generates `data/clinical_sites.csv`: breast cancer measurements, a random 90-site column with mixed casing, a numeric column stored as text with `?` for missing values, and five duplicated rows |
 | `prepare.py` | Reading, cleaning, the stratified split, the correct pipeline and the leaky encoding |
 | `leakage_experiment.py` | 20 split seeds, area under the ROC curve for the site column alone, then accuracy with the numeric features included |
-| `tests/` | 18 tests for row counts, dtypes, duplicates, case folding, split sizes, encoder bounds and the pipeline's handling of unseen categories |
+| `tests/` | 19 tests for row counts, dtypes, duplicates, case folding, split sizes, encoder bounds, the record_id join behind the leaky column and the pipeline's handling of unseen categories |
 | `results/` | Captures and JSON from Windows 11 and Ubuntu 24.04.5 |
 
 ## Data
@@ -16,7 +16,7 @@ Derived from the Breast Cancer Wisconsin (Diagnostic) table bundled with scikit-
 
 ## Method
 
-The site column is random by construction, so it carries no signal. Two versions are compared over 20 split seeds: the correct one fits `TargetEncoder` inside the split, the leaky one computes the site's mean target over the whole table before splitting. The gap is the leakage.
+The site column is random by construction, so it carries no signal. Two versions are compared over 20 split seeds: the correct one fits `TargetEncoder` inside the split, the leaky one computes the site's mean target over the whole table before splitting and joins it back to each split by `record_id` (the split resets the index, so joining by index label would pick the wrong rows). Both versions share the same numeric imputation, scaling and model, so the gap is the leakage.
 
 ## Run
 
@@ -31,5 +31,5 @@ python -m unittest discover -s tests -v
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows, with the pinned pandas, NumPy and scikit-learn versions.
 - `ruff check` is clean.
-- The 18 tests pass.
+- The 19 tests pass.
 - `build_dataset.py` prints the committed counts and regenerates the CSV byte for byte, so the data behind the article cannot drift silently.
