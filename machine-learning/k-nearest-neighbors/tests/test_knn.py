@@ -135,6 +135,11 @@ class Data(unittest.TestCase):
         assert_array_equal(np.bincount(y_train), [44, 53, 36])
         self.assertEqual(names[-1], "proline")
 
+    def test_standardize_rejects_a_constant_column(self) -> None:
+        A = np.array([[1.0, 5.0], [2.0, 5.0], [3.0, 5.0]])
+        with self.assertRaisesRegex(ValueError, "constant"):
+            standardize(A, A)
+
     def test_standardize_uses_training_rows_only(self) -> None:
         rng = np.random.default_rng(3)
         A, B = rng.normal(5, 3, size=(50, 4)), rng.normal(100, 9, size=(10, 4))

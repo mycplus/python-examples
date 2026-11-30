@@ -29,6 +29,9 @@ def standardize(
     """Scale every feature to mean 0 and standard deviation 1 on the training rows."""
     mean = X_train.mean(axis=0)
     std = X_train.std(axis=0)  # population standard deviation, as StandardScaler
+    if np.any(std == 0):
+        # Same rule as the C++ version: dividing by zero would give inf or NaN.
+        raise ValueError("a column is constant on the training rows")
     return (X_train - mean) / std, (X_test - mean) / std
 
 

@@ -1,6 +1,6 @@
 20,000 training rows, 1,000 queries, 8 features, k=5
 checksum of predictions: 502492; accuracy 0.889
-scikit-learn brute, k-d tree and pure Python agree: True
+scikit-learn brute and k-d tree on all 1,000 queries, pure Python on the first 50, agree: True
 
 microseconds per query (median of repeated runs), x86_64
 pure Python (20 queries)                  14708.3
