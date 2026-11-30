@@ -1,0 +1,5 @@
+rows 574, columns 9
+site values 187 as written, 90 after case folding
+rows per site after folding 6.4
+question marks 24, duplicated rows 5
+wrote clinical_sites.csv
