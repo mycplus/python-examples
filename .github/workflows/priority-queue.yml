@@ -1,0 +1,38 @@
+name: priority-queue
+
+on:
+  push:
+    paths: ['data-structures/priority-queue/**', '.github/workflows/priority-queue.yml']
+  pull_request:
+    paths: ['data-structures/priority-queue/**', '.github/workflows/priority-queue.yml']
+
+defaults:
+  run:
+    working-directory: data-structures/priority-queue
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Lint and type-check
+        shell: bash
+        run: |
+          # Pinned: new ruff releases can enable new default rules.
+          python -m pip install --quiet "ruff==0.16.9" "mypy==2.3.1"
+          ruff check .
+          mypy --strict heap.py heap_demo.py tests/test_heap.py
+      - name: Unit tests
+        shell: bash
+        run: python -m unittest discover -s tests -v
+      - name: ordered demo prints the article's output
+        shell: bash
+        run: python heap_demo.py | diff --strip-trailing-cr - tests/expected/ordered.txt
