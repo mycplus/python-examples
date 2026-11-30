@@ -1,0 +1,18 @@
+digits: 1,347 training rows, k=10, 100 seeds per method
+lowest training inertia found by any run: 865,067.4
+method             seed cost     inertia      std       worst within 1%  iters test ARI    std    min
+random             1,695,002     882,344   18,153     939,767       49%   17.4    0.591  0.044  0.460
+k-means++          1,663,689     883,265   17,654     939,118       49%   18.1    0.594  0.046  0.461
+sklearn plain      1,653,604     884,085   19,108     939,828       43%   18.3    0.586  0.053  0.401
+sklearn greedy     1,482,026     876,460   15,296     932,000       63%   16.4    0.611  0.046  0.455
+random x10                       865,774    1,472     871,508      100%   18.7    0.643  0.023  0.570
+
+blobs: 1,125 training rows, k=10, 100 seeds per method
+lowest training inertia found by any run: 10,946.2
+method             seed cost     inertia      std       worst within 1%  iters test ARI    std    min
+random               147,736      43,827   17,985      86,821        5%    9.3    0.764  0.110  0.485
+k-means++             41,460      19,080    9,364      49,888       50%    5.4    0.926  0.080  0.681
+sklearn plain         46,704      21,045    9,945      49,121       39%    6.4    0.913  0.074  0.751
+sklearn greedy        21,128      11,152    1,448      21,237       98%    2.1    0.997  0.019  0.866
+random x10                        19,238    7,478      35,200       40%    7.2    0.920  0.066  0.759
+

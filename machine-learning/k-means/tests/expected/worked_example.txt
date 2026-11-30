@@ -1,0 +1,14 @@
+start: c1 = A (1, 1), c2 = B (2, 1)
+step 1: c1 gets AC, c2 gets BDEF, inertia 40; new c1 (1, 1.5), c2 (3.75, 3)
+step 2: c1 gets ABC, c2 gets DEF, inertia 5.4375; new c1 (1.333, 1.333), c2 (4.333, 3.667)
+step 3: c1 gets ABC, c2 gets DEF, inertia 2.66667; new c1 (1.333, 1.333), c2 (4.333, 3.667)
+lloyd(): 3 iterations, final inertia 2.667
+
+k-means++ after choosing A first: D(x)^2 and the chance of becoming c2
+  A:    0  0.000
+  B:    1  0.017
+  C:    1  0.017
+  D:   13  0.224
+  E:   25  0.431
+  F:   18  0.310
+  chance that c2 lands in the D, E, F group: 0.966

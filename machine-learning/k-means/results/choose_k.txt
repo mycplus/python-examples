@@ -1,0 +1,14 @@
+wine, standardised, best of 10 k-means++ starts per k
+  k   inertia    drop  silhouette  held-out
+  2    1245.3               0.255     0.273
+  3     951.1     24%       0.288     0.270
+  4     872.5      8%       0.275     0.251
+  5     806.9      8%       0.255     0.235
+  6     772.1      4%       0.193     0.121
+  7     719.2      7%       0.157     0.113
+  8     682.6      5%       0.182     0.058
+
+k=3 against the cultivar labels (ARI on the 45 held-out wines)
+  standardised features: ARI 0.862
+  raw features:          ARI 0.332
+  in the raw data, proline carries 99.7% of the total variance
