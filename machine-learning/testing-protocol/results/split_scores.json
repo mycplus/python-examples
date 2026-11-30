@@ -124,13 +124,17 @@
     "mean": 0.3483916083916084,
     "sd": 0.011363169787657256,
     "standard_error": 0.0016069948825253094,
-    "two_standard_errors": 0.0032139897650506188
+    "two_standard_errors": 0.0032139897650506188,
+    "corrected_standard_error": 0.006776878153380479,
+    "effective_splits": 2.811510031678986
   },
   "mean_training_overlap": 318.94612244897957,
   "agreement": {
-    "prediction_gap": 4.3298697960381105e-15,
-    "prediction_relative": 3.1937237366331344e-15,
-    "weight_gap": 1.0658141036401503e-14,
-    "weight_relative": 1.0624328386301105e-14
+    "prediction_gap": 2.55351295663786e-15,
+    "prediction_relative": 4.432781160159845e-12,
+    "weight_gap": 4.773959005888173e-15,
+    "weight_relative": 1.3033498938990955e-13,
+    "worst_weight_feature": "worst compactness",
+    "worst_weight_value": 0.005643325382210143
   }
 }
