@@ -1,0 +1,48 @@
+name: k-means
+
+on:
+  push:
+    paths: ['machine-learning/k-means/**', '.github/workflows/k-means.yml']
+  pull_request:
+    paths: ['machine-learning/k-means/**', '.github/workflows/k-means.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/k-means
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.13', '3.14', '3.15']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/k-means/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint and type-check
+        run: |
+          ruff check .
+          ruff format --check .
+          mypy kmeans.py data.py worked_example.py lloyd_report.py sklearn_example.py init_experiment.py \
+              choose_k.py benchmark.py tie_check.py mutations.py tests/test_kmeans.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Programs print the article's output
+        run: |
+          for script in worked_example lloyd_report sklearn_example; do
+            python "$script.py" | diff --strip-trailing-cr - "tests/expected/$script.txt"
+          done
+      - name: Choosing k runs
+        run: python choose_k.py
+      - name: Deliberate mistakes are caught
+        if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.15'
+        run: python mutations.py

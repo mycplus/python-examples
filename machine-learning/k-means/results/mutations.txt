@@ -1,0 +1,14 @@
+caught  Manhattan distance instead of squared Euclidean
+caught  k-means++ weights by D, not D squared
+caught  k-means++ draws uniformly
+caught  k-means++ forgets earlier centres
+caught  random init samples with replacement
+caught  means divided by count + 1
+caught  empty cluster takes the nearest row
+caught  relocated row stays in its old cluster
+caught  tolerance not scaled by the data's variance
+caught  no final assignment after an early stop
+caught  n_init keeps the worst run
+caught  predict picks the farthest centre
+
+12 of 12 mutants caught

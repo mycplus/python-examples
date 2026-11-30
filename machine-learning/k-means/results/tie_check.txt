@@ -1,0 +1,4 @@
+digits training rows, 20 k-means++ starts shared by both implementations
+starts with an exact first-step tie: 16 of 20
+final labels differ: 5 of 20 (seeds [5, 9, 10, 17, 18])
+same labels, different iteration count: 2 (seeds [4, 7])

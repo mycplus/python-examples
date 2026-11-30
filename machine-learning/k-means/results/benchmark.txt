@@ -1,0 +1,4 @@
+Lloyd on 1347 rows x 64 features, k=10, one thread
+plain Python        21 iterations  median   2148.85 ms   102.326 ms/iter
+NumPy (kmeans.py)   21 iterations  median     69.62 ms     3.315 ms/iter
+scikit-learn        24 iterations  median      5.80 ms     0.241 ms/iter

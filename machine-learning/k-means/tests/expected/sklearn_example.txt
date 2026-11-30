@@ -1,0 +1,3 @@
+inertia 951.5 after 7 iterations
+cluster sizes [39, 46, 48]
+held-out ARI 0.862
