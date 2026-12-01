@@ -107,6 +107,7 @@ class OpenMap(Generic[K, V]):
         self._values: list[V | None] = [None] * _INITIAL_CAPACITY
         self._states: list[int] = [_EMPTY] * _INITIAL_CAPACITY
         self._live = 0
+        self._tombstones = 0
 
     def _locate(self, key: K) -> tuple[int, bool]:
         """Return (slot, found) for a key, probing at most capacity slots.
@@ -135,7 +136,7 @@ class OpenMap(Generic[K, V]):
         raise RuntimeError("hash table is full")
 
     def _resize(self, new_capacity: int) -> None:
-        """Double the slot array, reinserting every live entry without tombstones."""
+        """Rebuild at new_capacity, reinserting every live entry without tombstones."""
         old_keys = self._keys
         old_values = self._values
         old_states = self._states
@@ -153,6 +154,7 @@ class OpenMap(Generic[K, V]):
             self._keys[slot] = key
             self._values[slot] = value
             self._states[slot] = _OCCUPIED
+        self._tombstones = 0
 
     def put(self, key: K, value: V) -> None:
         """Insert a new key or overwrite the value of an existing one."""
@@ -160,9 +162,17 @@ class OpenMap(Generic[K, V]):
         if found:
             self._values[index] = value
             return
-        if _grow_needed(self._live, len(self._keys)):
-            self._resize(len(self._keys) * 2)
+        # Tombstones count toward the threshold too: double when the live
+        # entries need it, otherwise rebuild at the same size to drop them.
+        capacity = len(self._keys)
+        if _grow_needed(self._live, capacity):
+            self._resize(capacity * 2)
             index, _ = self._locate(key)
+        elif _grow_needed(self._live + self._tombstones, capacity):
+            self._resize(capacity)
+            index, _ = self._locate(key)
+        if self._states[index] == _TOMBSTONE:
+            self._tombstones -= 1  # the insert reuses the tombstone
         self._keys[index] = key
         self._values[index] = value
         self._states[index] = _OCCUPIED
@@ -184,6 +194,7 @@ class OpenMap(Generic[K, V]):
         self._values[index] = None
         self._states[index] = _TOMBSTONE
         self._live -= 1
+        self._tombstones += 1
         return True
 
     def contains(self, key: K) -> bool:
@@ -198,3 +209,7 @@ class OpenMap(Generic[K, V]):
     def capacity(self) -> int:
         """Return the number of slots."""
         return len(self._keys)
+
+    def tombstones(self) -> int:
+        """Return the number of tombstone slots."""
+        return self._tombstones
