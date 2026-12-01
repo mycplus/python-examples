@@ -11,7 +11,7 @@ and the demo scripts next to this file print the article's output:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Generic, TypeVar
+from typing import Generic, TypeVar, cast
 
 T = TypeVar("T")
 
@@ -23,51 +23,45 @@ class QueueUnderflowError(IndexError):
 class ArrayQueue(Generic[T]):
     """A growable circular array with a head index and a count.
 
-    The physical list is the storage.  ``head`` marks the oldest element and
-    ``count`` says how many slots hold live elements, so the queue is empty
-    exactly when the count is 0 and full exactly when the count reaches the
-    capacity.  The buffer doubles when a push finds it full.
+    ``head`` marks the oldest element and ``count`` says how many slots hold
+    live elements, so the queue is empty exactly when the count is 0 and full
+    exactly when the count reaches the capacity.  The buffer doubles when a
+    push finds it full.  Free slots hold None.
     """
 
     def __init__(self) -> None:
-        self._items: list[T] = []
+        self._items: list[T | None] = [None] * 8
         self._head = 0
         self._count = 0
-        self._capacity = 0
 
     def _grow(self) -> None:
         """Double the buffer and copy the live elements in FIFO order."""
-        old_capacity = self._capacity
-        copied: list[T] = []
+        old = self._items
+        grown: list[T | None] = [None] * (2 * len(old))
         for offset in range(self._count):
-            copied.append(self._items[(self._head + offset) % old_capacity])
-        self._items = copied
+            grown[offset] = old[(self._head + offset) % len(old)]
+        self._items = grown
         self._head = 0
-        self._capacity = old_capacity * 2 if old_capacity else 1
 
     def push(self, value: T) -> None:
-        if self._count == self._capacity:
+        if self._count == len(self._items):
             self._grow()
-        tail = (self._head + self._count) % self._capacity
-        if tail == len(self._items):
-            # The list has not wrapped yet, so the tail is its end.
-            self._items.append(value)
-        else:
-            self._items[tail] = value
+        self._items[(self._head + self._count) % len(self._items)] = value
         self._count += 1
 
     def pop(self) -> T:
         if self._count == 0:
             raise QueueUnderflowError("pop from an empty queue")
         value = self._items[self._head]
-        self._head = (self._head + 1) % self._capacity
+        self._items[self._head] = None  # release the reference
+        self._head = (self._head + 1) % len(self._items)
         self._count -= 1
-        return value
+        return cast(T, value)
 
     def front(self) -> T:
         if self._count == 0:
             raise QueueUnderflowError("front of an empty queue")
-        return self._items[self._head]
+        return cast(T, self._items[self._head])
 
     def is_empty(self) -> bool:
         return self._count == 0
@@ -80,27 +74,21 @@ class RingQueue(Generic[T]):
     """A fixed-capacity circular array; push returns False when it is full.
 
     Capacity counts slots, not one less: a ring of capacity 8 holds 8 values.
-    The physical list grows as the first pushes arrive and then stays at
-    capacity length, while head and count move around the ring.
+    Free slots hold None, and pop clears the slot it empties so the ring does
+    not keep popped objects alive.
     """
 
     def __init__(self, capacity: int) -> None:
         if capacity <= 0:
             raise ValueError("ring capacity must be positive")
-        self._items: list[T] = []
+        self._items: list[T | None] = [None] * capacity
         self._head = 0
         self._count = 0
-        self._capacity = capacity
 
     def push(self, value: T) -> bool:
-        if self._count == self._capacity:
+        if self._count == len(self._items):
             return False
-        tail = (self._head + self._count) % self._capacity
-        if tail == len(self._items):
-            # The list has not wrapped yet, so the tail is its end.
-            self._items.append(value)
-        else:
-            self._items[tail] = value
+        self._items[(self._head + self._count) % len(self._items)] = value
         self._count += 1
         return True
 
@@ -108,20 +96,21 @@ class RingQueue(Generic[T]):
         if self._count == 0:
             raise QueueUnderflowError("pop from an empty queue")
         value = self._items[self._head]
-        self._head = (self._head + 1) % self._capacity
+        self._items[self._head] = None  # release the reference
+        self._head = (self._head + 1) % len(self._items)
         self._count -= 1
-        return value
+        return cast(T, value)
 
     def front(self) -> T:
         if self._count == 0:
             raise QueueUnderflowError("front of an empty queue")
-        return self._items[self._head]
+        return cast(T, self._items[self._head])
 
     def is_empty(self) -> bool:
         return self._count == 0
 
     def full(self) -> bool:
-        return self._count == self._capacity
+        return self._count == len(self._items)
 
     def __len__(self) -> int:
         return self._count
