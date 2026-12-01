@@ -1,10 +1,12 @@
 """Run from the example directory:  python3 -m unittest discover -s tests"""
 from __future__ import annotations
 
+import gc
 import io
 import pathlib
 import random
 import unittest
+import weakref
 from collections import deque
 from collections.abc import Callable
 from contextlib import redirect_stdout
@@ -24,6 +26,10 @@ def run_main(main: Callable[[], None]) -> str:
     with redirect_stdout(buffer):
         main()
     return buffer.getvalue()
+
+
+class _Payload:
+    """A weak-referenceable object, to check that a popped item is released."""
 
 
 class Shared:
@@ -48,6 +54,18 @@ class Shared:
                 self.assertEqual(queue.is_empty(), not model)
                 if model:
                     self.assertEqual(queue.front(), model[0])
+
+        def test_pop_releases_the_item(self) -> None:
+            queue = self.make()
+            payload = _Payload()
+            ref = weakref.ref(payload)
+            queue.push(payload)
+            queue.push(_Payload())  # keeps the queue non-empty after the pop
+            del payload
+            self.assertIsNotNone(ref())  # the queue still holds it
+            queue.pop()
+            gc.collect()
+            self.assertIsNone(ref())  # popped and no longer referenced
 
         def test_empty_queue_raises(self) -> None:
             queue = self.make()
