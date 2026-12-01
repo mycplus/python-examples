@@ -213,6 +213,41 @@ class OpenMapTest(Shared.Base):
         self.assertEqual(table.get(27), 27)
         self.assertEqual(table.get(19), 19)
 
+    def test_tombstones_count_toward_load(self) -> None:
+        table: OpenMap[int, int] = OpenMap()
+        for key in range(6):
+            table.put(key, key)
+        for key in range(3):
+            self.assertTrue(table.remove(key))
+        self.assertEqual(table.tombstones(), 3)
+        # 3 live + 3 tombstones + 1 = 7 > 6: rebuilt at the same size first.
+        table.put(6, 6)
+        self.assertEqual(table.capacity(), 8)
+        self.assertEqual(table.tombstones(), 0)
+        self.assertEqual(table.size(), 4)
+        table.put(7, 7)
+        table.put(8, 8)
+        self.assertEqual(table.capacity(), 8)
+        table.put(9, 9)  # the seventh live entry doubles the table
+        self.assertEqual(table.capacity(), 16)
+        for key in range(3, 10):
+            self.assertEqual(table.get(key), key)
+        self.assertIsNone(table.get(0))
+
+    def test_churn_keeps_empty_slots(self) -> None:
+        table: OpenMap[int, int] = OpenMap()
+        for key in range(5):
+            table.put(key, key)
+        for key in range(5, 10_005):
+            self.assertTrue(table.remove(key - 5))
+            table.put(key, key)
+            self.assertLessEqual(
+                (table.size() + table.tombstones()) * 4, table.capacity() * 3
+            )
+        self.assertEqual(table.capacity(), 8)
+        self.assertEqual(table.size(), 5)
+        self.assertIsNone(table.get(0))
+
     def test_negative_keys(self) -> None:
         table: OpenMap[int, str] = OpenMap()
         for key in (-1, -2, -3, -9, -17):
