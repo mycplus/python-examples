@@ -299,6 +299,12 @@ class GenericKeyTest(unittest.TestCase):
         self.assertTrue(tree.erase("bob"))
         self.assertEqual(tree.in_order(), ["alice", "carol", "dave"])
 
+    def test_none_key_is_rejected(self) -> None:
+        tree: BinarySearchTree[int] = BinarySearchTree()
+        with self.assertRaises(TypeError):
+            tree.insert(None)  # type: ignore[arg-type]
+        self.assertEqual(tree.size(), 0)
+
     def test_in_order_returns_a_new_list(self) -> None:
         tree: BinarySearchTree[int] = BinarySearchTree()
         for key in (2, 1, 3):
@@ -391,6 +397,36 @@ class DifferentialTest(unittest.TestCase):
                 self.assertEqual(tree.select(middle), model.select(middle))
                 self.assertEqual(tree.rank(model.keys[middle]), middle)
         self.check_augmentation(tree, model)
+
+
+class SortedInputTest(unittest.TestCase):
+    """Sorted input builds a chain; every operation must still work without recursion."""
+
+    KEYS = 5_000  # five times the default recursion limit of 1,000
+
+    def test_ascending_chain(self) -> None:
+        tree: BinarySearchTree[int] = BinarySearchTree()
+        for key in range(self.KEYS):
+            self.assertTrue(tree.insert(key))
+        self.assertEqual(tree.size(), self.KEYS)
+        self.assertEqual(tree.height(), self.KEYS - 1)
+        self.assertEqual(tree.in_order(), list(range(self.KEYS)))
+        self.assertEqual(tree.rank(self.KEYS - 1), self.KEYS - 1)
+        self.assertEqual(tree.select(self.KEYS - 1), self.KEYS - 1)
+        for key in range(0, self.KEYS, 2):
+            self.assertTrue(tree.erase(key))
+        self.assertEqual(tree.in_order(), list(range(1, self.KEYS, 2)))
+        self.assertEqual(tree.size(), self.KEYS // 2)
+
+    def test_descending_chain_erased_from_the_deep_end(self) -> None:
+        tree: BinarySearchTree[int] = BinarySearchTree()
+        for key in reversed(range(self.KEYS)):
+            tree.insert(key)
+        self.assertEqual(tree.height(), self.KEYS - 1)
+        for key in range(self.KEYS):
+            self.assertTrue(tree.erase(key))
+        self.assertEqual(tree.size(), 0)
+        self.assertEqual(tree.height(), -1)
 
 
 class DemoOutputTest(unittest.TestCase):
