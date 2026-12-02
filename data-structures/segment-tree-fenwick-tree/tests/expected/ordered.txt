@@ -1,0 +1,9 @@
+range sums: prefix array, Fenwick tree and segment tree
+build 1..8 -> total 36
+prefix sum 0..4 -> 15
+update index 2 by +10 -> value 13
+prefix sum 0..4 -> 25
+Fenwick 0..4 -> 25, segment tree 0..4 -> 25
+range sum 2..5 -> 28
+after the update total -> 46, all three agree
+segment tree height 3, Fenwick array 9 slots
