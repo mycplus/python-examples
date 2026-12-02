@@ -67,75 +67,104 @@ def _size(node: _Node[K] | None) -> int:
     return node.size
 
 
-def _insert(node: _Node[K] | None, key: K) -> tuple[_Node[K], bool]:
-    """Insert a key under a node, returning the new subtree and whether it was new."""
-    if node is None:
+def _insert(root: _Node[K] | None, key: K) -> tuple[_Node[K], bool]:
+    """Insert a key under root, returning the new root and whether it was new.
+
+    The walk is a loop, so sorted input that builds a chain as deep as the tree
+    is large cannot hit Python's recursion limit.
+    """
+    if root is None:
         return _Node(key), True
-    if key < node.key:
-        node.left, inserted = _insert(node.left, key)
-    elif node.key < key:
-        node.right, inserted = _insert(node.right, key)
-    else:
-        return node, False
-    if inserted:
-        node.size += 1
-    return node, inserted
+    path: list[_Node[K]] = []
+    node = root
+    while True:
+        path.append(node)
+        if key < node.key:
+            if node.left is None:
+                node.left = _Node(key)
+                break
+            node = node.left
+        elif node.key < key:
+            if node.right is None:
+                node.right = _Node(key)
+                break
+            node = node.right
+        else:
+            return root, False
+    for ancestor in path:
+        ancestor.size += 1
+    return root, True
 
 
-def _detach_min(node: _Node[K]) -> tuple[_Node[K] | None, _Node[K]]:
-    """Unlink the leftmost node of a subtree, returning the new subtree and that node."""
-    if node.left is None:
-        return node.right, node
-    node.left, smallest = _detach_min(node.left)
-    node.size -= 1
-    return node, smallest
-
-
-def _erase(node: _Node[K] | None, key: K) -> tuple[_Node[K] | None, bool]:
-    """Erase a key from a subtree, returning the new subtree and whether it was there.
+def _erase(root: _Node[K] | None, key: K) -> tuple[_Node[K] | None, bool]:
+    """Erase a key under root, returning the new root and whether it was there.
 
     The leaf and one-child cases unlink the node.  The two-child case copies the
-    in-order successor's key into the node and then removes the successor, so the
-    tree keeps the same keys and the same in-order sequence.
+    in-order successor's key into the node and then unlinks the successor, which
+    has no left child, so the tree keeps the same in-order sequence.
     """
+    path: list[_Node[K]] = []
+    node = root
+    while node is not None:
+        if key < node.key:
+            path.append(node)
+            node = node.left
+        elif node.key < key:
+            path.append(node)
+            node = node.right
+        else:
+            break
     if node is None:
-        return None, False
-    if key < node.key:
-        node.left, removed = _erase(node.left, key)
-        if not removed:
-            return node, False
+        return root, False
+    for ancestor in path:
+        ancestor.size -= 1
+    if node.left is not None and node.right is not None:
         node.size -= 1
-        return node, True
-    if node.key < key:
-        node.right, removed = _erase(node.right, key)
-        if not removed:
-            return node, False
-        node.size -= 1
-        return node, True
-    if node.left is None:
-        return node.right, True
-    if node.right is None:
-        return node.left, True
-    node.right, successor = _detach_min(node.right)
-    node.key = successor.key
-    node.size -= 1
-    return node, True
+        parent = node
+        successor = node.right
+        while successor.left is not None:
+            successor.size -= 1
+            parent = successor
+            successor = successor.left
+        node.key = successor.key
+        if parent is node:
+            parent.right = successor.right
+        else:
+            parent.left = successor.right
+        return root, True
+    child = node.left if node.left is not None else node.right
+    if not path:
+        return child, True
+    parent = path[-1]
+    if parent.left is node:
+        parent.left = child
+    else:
+        parent.right = child
+    return root, True
 
 
-def _height(node: _Node[K] | None) -> int:
-    """Return the height of a subtree in edges: -1 for no node, 0 for one node."""
-    if node is None:
-        return -1
-    return 1 + max(_height(node.left), _height(node.right))
+def _height(root: _Node[K] | None) -> int:
+    """Return the height in edges, level by level: -1 for no node, 0 for one."""
+    height = -1
+    level = [root] if root is not None else []
+    while level:
+        height += 1
+        level = [child for node in level for child in (node.left, node.right)
+                 if child is not None]
+    return height
 
 
-def _collect(node: _Node[K] | None, keys: list[K]) -> None:
-    """Append a subtree's keys to a list in ascending order."""
-    if node is None:
-        return
-    _collect(node.left, keys)
-    keys.append(node.key)
-    _collect(node.right, keys)
+def _collect(root: _Node[K] | None, keys: list[K]) -> None:
+    """Append a subtree's keys to a list in ascending order, with an explicit stack."""
+    stack: list[_Node[K]] = []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        keys.append(node.key)
+        node = node.right
 
 
 class BinarySearchTree(Generic[K]):
@@ -148,7 +177,12 @@ class BinarySearchTree(Generic[K]):
         self._root: _Node[K] | None = None
 
     def insert(self, key: K) -> bool:
-        """Insert a key.  A duplicate changes nothing.  Return whether it was new."""
+        """Insert a key.  A duplicate changes nothing.  Return whether it was new.
+
+        None is rejected with TypeError, because None is how lookups report absence.
+        """
+        if key is None:
+            raise TypeError("None keys are not supported: None reports absence")
         self._root, inserted = _insert(self._root, key)
         return inserted
 
