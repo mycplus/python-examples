@@ -1,0 +1,56 @@
+name: segment-tree-fenwick-tree
+
+on:
+  push:
+    paths: ['data-structures/segment-tree-fenwick-tree/**', '.github/workflows/segment-tree-fenwick-tree.yml']
+  pull_request:
+    paths: ['data-structures/segment-tree-fenwick-tree/**', '.github/workflows/segment-tree-fenwick-tree.yml']
+
+defaults:
+  run:
+    working-directory: data-structures/segment-tree-fenwick-tree
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Lint and type-check
+        shell: bash
+        run: |
+          # Pinned: new ruff releases can enable new default rules.
+          python -m pip install --quiet "ruff==0.16.9" "mypy==2.3.1"
+          ruff check .
+          mypy --strict range_sum.py range_sum_demo.py workload_experiment.py pitfalls/fenwick_off_by_one.py pitfalls/segment_tree_misses_right.py tests/test_range_sum.py
+      - name: Unit tests
+        shell: bash
+        run: python -m unittest discover -s tests -v
+      - name: ordered demo prints the article's output
+        shell: bash
+        run: python range_sum_demo.py | diff --strip-trailing-cr - tests/expected/ordered.txt
+      - name: workload experiment prints the table and agrees on the checksum
+        shell: bash
+        run: |
+          python workload_experiment.py | tee /tmp/segment_tree_fenwick_workload.txt
+          grep -qx "mixed workload: N=10000 M=5000 updates=500 queries=4500" /tmp/segment_tree_fenwick_workload.txt
+          test "$(wc -l < /tmp/segment_tree_fenwick_workload.txt)" -eq 5
+      - name: fenwick_off_by_one prints the wrong sum beside the correct one
+        shell: bash
+        run: |
+          python pitfalls/fenwick_off_by_one.py | tee /tmp/segment_tree_fenwick_fenwick.txt
+          grep -qx "fenwick_off_by_one: the prefix walk runs the wrong way" /tmp/segment_tree_fenwick_fenwick.txt
+          grep -qxF "prefix sum 0..4 -> wrong 52, correct 15" /tmp/segment_tree_fenwick_fenwick.txt
+      - name: segment_tree_misses_right prints the wrong sum beside the correct one
+        shell: bash
+        run: |
+          python pitfalls/segment_tree_misses_right.py | tee /tmp/segment_tree_fenwick_segment.txt
+          grep -qx "segment_tree_misses_right: a half-open query given inclusive bounds" /tmp/segment_tree_fenwick_segment.txt
+          grep -qxF "range sum 2..5 -> wrong 12, correct 18" /tmp/segment_tree_fenwick_segment.txt
