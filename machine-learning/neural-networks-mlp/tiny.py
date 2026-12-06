@@ -9,7 +9,9 @@ import numpy as np
 import torch
 
 RESULTS = Path(__file__).resolve().parent / "results"
-CPP = Path(__file__).resolve().parent.parent / "cpp"
+CPP = Path(__file__).resolve().parent / "cpp"
+if not CPP.exists():
+    CPP = Path(__file__).resolve().parent.parent / "cpp"
 
 PARAMS = {
     "w1": np.array([[0.5, -0.3], [0.8, 0.2]]),
