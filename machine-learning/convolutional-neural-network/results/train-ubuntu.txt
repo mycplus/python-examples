@@ -1,0 +1,16 @@
+data              1257 training, 540 test images, 8x8, 10 classes
+cnn               0.9667, 1898 parameters
+mlp               0.9704, 4810 parameters
+logistic          0.9704, 650 parameters
+shifted by 1 px   cnn 0.6056, mlp 0.4130
+
+augmented with shifts, 100 epochs
+  cnn clean 0.9574  shifted 0.9481
+  mlp clean 0.9352  shifted 0.9556
+
+reduced training sets
+  100 rows  cnn 0.8926  mlp 0.9185  logistic 0.9167
+  200 rows  cnn 0.9278  mlp 0.9444  logistic 0.9426
+  400 rows  cnn 0.9519  mlp 0.9593  logistic 0.9556
+
+wrote digits.json

@@ -1,0 +1,59 @@
+name: convolutional-neural-network
+
+on:
+  push:
+    paths: ['machine-learning/convolutional-neural-network/**', '.github/workflows/convolutional-neural-network.yml']
+  pull_request:
+    paths: ['machine-learning/convolutional-neural-network/**', '.github/workflows/convolutional-neural-network.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/convolutional-neural-network
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/convolutional-neural-network/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Convolution and training are within bounds
+        run: |
+          python conv.py
+          python train.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/digits.json", encoding="utf-8"))
+          assert data["cnn_parameters"] == 1898
+          assert data["mlp_parameters"] == 4810
+          assert 0.95 <= data["cnn_accuracy"] <= 0.98, data["cnn_accuracy"]
+          assert data["mlp_accuracy"] >= 0.96, data["mlp_accuracy"]
+          assert data["logistic_accuracy"] >= 0.96
+          assert data["cnn_shifted"] > data["mlp_shifted"] + 0.15
+          augmented = data["augmented"]
+          assert 0.94 <= augmented["cnn_clean"] <= 0.98, augmented
+          assert 0.93 <= augmented["cnn_shifted"] <= 0.98, augmented
+          first = data["subset_rows"][0]
+          assert 0.85 <= first["cnn"] <= 0.95, first
+          print("digits json ok", {"cnn": data["cnn_accuracy"], "cnn_shifted": data["cnn_shifted"]})
+          PY
+      - name: C++ convolution matches on Linux
+        if: runner.os == 'Linux'
+        run: |
+          g++ -O2 -std=c++17 -Wall -Wextra -o conv cpp/conv.cpp
+          ./conv cpp/conv_params.txt | diff --strip-trailing-cr - tests/expected/conv-cpp.txt
