@@ -69,12 +69,13 @@ def main() -> None:
     print(f"{'roc auc':<17} {roc_area:.4f}")
     print(f"{'average precision':<17} {ap:.4f}")
 
+    predicted = (scores >= 0.5).astype(int)
     checks = {
-        "accuracy": accuracy_score(test_y, (scores >= 0.5).astype(int)),
-        "precision": precision_score(test_y, (scores >= 0.5).astype(int), zero_division=0),
-        "recall": recall_score(test_y, (scores >= 0.5).astype(int), zero_division=0),
-        "f1": f1_score(test_y, (scores >= 0.5).astype(int), zero_division=0),
-        "mcc": matthews_corrcoef(test_y, (scores >= 0.5).astype(int)),
+        "accuracy": accuracy_score(test_y, predicted),
+        "precision": precision_score(test_y, predicted, zero_division=0),
+        "recall": recall_score(test_y, predicted, zero_division=0),
+        "f1": f1_score(test_y, predicted, zero_division=0),
+        "mcc": matthews_corrcoef(test_y, predicted),
         "roc_auc": roc_auc_score(test_y, scores),
         "average_precision": average_precision_score(test_y, scores),
     }
@@ -83,7 +84,7 @@ def main() -> None:
         ours = derived.get(name, roc_area if name == "roc_auc" else ap)
         print(f"{name:<17} ours {ours:.12f}  sklearn {value:.12f}  gap {abs(ours - value):.2e}")
     print("confusion matrix")
-    print(confusion_matrix(test_y, (scores >= 0.5).astype(int)))
+    print(confusion_matrix(test_y, predicted))
 
     payload["breast_cancer"] = {
         "counts": counts,
@@ -131,6 +132,8 @@ def main() -> None:
         boot.append(roc_auc_score(test_y[index], scores[index]))
     lower, upper = np.percentile(boot, [2.5, 97.5])
     print(f"\nbootstrap auc     95 percent interval {lower:.4f} to {upper:.4f} over {len(boot)} resamples")
+    perfect = int(sum(value >= 1.0 - 1e-12 for value in boot))
+    print(f"perfect rankings  {perfect} of {len(boot)} resamples have auc 1.0000")
     payload["auc_interval"] = {"lower": float(lower), "upper": float(upper), "resamples": len(boot)}
 
     rare_x, rare_y = rare_event_data()
@@ -154,6 +157,11 @@ def main() -> None:
     print(f"roc auc           {rare_auc:.4f}")
     print(f"average precision {rare_ap:.4f}")
     print(f"random ap         {prevalence:.4f}")
+    rare_precision, rare_recall = metrics.pr_points(test_y_r, rare_scores)
+    for target in (0.7, 0.8):
+        first = int(np.argmax(rare_recall >= target))
+        print(f"precision at recall {target:.1f}: {rare_precision[first]:.4f} "
+              f"(first threshold reaching recall {rare_recall[first]:.4f})")
     payload["rare"] = {
         "rows": len(test_y_r),
         "positives": int(test_y_r.sum()),
