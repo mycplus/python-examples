@@ -1,0 +1,50 @@
+Breast cancer, 143 held-out rows, logistic regression
+counts            tp 50  fp 3  fn 3  tn 87
+accuracy          0.9580
+precision         0.9434
+recall            0.9434
+specificity       0.9667
+f1                0.9434
+balanced_accuracy 0.9550
+mcc               0.9101
+roc auc           0.9952
+average precision 0.9927
+
+scikit-learn check
+accuracy          ours 0.958041958042  sklearn 0.958041958042  gap 0.00e+00
+precision         ours 0.943396226415  sklearn 0.943396226415  gap 0.00e+00
+recall            ours 0.943396226415  sklearn 0.943396226415  gap 0.00e+00
+f1                ours 0.943396226415  sklearn 0.943396226415  gap 0.00e+00
+mcc               ours 0.910062893082  sklearn 0.910062893082  gap 0.00e+00
+roc_auc           ours 0.995178197065  sklearn 0.995178197065  gap 0.00e+00
+average_precision ours 0.992722972330  sklearn 0.992722972330  gap 0.00e+00
+confusion matrix
+[[87  3]
+ [ 3 50]]
+
+threshold sweep (selected rows)
+  0.05  precision 0.7681  recall 1.0000  f1 0.8689  cost 16
+  0.25  precision 0.9107  recall 0.9623  f1 0.9358  cost 15
+  0.45  precision 0.9273  recall 0.9623  f1 0.9444  cost 14
+  0.65  precision 0.9796  recall 0.9057  f1 0.9412  cost 26
+  0.85  precision 1.0000  recall 0.8679  f1 0.9293  cost 35
+best f1           threshold 0.60, f1 0.9615, precision 0.9804, recall 0.9434
+cheapest          threshold 0.45, cost 14, precision 0.9273, recall 0.9623
+
+bootstrap auc     95 percent interval 0.9865 to 1.0000 over 2000 resamples
+
+Rare event, synthetic, 2 percent positives
+test rows         6000, positives 114, prevalence 0.0190
+accuracy          0.9867
+majority baseline 0.9810
+roc auc           0.9533
+average precision 0.6173
+random ap         0.0190
+
+Iris, three classes, one-vs-rest averaging
+macro    precision 0.9762  recall 0.9722  f1 0.9732
+micro    precision 0.9737  recall 0.9737  f1 0.9737
+weighted precision 0.9756  recall 0.9737  f1 0.9736
+micro f1 equals accuracy: 0.973684210526 vs 0.973684210526
+
+wrote metrics.json

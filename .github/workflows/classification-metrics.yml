@@ -1,0 +1,47 @@
+name: classification-metrics
+
+on:
+  push:
+    paths: ['machine-learning/classification-metrics/**', '.github/workflows/classification-metrics.yml']
+  pull_request:
+    paths: ['machine-learning/classification-metrics/**', '.github/workflows/classification-metrics.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/classification-metrics
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/classification-metrics/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Experiment output is stable
+        run: |
+          python experiment.py | diff --strip-trailing-cr - tests/expected/experiment.txt
+      - name: JSON has the three datasets
+        run: |
+          python - <<'PY'
+          import json
+          data = json.load(open("results/metrics.json", encoding="utf-8"))
+          assert {"breast_cancer", "thresholds", "rare", "iris"} <= set(data)
+          assert data["breast_cancer"]["counts"]["tp"] == 50
+          assert len(data["thresholds"]) == 19
+          print("json ok")
+          PY
