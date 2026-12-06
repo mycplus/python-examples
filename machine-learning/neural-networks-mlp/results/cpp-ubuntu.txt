@@ -1,0 +1,5 @@
+in 2 hidden 2 out 1
+hidden 1 0
+output 0.77729986117469108
+expected 0.77729986117469108
+difference 0.000e+00
