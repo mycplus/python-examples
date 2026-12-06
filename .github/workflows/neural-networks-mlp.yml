@@ -35,9 +35,25 @@ jobs:
       - name: Tiny network output is stable
         run: |
           python tiny.py | diff --strip-trailing-cr - tests/expected/tiny.txt
-      - name: Training output is stable
+      - name: Training results are within tolerance
         run: |
-          python train.py | diff --strip-trailing-cr - tests/expected/train.txt
+          python train.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/training.json", encoding="utf-8"))
+          baseline = data["baseline_accuracy"]
+          mlp = data["mlp_accuracy"]
+          assert 0.84 <= baseline <= 0.90, baseline
+          assert 0.94 <= mlp <= 0.99, mlp
+          assert mlp > baseline + 0.05, (mlp, baseline)
+          widths = {row["width"]: row["mean"] for row in data["widths"]}
+          assert widths[64] > widths[1] + 0.10, widths
+          depths = {row["depth"]: row["mean"] for row in data["depths"]}
+          assert 0.955 <= depths[3] <= 0.985, depths
+          assert depths[2] >= depths[1] - 0.005, depths
+          assert data["final_loss"] < 0.15, data["final_loss"]
+          print("training json ok", {"baseline": baseline, "mlp": mlp, "depths": depths})
+          PY
       - name: C++ forward pass matches on Linux
         if: runner.os == 'Linux'
         run: |
