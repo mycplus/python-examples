@@ -1,0 +1,31 @@
+tiny loss 0.251929081345, output 0.777299861175
+  w2 gradient [-0.22270014  0.        ]
+  b2 gradient [-0.22270014]
+  w1 gradient [-0.26724017  0.         -0.13362008  0.        ]
+  b1 gradient [-0.26724017  0.        ]
+
+tiny gradient check, analytic against central differences
+  w1  7.220e-11
+  b1  3.882e-11
+  w2  5.085e-11
+  b2  5.085e-11
+
+tiny autograd loss 0.251929081345
+  exact match on all four parameters: True
+
+deep network loss 0.724896
+  w1  5.789e-11
+  b1  6.528e-11
+  w2  7.761e-11
+  b2  6.299e-11
+  w3  3.737e-11
+  b3  8.003e-12
+
+manual training: accuracy 0.9500, final loss 0.1505
+sign-flipped w1: accuracy 0.8067, final loss 0.5116
+
+full training set: loss manual 0.150162, torch 0.150162
+  largest manual against autograd difference below 1e-15: True
+torch training: accuracy 0.9500, final loss 0.1505
+
+wrote backprop.json
