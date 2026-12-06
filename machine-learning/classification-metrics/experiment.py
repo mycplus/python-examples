@@ -106,7 +106,10 @@ def main() -> None:
     cheapest = min(sweep, key=lambda row: row["cost"])
 
     print("\nthreshold sweep (selected rows)")
-    for row in sweep[::4]:
+    selected = (0.05, 0.25, 0.45, 0.60, 0.75, 0.85)
+    for row in sweep:
+        if round(row["threshold"], 2) not in selected:
+            continue
         print(
             f"  {row['threshold']:.2f}  precision {row['precision']:.4f}  "
             f"recall {row['recall']:.4f}  f1 {row['f1']:.4f}  cost {row['cost']:.0f}"

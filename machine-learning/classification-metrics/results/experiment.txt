@@ -26,7 +26,8 @@ threshold sweep (selected rows)
   0.05  precision 0.7681  recall 1.0000  f1 0.8689  cost 16
   0.25  precision 0.9107  recall 0.9623  f1 0.9358  cost 15
   0.45  precision 0.9273  recall 0.9623  f1 0.9444  cost 14
-  0.65  precision 0.9796  recall 0.9057  f1 0.9412  cost 26
+  0.60  precision 0.9804  recall 0.9434  f1 0.9615  cost 16
+  0.75  precision 1.0000  recall 0.9057  f1 0.9505  cost 25
   0.85  precision 1.0000  recall 0.8679  f1 0.9293  cost 35
 best f1           threshold 0.60, f1 0.9615, precision 0.9804, recall 0.9434
 cheapest          threshold 0.45, cost 14, precision 0.9273, recall 0.9623
