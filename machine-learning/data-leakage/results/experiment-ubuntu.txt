@@ -1,0 +1,6 @@
+target     honest 0.8414 sd 0.0268   leaky 0.9836 sd 0.0088   gap +0.1421   leaky higher 20/20 AUC
+group      honest 0.4945 sd 0.0795   leaky 0.7197 sd 0.0724   gap +0.2252   leaky higher 20/20 AUC
+temporal   honest 0.8594 sd 0.0955   leaky 0.9580 sd 0.0455   gap +0.0986   leaky higher 19/20 R2
+selection  honest 0.4989 sd 0.0557   leaky 0.6880 sd 0.0279   gap +0.1890   leaky higher 20/20 AUC
+
+wrote leakage.json
