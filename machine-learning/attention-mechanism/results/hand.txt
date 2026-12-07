@@ -1,0 +1,28 @@
+scores
+[[0.70710678 0.         0.70710678]
+ [0.         0.70710678 0.70710678]]
+weights
+[[0.40111209 0.19777581 0.40111209]
+ [0.19777581 0.40111209 0.40111209]]
+output
+[[3.         4.        ]
+ [3.40667256 4.40667256]]
+torch weights
+[[0.40111209 0.19777581 0.40111209]
+ [0.19777581 0.40111209 0.40111209]]
+torch output
+[[3.         4.        ]
+ [3.40667256 4.40667256]]
+weight difference 0.0
+output difference 0.0
+
+64 dimensions, dot products 20 and 0
+weights without scaling [[9.99999998e-01 2.06115362e-09]]
+rounded unscaled 1.0000 2.061e-09
+rounded scaled   0.9241 0.0759
+weights rounded [[0.4011 0.1978 0.4011]
+ [0.1978 0.4011 0.4011]]
+output rounded [[3.     4.    ]
+ [3.4067 4.4067]]
+weights with scaling    [[0.92414182 0.07585818]]
+wrote hand.json

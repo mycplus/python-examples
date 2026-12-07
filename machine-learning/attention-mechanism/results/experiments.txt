@@ -1,0 +1,6 @@
+length 20  rnn 0.001884  attention 0.000000  weight on first 1.000000 max other 1.877e-16 attention 4.959e-16
+length 40  rnn 0.028109  attention 0.000000  weight on first 1.000000 max other 1.286e-20 attention 6.887e-16
+length 80  rnn 0.092207  attention 0.000000  weight on first 1.000000 max other 1.433e-20 attention 5.438e-16
+
+parameters {'rnn': 1153, 'attention': 7361}
+wrote attention.json
