@@ -1,0 +1,12 @@
+length  5  rnn 0.000042  dense flat 0.000055  causal 0.082407
+length 10  rnn 0.001038  dense flat 0.000023  causal 0.085122
+length 20  rnn 0.087710  dense flat 0.000026  causal 0.090132
+length 40  rnn 0.095910  dense flat 0.000138  causal 0.092306
+
+linearised derivative factor
+  weight 0.5: 5:3.125e-02, 10:9.766e-04, 20:9.537e-07, 40:9.095e-13, 80:8.272e-25
+  weight 0.9: 5:5.905e-01, 10:3.487e-01, 20:1.216e-01, 40:1.478e-02, 80:2.185e-04
+  weight 1.1: 5:1.611e+00, 10:2.594e+00, 20:6.727e+00, 40:4.526e+01, 80:2.048e+03
+  weight 1.5: 5:7.594e+00, 10:5.767e+01, 20:3.325e+03, 40:1.106e+07, 80:1.223e+14
+
+wrote recall.json

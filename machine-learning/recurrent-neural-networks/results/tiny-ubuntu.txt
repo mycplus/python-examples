@@ -1,0 +1,23 @@
+loss 0.119861126936
+  wy gradient [ 0.4639183  -0.18489062]
+  by gradient [0.69241931]
+  wx gradient [ 0.26221944 -0.45859259  0.00977307 -0.03717343]
+  wh gradient [ 0.21518853 -0.33353071 -0.08492772  0.11699765]
+  b gradient [ 0.44383741 -0.76567236]
+torch loss 0.119861126936
+  wy  manual against autograd 0.000e+00
+  by  manual against autograd 0.000e+00
+  wx  manual against autograd 1.110e-16
+  wh  manual against autograd 5.551e-17
+  b   manual against autograd 0.000e+00
+  wy  analytic against central differences 2.481e-11
+  by  analytic against central differences 1.509e-11
+  wx  analytic against central differences 2.707e-11
+  wh  analytic against central differences 8.175e-11
+  b   analytic against central differences 4.223e-11
+first step gradient norm,  2 steps: 4.139153
+first step gradient norm,  4 steps: 5.247355
+first step gradient norm,  8 steps: 3.512132
+first step gradient norm, 16 steps: 2.727027
+first step gradient norm, 32 steps: 3.288781
+first step gradient norm, 64 steps: 4.185319
