@@ -1,0 +1,50 @@
+name: long-short-term-memory
+
+on:
+  push:
+    paths: ['machine-learning/long-short-term-memory/**', '.github/workflows/long-short-term-memory.yml']
+  pull_request:
+    paths: ['machine-learning/long-short-term-memory/**', '.github/workflows/long-short-term-memory.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/long-short-term-memory
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/long-short-term-memory/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Recall, gates and gradients are within bounds
+        run: |
+          python tiny_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/lstm.json", encoding="utf-8"))
+          rows = {row["length"]: row for row in data["lengths"]}
+          for length, row in rows.items():
+              assert row["lstm"] < 0.01, (length, row["lstm"])
+          assert rows[40]["rnn"] > 0.02, rows[40]["rnn"]
+          assert rows[40]["lstm"] < rows[40]["rnn"]
+          assert rows[40]["lstm_first_gradient"] > rows[40]["rnn_first_gradient"]
+          assert data["parameters"] == {"rnn": 1153, "lstm": 4513}
+          print("lstm json ok", {"lstm40": rows[40]["lstm"], "rnn40": rows[40]["rnn"]})
+          PY

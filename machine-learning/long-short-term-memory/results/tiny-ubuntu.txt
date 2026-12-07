@@ -1,0 +1,12 @@
+hand step
+  input     [0.62245933 0.57444252]
+  forget    [0.68997448 0.52497919]
+  candidate [-0.19737532  0.04995837]
+  output    [0.4875026  0.59868766]
+  cell      [-0.12285811  0.02869821]
+  hidden    [-0.05959411  0.01717655]
+torch hidden [-0.05959411  0.01717655]
+torch cell   [-0.12285811  0.02869821]
+hidden difference 3.469e-18
+cell difference 3.469e-18
+wrote tiny.json

@@ -1,0 +1,12 @@
+length  5  rnn 0.000030  lstm 0.000030  first-step gradient rnn 3.221e-05 lstm 3.169e-05
+length 10  rnn 0.000156  lstm 0.000149  first-step gradient rnn 7.140e-05 lstm 7.203e-05
+length 20  rnn 0.001884  lstm 0.000522  first-step gradient rnn 2.395e-04 lstm 1.054e-04
+length 40  rnn 0.028109  lstm 0.000887  first-step gradient rnn 6.480e-36 lstm 1.474e-04
+
+forget gate on length 40, mean across units, maximum, and share above 0.9
+  step  0: mean 0.480426 max 0.735223 share 0.000000
+  step  9: mean 0.464608 max 0.915518 share 0.027832
+  step 19: mean 0.458245 max 0.955974 share 0.038086
+  step 39: mean 0.459270 max 0.962020 share 0.041504
+
+wrote lstm.json
