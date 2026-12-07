@@ -6,7 +6,7 @@ degree   bias^2   variance   noise   total   simulated
      7   0.0001     0.0213   0.0900   0.1114     0.1110
      9   0.0001     0.0271   0.0900   0.1172     0.1166
     12   0.0001     0.0376   0.0900   0.1277     0.1268
-decomposition identity holds: True
+largest gap, simulated against bias^2 + variance + noise: 0.0009
 
 Ridge on degree 9, 200 samples
    alpha   bias^2   variance   total   simulated
@@ -17,6 +17,7 @@ Ridge on degree 9, 200 samples
    1e+01   0.4157     0.0063   0.5120     0.5121
    1e+02   1.0919     0.0044   1.1863     1.1873
    1e+03   1.8469     0.0032   1.9401     1.9415
+largest gap, simulated against bias^2 + variance + noise: 0.0014
 
 Decision tree depth, moons, 20 stratified splits
 depth   train   validation

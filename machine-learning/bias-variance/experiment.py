@@ -29,7 +29,10 @@ def polynomial_experiment() -> list[dict[str, float]]:
             f"{row['degree']:>6} {row['bias_squared']:>8.4f} {row['variance']:>10.4f} "
             f"{row['noise']:>8.4f} {row['total']:>8.4f} {row['simulated_mse']:>10.4f}"
         )
-    print(f"decomposition identity holds: {abs(rows[0]['total'] - 0.09 - rows[0]['bias_squared'] - rows[0]['variance']) < 1e-12}")
+    # The total is bias^2 + variance + noise by definition; the real check is how
+    # close an independent estimate, the error on fresh noise, comes to that sum.
+    gap = max(abs(row["simulated_mse"] - row["total"]) for row in rows)
+    print(f"largest gap, simulated against bias^2 + variance + noise: {gap:.4f}")
     return rows
 
 
@@ -42,6 +45,8 @@ def ridge_experiment() -> list[dict[str, float]]:
             f"{row['alpha']:>8.0e} {row['bias_squared']:>8.4f} {row['variance']:>10.4f} "
             f"{row['total']:>8.4f} {row['simulated_mse']:>10.4f}"
         )
+    gap = max(abs(row["simulated_mse"] - row["total"]) for row in rows)
+    print(f"largest gap, simulated against bias^2 + variance + noise: {gap:.4f}")
     return rows
 
 
