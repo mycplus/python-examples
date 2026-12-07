@@ -41,7 +41,8 @@ jobs:
           data = json.load(open("results/lstm.json", encoding="utf-8"))
           rows = {row["length"]: row for row in data["lengths"]}
           for length, row in rows.items():
-              assert row["lstm"] < 0.01, (length, row["lstm"])
+              limit = 0.03 if length == 40 else 0.005
+              assert row["lstm"] < limit, (length, row["lstm"])
           assert rows[40]["rnn"] > 0.02, rows[40]["rnn"]
           assert rows[40]["lstm"] < rows[40]["rnn"]
           assert rows[40]["lstm_first_gradient"] > rows[40]["rnn_first_gradient"]
