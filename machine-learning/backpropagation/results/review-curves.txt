@@ -1,0 +1,8 @@
+Review rerun, 7 Dec 2026 (cloud Linux, torch 2.15.0+cu132 on CPU): experiment.py output identical to experiment.txt; 12 tests pass.
+Values read from results/backprop-windows.json (moons):
+  trained 2-16-16-1 network, largest manual against autograd gradient difference: 1.041e-17 (w3)
+  largest gap between manual_history and torch_history over 500 steps: 2.220e-16
+  manual_history falls at every step (no increases)
+  flipped_history minimum 0.2960 at step 336, maximum after step 300: 0.8840 at step 466, final 0.5116
+  manual_final_loss (last step, before the final update) 0.1505; manual_loss on trained parameters 0.150162
+Deep gradient check network: initialise([2, 4, 4, 1]) on 8 random rows (not 3-4-4-1).
