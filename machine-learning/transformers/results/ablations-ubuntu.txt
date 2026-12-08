@@ -1,0 +1,29 @@
+/root/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:497: UserWarning: Found GPU0 NVIDIA GeForce GTX 1050 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0
+- 8.6 which supports hardware CC >=8.6,<9.0
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.15.0+cu132 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/root/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:627: UserWarning: 
+NVIDIA GeForce GTX 1050 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1050 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+full         test 0.000242  train 0.000142  14.0s  18881 params
+one_head     test 0.000101  train 0.000075  12.5s  18881 params
+no_ffn       test 0.000485  train 0.000220  13.9s  14625 params
+no_residual  test 0.000058  train 0.000017  14.1s  18881 params
+no_norm      test 0.000011  train 0.000008  13.5s  18881 params
+no_attention test 0.079585  train 0.081786  4.0s  14657 params
+
+weight on position 0 by head {'full': [0.6689246892929077, 0.1852416694164276, 0.017659850418567657, 0.068219855427742], 'one_head': [0.6546432375907898]}
+rounded full heads [0.669, 0.185, 0.018, 0.068]
+rounded one head 0.655
+
+wrote ablations.json

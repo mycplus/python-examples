@@ -1,0 +1,7 @@
+input         [1. 2. 3. 4.]
+manual norm   [-1.34163542 -0.44721181  0.44721181  1.34163542]
+torch norm    [-1.34163542 -0.44721181  0.44721181  1.34163542]
+difference    0.0
+output shape  (3,)
+parameters    1649
+wrote hand.json

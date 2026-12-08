@@ -1,0 +1,12 @@
+full         test 0.000249  train 0.000139  12.8s  18881 params
+one_head     test 0.000123  train 0.000090  11.5s  18881 params
+no_ffn       test 0.000485  train 0.000220  12.5s  14625 params
+no_residual  test 0.000056  train 0.000018  12.6s  18881 params
+no_norm      test 0.000011  train 0.000008  11.9s  18881 params
+no_attention test 0.079585  train 0.081786  3.5s  14657 params
+
+weight on position 0 by head {'full': [0.6693484783172607, 0.18541446328163147, 0.017658624798059464, 0.06801886111497879], 'one_head': [0.7049337029457092]}
+rounded full heads [0.669, 0.185, 0.018, 0.068]
+rounded one head 0.705
+
+wrote ablations.json
