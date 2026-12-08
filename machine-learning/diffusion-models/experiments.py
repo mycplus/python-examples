@@ -74,10 +74,10 @@ def main() -> None:
 
     payload = {
         "metrics": metrics,
-        "train_points": train_points[:1200].tolist(),
-        "samples": samples[:1200].tolist(),
-        "fast_samples": fast_samples[:1200].tolist(),
-        "losses": losses,
+        "train_points": train_points[:800].tolist(),
+        "samples": samples[:800].tolist(),
+        "fast_samples": fast_samples[:400].tolist(),
+        "losses": losses[::100],
     }
     (RESULTS / "diffusion.json").write_text(json.dumps(payload) + "\n", encoding="utf-8")
     print("wrote diffusion.json")

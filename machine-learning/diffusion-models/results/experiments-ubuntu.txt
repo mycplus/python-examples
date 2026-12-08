@@ -1,9 +1,9 @@
 {
- "training_seconds": 35.48642942903098,
+ "training_seconds": 36.10703218099661,
  "full_steps": 200,
- "full_seconds": 0.15330225398065522,
+ "full_seconds": 0.13052656600484625,
  "fast_steps": 50,
- "fast_seconds": 0.038051291019655764,
+ "fast_seconds": 0.03446602099575102,
  "final_loss": 0.48255640268325806,
  "first_loss": 1.1114147901535034,
  "sample_nn_distance": 0.015258575789630413,
@@ -16,4 +16,7 @@
   "150-200": 0.1248919665813446
  }
 }
+learning rate 0.001
+training 36.1 s, sample 0.015259, fast 0.129814, real 0.009690
+denoise rounded {'0-50': 0.7319, '50-100': 0.5533, '100-150': 0.2977, '150-200': 0.1249}
 wrote diffusion.json
