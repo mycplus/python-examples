@@ -1,0 +1,7 @@
+latent  2  linear 0.064171  nonlinear 0.049273  pca 0.052998
+latent  4  linear 0.052803  nonlinear 0.035684  pca 0.038302
+latent  8  linear 0.029388  nonlinear 0.021849  pca 0.025009
+latent 16  linear 0.015477  nonlinear 0.022096  pca 0.011789
+latent 32  linear 0.005577  nonlinear 0.020845  pca 0.002746
+denoise {'sigma': 0.3, 'noisy_baseline': 0.05179369077086449, 'denoised': 0.032330166548490524, 'clean_input': 0.02641938626766205}
+wrote autoencoders.json
