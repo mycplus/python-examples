@@ -1,0 +1,18 @@
+GitHub Windows runner capture, 8 Dec 2026
+Python 3.12.10, PyTorch 2.15.0+cpu, 300 steps
+
+accumulation gradient difference 3.576e-07
+full batch final 0.000114 test 0.000128
+accumulated final 0.000114 test 0.000128
+rate 0.03 constant test 0.000091
+rate 0.03 warmup test 0.000018
+rate 0.05 constant test 0.000347
+rate 0.05 warmup test 0.000018
+rate 0.08 constant test 0.010899
+rate 0.08 warmup test 0.857601
+batch 64 rate 0.01 test 0.000093
+batch 512 rate 0.01 test 0.000091
+batch 512 rate 0.08 test 0.008958
+clip None test 0.000347
+clip 1.0 test 0.000066
+clip 0.1 test 0.017376

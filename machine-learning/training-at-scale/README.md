@@ -27,5 +27,5 @@ python -m unittest discover -s tests -v
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows, with PyTorch 2.15.0 and NumPy 2.5.5.
 - `ruff check` is clean.
 - The 9 tests pass.
-- The JSON is checked against bounds: the accumulated and full-batch gradients agree, warmup beats constant at 0.03 and 0.05, both schedules fail at 0.08, batch 512 at 0.08 is worse than at 0.01, and clipping is worse than none at 0.05.
+- The JSON is checked against bounds: the accumulated and full-batch gradients agree, warmup beats constant at 0.03 and 0.05, both schedules fail at 0.08, and batch 512 at 0.08 is worse than at 0.01. Clipping is recorded but not asserted, because its direction flipped between builds.
 - The stable results are checked with tight tolerances; the unstable regimes differ between builds and the article reports both.
