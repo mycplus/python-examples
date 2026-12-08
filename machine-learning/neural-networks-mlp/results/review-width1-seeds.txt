@@ -1,0 +1,11 @@
+﻿Review rerun, 7 Dec 2026 (cloud Linux, Python 3.12, torch 2.15.0+cu132 on CPU).
+fit_mlp(width=1, depth=1, epochs=WIDTH_EPOCHS=200), test accuracy and final loss per seed:
+  seed 0  accuracy 0.8700  final loss 0.3288
+  seed 1  accuracy 0.8700  final loss 0.3302
+  seed 2  accuracy 0.8733  final loss 0.3305
+  seed 3  accuracy 0.8700  final loss 0.3080
+  seed 4  accuracy 0.5000  final loss 0.6932
+mean 0.7967, matching the captured width-1 mean in train.txt.
+Training history of the 2-16-16-1 model (results/training.json, history):
+  step 1 0.6956, step 10 0.5640, step 100 0.0909, step 300 0.0735
+SGD update error (results/tiny.json, update_errors): largest 4.857e-17 (w1).
