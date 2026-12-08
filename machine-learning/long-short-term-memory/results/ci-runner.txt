@@ -1,0 +1,17 @@
+GitHub Actions run 48135961002 (commit 31f7a4b), printed by experiments.py before the JSON checks.
+
+ubuntu-24.04, Python 3.12, 3.13 and 3.14 (identical):
+length  5  rnn 0.000030  lstm 0.000029  first-step gradient rnn 3.252e-05 lstm 3.119e-05
+length 10  rnn 0.000113  lstm 0.005815  first-step gradient rnn 6.112e-05 lstm 5.489e-04
+length 20  rnn 0.092141  lstm 0.000208  first-step gradient rnn 1.119e-10 lstm 8.150e-05
+length 40  rnn 0.092327  lstm 0.003295  first-step gradient rnn 1.317e-23 lstm 3.766e-04
+
+windows-latest, Python 3.12:
+length  5  rnn 0.000030  lstm 0.000030  first-step gradient rnn 3.219e-05 lstm 3.168e-05
+length 10  rnn 0.000111  lstm 0.000076  first-step gradient rnn 6.014e-05 lstm 5.259e-05
+length 20  rnn 0.089249  lstm 0.000192  first-step gradient rnn 1.428e-09 lstm 7.865e-05
+length 40  rnn 0.091745  lstm 0.018368  first-step gradient rnn 3.409e-21 lstm 6.857e-04
+
+windows-latest, Python 3.13 and 3.14 (identical): as Python 3.12 except
+length 20  lstm 0.000200  first-step gradient lstm 7.996e-05
+length 40  lstm 0.007450  first-step gradient lstm 5.611e-04
