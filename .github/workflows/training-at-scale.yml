@@ -1,0 +1,53 @@
+name: training-at-scale
+
+on:
+  push:
+    paths: ['machine-learning/training-at-scale/**', '.github/workflows/training-at-scale.yml']
+  pull_request:
+    paths: ['machine-learning/training-at-scale/**', '.github/workflows/training-at-scale.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/training-at-scale
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/training-at-scale/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Training mechanics are within bounds
+        run: |
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/training.json", encoding="utf-8"))
+          accumulation = data["accumulation"]
+          assert accumulation["gradient_difference"] < 1e-5, accumulation
+          assert abs(accumulation["full_test"] - accumulation["accumulated_test"]) < 1e-6
+          lookup = {(row["rate"], row["schedule"]): row["test"] for row in data["schedules"]}
+          assert lookup[(0.03, "warmup_cosine")] < lookup[(0.03, "constant")]
+          assert lookup[(0.05, "warmup_cosine")] < lookup[(0.05, "constant")]
+          assert lookup[(0.08, "constant")] > 0.005
+          batches = {(row["batch"], row["rate"]): row["test"] for row in data["batches"]}
+          assert batches[(512, 0.08)] > 10 * batches[(64, 0.01)]
+          clipping = {str(row["clip"]): row["test"] for row in data["clipping"]}
+          assert clipping["None"] < clipping["1.0"]
+          print("training json ok", accumulation["gradient_difference"], lookup[(0.05, "constant")], lookup[(0.05, "warmup_cosine")])
+          PY

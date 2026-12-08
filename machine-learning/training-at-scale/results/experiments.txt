@@ -1,0 +1,17 @@
+accumulation gradient difference 4.768e-07
+full batch final 0.000114 test 0.000128
+accumulated final 0.000114 test 0.000128
+rate 0.03 constant      final 0.000051 max 22.334126 test 0.000092
+rate 0.03 warmup_cosine final 0.000010 max 0.443164 test 0.000018
+rate 0.05 constant      final 0.000288 max 58.730236 test 0.000347
+rate 0.05 warmup_cosine final 0.000018 max 0.443164 test 0.000018
+rate 0.08 constant      final 0.010468 max 1954.713989 test 0.010906
+rate 0.08 warmup_cosine final 0.703515 max 7333.157715 test 0.814176
+batch 64 rate 0.01 final 0.000055 max 2.059011 test 0.000093
+batch 512 rate 0.01 final 0.000059 max 2.071434 test 0.000090
+batch 512 rate 0.08 final 0.007142 max 1938.706421 test 0.008957
+clip None final 0.000288 max 58.730236 test 0.000347
+clip 1.0 final 0.084983 max 327.613678 test 0.092601
+clip 0.1 final 0.006177 max 325.566437 test 0.005300
+
+wrote training.json
