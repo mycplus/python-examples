@@ -1,6 +1,7 @@
 name: recurrent-neural-networks
 
 on:
+  workflow_dispatch:
   push:
     paths: ['machine-learning/recurrent-neural-networks/**', '.github/workflows/recurrent-neural-networks.yml']
   pull_request:
