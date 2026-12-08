@@ -1,0 +1,9 @@
+seed 0: modes 8, close 0.359, nn 0.4777
+seed 1: modes 8, close 0.358, nn 0.5170
+seed 2: modes 1, close 0.159, nn 0.9252
+seed 3: modes 1, close 0.523, nn 0.3956
+seed 4: modes 5, close 0.304, nn 0.6191
+best seed 0 modes 8
+worst seed 3 modes 1
+real nearest-neighbour distance 0.011619
+wrote gan.json

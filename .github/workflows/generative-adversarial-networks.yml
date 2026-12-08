@@ -1,0 +1,48 @@
+name: generative-adversarial-networks
+
+on:
+  push:
+    paths: ['machine-learning/generative-adversarial-networks/**', '.github/workflows/generative-adversarial-networks.yml']
+  pull_request:
+    paths: ['machine-learning/generative-adversarial-networks/**', '.github/workflows/generative-adversarial-networks.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/generative-adversarial-networks
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/generative-adversarial-networks/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Coverage and collapse are within bounds
+        run: |
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/gan.json", encoding="utf-8"))
+          modes = [run["covered_modes"] for run in data["runs"]]
+          assert max(modes) == 8, modes
+          assert min(modes) <= 3, modes
+          assert sum(1 for value in modes if value == 8) >= 2, modes
+          assert data["real_nn_distance"] < 0.02
+          assert len(data["best"]["samples"]) == 1000
+          print("gan json ok", modes)
+          PY
