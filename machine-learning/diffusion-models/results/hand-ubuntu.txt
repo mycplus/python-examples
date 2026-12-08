@@ -1,0 +1,11 @@
+alpha bar at step 50 0.875615494251
+x_t [ 0.53840802 -0.31599117]
+posterior mean [ 0.5368867  -0.31535028]
+recovered mean [ 0.5368867  -0.31535028]
+posterior difference 2.220446049250313e-16
+numpy and torch forward difference 0.0
+empirical mean [ 0.46984117 -0.28109603]
+expected mean [ 0.46787164 -0.28072299]
+empirical variance [0.12514167 0.12455114]
+expected variance 0.12438450574931248
+wrote hand.json
