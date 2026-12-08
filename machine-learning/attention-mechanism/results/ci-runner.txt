@@ -1,0 +1,15 @@
+GitHub Actions run 47927999262 (commit 39de6fa, before the 8 Dec history rewrite; same code as 0fd7490).
+Printed by experiments.py before the JSON checks.
+
+windows-latest, Python 3.12:
+length 20  rnn 0.089249  weight on first 1.000000  max other 1.877e-16  attention 8.619e-16
+length 40  rnn 0.091745  weight on first 1.000000  max other 1.286e-20  attention 7.177e-16
+length 80  rnn 0.092163  weight on first 1.000000  max other 1.433e-20  attention 7.947e-16
+windows-latest, Python 3.14:
+length 20  rnn 0.089249  attention 6.065e-16
+length 40  rnn 0.091745  attention 7.566e-16
+length 80  rnn 0.092163  attention 7.514e-16
+ubuntu-24.04, Python 3.13:
+length 20  rnn 0.090370  weight on first 1.000000  max other 1.877e-16  attention 7.841e-16
+length 40  rnn 0.093265  weight on first 1.000000  max other 1.286e-20  attention 7.238e-16
+length 80  rnn 0.092042  weight on first 1.000000  max other 1.433e-20  attention 1.009e-15
