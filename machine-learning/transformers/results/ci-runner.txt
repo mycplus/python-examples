@@ -1,0 +1,7 @@
+GitHub Actions run 48052030780 (commit 6ce4dbe), test MSE printed by experiments.py.
+
+ubuntu-24.04 3.13: full 0.000239  one_head 0.000101  no_ffn 0.000485  no_residual 0.000058  no_norm 0.000011  no_attention 0.079585  one head weight 0.654
+ubuntu-24.04 3.14: full 0.000242  one_head 0.000101  no_ffn 0.000485  no_residual 0.000057  no_norm 0.000011  no_attention 0.079585  one head weight 0.654
+windows 3.12:      full 0.000241  one_head 0.000108  no_ffn 0.000484  no_residual 0.000055  no_norm 0.000011  no_attention 0.079585  one head weight 0.671
+windows 3.14:      full 0.000247  one_head 0.000116  no_ffn 0.000485  no_residual 0.000056  no_norm 0.000011  no_attention 0.079585
+Four-head weights on position zero, every job: [0.669, 0.185, 0.018, 0.068]
