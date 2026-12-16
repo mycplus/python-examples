@@ -16,3 +16,11 @@ batch 512 rate 0.08 test 0.008958
 clip None test 0.000347
 clip 1.0 test 0.000066
 clip 0.1 test 0.017376
+
+GitHub Actions run 48116154711 (commit 790bc04), read from the job logs on 17 Dec 2026:
+job               acc diff   0.08 warmup  0.08 const  clip 1.0  clip 0.1  batch512@0.08
+ubuntu 3.12       1.192e-06  0.178128     0.010901    0.098584  0.000041  0.008958
+ubuntu 3.13       3.576e-07  0.792204     0.011150    0.094264  0.000046  0.008958
+ubuntu 3.14       1.192e-06  0.520133     0.010908    0.100968  0.000016  0.008957
+windows 3.12-3.14 2.384e-07  3.573056     0.010901    0.000575  0.000090  0.008957
+No-clip 0.05 run: 0.000347 on every job.
