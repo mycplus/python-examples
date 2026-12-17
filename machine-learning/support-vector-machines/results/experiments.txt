@@ -1,0 +1,26 @@
+split (398, 30) (171, 30)
+pegasos {'lam': 0.0001, 'accuracy': 0.9415204678362573, 'hinge': 1.5883607819697927}
+pegasos {'lam': 0.001, 'accuracy': 0.9415204678362573, 'hinge': 0.18355781731408471}
+pegasos {'lam': 0.01, 'accuracy': 0.9590643274853801, 'hinge': 0.04281518990052248}
+LogisticRegression {'name': 'LogisticRegression', 'accuracy': 0.9590643274853801, 'f1': 0.9564362921716345, 'seconds': 0.0060100999544374645}
+LinearSVC {'name': 'LinearSVC', 'accuracy': 0.9532163742690059, 'f1': 0.9497354497354498, 'support_vectors': 27, 'seconds': 0.0021992999827489257}
+RBF SVC {'name': 'RBF SVC', 'accuracy': 0.9532163742690059, 'f1': 0.9500584112149533, 'support_vectors': 96, 'seconds': 0.002764299977570772}
+scaling {'features': 'scaled', 'accuracy': 0.9532163742690059, 'f1': 0.9500584112149533, 'support_vectors': 96}
+scaling {'features': 'raw', 'accuracy': 0.9064327485380117, 'f1': 0.8956362526701251, 'support_vectors': 105}
+C {'c': 0.01, 'accuracy': 0.6257309941520468, 'f1': 0.38489208633093525, 'support_vectors': 298}
+C {'c': 0.1, 'accuracy': 0.9181286549707602, 'f1': 0.912037037037037, 'support_vectors': 183}
+C {'c': 1.0, 'accuracy': 0.9532163742690059, 'f1': 0.9500584112149533, 'support_vectors': 96}
+C {'c': 10.0, 'accuracy': 0.9473684210526315, 'f1': 0.9439895185063871, 'support_vectors': 74}
+C {'c': 100.0, 'accuracy': 0.935672514619883, 'f1': 0.931948916464672, 'support_vectors': 70}
+gamma {'gamma': 0.0001, 'accuracy': 0.7602339181286549, 'f1': 0.683975659229209, 'support_vectors': 291}
+gamma {'gamma': 0.001, 'accuracy': 0.9532163742690059, 'f1': 0.9486486486486487, 'support_vectors': 157}
+gamma {'gamma': 0.01, 'accuracy': 0.9532163742690059, 'f1': 0.9493933116306599, 'support_vectors': 85}
+gamma {'gamma': 0.1, 'accuracy': 0.9239766081871345, 'f1': 0.9195759921855216, 'support_vectors': 166}
+gamma {'gamma': 1.0, 'accuracy': 0.631578947368421, 'f1': 0.4016662038322688, 'support_vectors': 397}
+gamma {'gamma': 10.0, 'accuracy': 0.6257309941520468, 'f1': 0.38489208633093525, 'support_vectors': 398}
+margin model [-2.493414246815789, -0.5571640875645723] 0.5235167909743338 0.8596491228070176 107
+gamma rounded [(0.0001, '0.7602'), (0.001, '0.9532'), (0.01, '0.9532'), (0.1, '0.9240'), (1.0, '0.6316'), (10.0, '0.6257')]
+c rounded [(0.01, '0.6257'), (0.1, '0.9181'), (1.0, '0.9532'), (10.0, '0.9474'), (100.0, '0.9357')]
+pegasos rounded [(0.0001, '0.9415', '1.5884'), (0.001, '0.9415', '0.1836'), (0.01, '0.9591', '0.0428')]
+models rounded [('LogisticRegression', '0.9591', '0.9564'), ('LinearSVC', '0.9532', '0.9497'), ('RBF SVC', '0.9532', '0.9501')]
+wrote svm.json

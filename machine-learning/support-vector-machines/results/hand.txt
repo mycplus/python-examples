@@ -1,0 +1,11 @@
+weights [-1. -1.] bias 3.0
+support vectors [[2. 2.]
+ [1. 1.]]
+margin 1.414213562373095
+decision function [-1. -2. -2.  1.]
+manual dot product [-1. -2. -2.  1.]
+decision difference 0.0
+rbf manual [0.01831564 0.011109  ]
+rbf library [0.01831564 0.011109  ]
+kernel difference 0.0
+wrote hand.json
