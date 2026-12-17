@@ -1,0 +1,9 @@
+base score 6.75
+first sample leaves [1, 1, 1]
+first sample leaf values [-1.1, -0.620833, -0.843056]
+first sample manual 4.186111 margin 4.186111
+first leaf sum -2.563889
+manual against margin 3.329e-07
+contributions against margin 4.768e-07
+predict against margin 0.000e+00
+wrote hand.json
