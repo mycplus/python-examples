@@ -1,0 +1,15 @@
+GitHub Actions, workflow diffusion-models, commit bec766c, run of 2026-12-08
+Runner image version 20261111.635; torch 2.15.0, numpy 2.5.5, scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 10 tests OK, posterior difference 2.220e-16, bounds check "diffusion json ok"
+
+job           os                  python   train_s  200-step_s  50-step_s  final_loss  sample_nn   fast_nn   real_nn
+147788885512  ubuntu-24.04        3.12.16  25.9052  0.122671    0.0307732  0.482556    0.0152590   0.129814  0.00968963
+147788884958  ubuntu-24.04        3.13.18  21.7855  0.0816873   0.0205218  0.482556    0.0152599   0.129814  0.00968963
+147788885612  ubuntu-24.04        3.14.10  16.6586  0.0946471   0.0237118  0.482556    0.0152590   0.129814  0.00968963
+147788885680  windows-2025-vs2026 3.12.10  45.6052  0.223829    0.0699382  0.482556    0.0152591   0.129814  0.00968963
+147788885362  windows-2025-vs2026 3.13.17  44.0831  0.254386    0.0643159  0.482556    0.0152591   0.129814  0.00968963
+147788885662  windows-2025-vs2026 3.14.10  43.9828  0.203069    0.0502559  0.482556    0.0152591   0.129814  0.00968963
+
+Denoising MSE on every job: 0.7319 (0-50), 0.5533 (50-100), 0.2977 (100-150), 0.1249 (150-200)
+The sample distance agrees to five decimals (0.01526) across all six jobs; the seventh significant digit
+differs by platform. Timings depend on the runner and are not compared.

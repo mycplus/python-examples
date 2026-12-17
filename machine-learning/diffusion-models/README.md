@@ -8,7 +8,7 @@ Companion code for [Diffusion Models](https://www.mycplus.com/computer-science/a
 | `hand_check.py` | The forward value, the posterior identity and the marginal statistics |
 | `experiments.py` | Training, sampling at 200 and 50 steps, nearest-neighbour distances and the denoising error |
 | `tests/` | 10 tests for the schedule, the forward and reverse formulas, the output shapes, training progress and the data |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | The hand check on Windows 11 (`hand.txt`, `hand-windows.json`) and Ubuntu 24.04.5 (`hand-ubuntu.*`), the experiment on Ubuntu 24.04.5 (`experiments-ubuntu.txt`, `diffusion-ubuntu.json`, `diffusion.json`), and the six CI runs on Ubuntu and Windows (`ci-runner.txt`) |
 
 ## Data
 
