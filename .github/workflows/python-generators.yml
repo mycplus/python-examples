@@ -1,0 +1,63 @@
+name: python-generators
+
+on:
+  push:
+    paths: ['python/python-generators/**', '.github/workflows/python-generators.yml']
+  pull_request:
+    paths: ['python/python-generators/**', '.github/workflows/python-generators.yml']
+
+defaults:
+  run:
+    working-directory: python/python-generators
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: python/python-generators/requirements-dev.txt
+      - name: Install lint tool
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Values, peaks and streaming are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/pipelines.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert hand["list_comp"] == [4, 16, 36]
+          assert hand["next_three"] == [4, 16, 36] and hand["exhausted"] is True
+          assert hand["fib_ten"] == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+          assert hand["flatten"] == hand["flat_comp"] == [1, 2, 3, 4, 5]
+          assert hand["iterator_protocol"] == {"iter_is_self": True, "values": [3, 2, 1]}
+          assert hand["single_use"] == {"first": [0, 1, 4, 9, 16], "second": []}
+          assert hand["leaked_variable"] == "outer"
+          assert data["n"] == 1000000
+          assert data["squares"]["equal"] is True
+          assert data["sum"]["equal"] is True
+          assert data["take_ten"]["equal"] is True
+          assert data["take_ten"]["values"] == [0, 4, 16, 36, 64, 100, 144, 196, 256, 324]
+          assert data["file"]["equal"] is True and data["file"]["lines"] == 1000000
+          assert data["squares"]["loop_peak_mb"] > 30 and data["squares"]["comp_peak_mb"] > 30
+          assert data["sum"]["generator_peak_kb"] < 5 and data["sum"]["list_peak_mb"] > 30
+          assert data["take_ten"]["lazy_peak_kb"] < 5 and data["take_ten"]["material_peak_mb"] > 15
+          assert data["file"]["stream_peak_kb"] < 1000 and data["file"]["readlines_peak_mb"] > 50
+          assert data["take_ten"]["lazy_ms"] < data["take_ten"]["material_ms"]
+          assert data["single_use"] == {"first": [0, 1, 4, 9, 16], "second": []}
+          print("generators json ok", data["sum"], data["take_ten"]["lazy_peak_kb"])
+          PY

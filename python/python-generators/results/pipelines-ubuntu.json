@@ -1,0 +1,69 @@
+{
+  "python": "3.12.3",
+  "system": "Linux 5.15.146.1-microsoft-standard-WSL2",
+  "n": 1000000,
+  "squares": {
+    "loop_ms": 55.1,
+    "comp_ms": 43.3,
+    "loop_peak_mb": 40.45,
+    "comp_peak_mb": 40.45,
+    "equal": true
+  },
+  "sum": {
+    "generator_ms": 52.4,
+    "list_ms": 58.3,
+    "generator_peak_kb": 0.46,
+    "list_peak_mb": 40.45,
+    "equal": true
+  },
+  "take_ten": {
+    "lazy_ms": 0.002,
+    "material_ms": 50.6,
+    "lazy_peak_kb": 0.61,
+    "material_peak_mb": 20.17,
+    "values": [
+      0,
+      4,
+      16,
+      36,
+      64,
+      100,
+      144,
+      196,
+      256,
+      324
+    ],
+    "equal": true
+  },
+  "file": {
+    "lines": 1000000,
+    "size_mb": 9.8,
+    "stream_ms": 52.6,
+    "readlines_ms": 51.9,
+    "stream_peak_kb": 22.1,
+    "readlines_peak_mb": 68.02,
+    "equal": true
+  },
+  "single_use": {
+    "first": [
+      0,
+      1,
+      4,
+      9,
+      16
+    ],
+    "second": []
+  },
+  "fib_ten": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    21,
+    34
+  ]
+}

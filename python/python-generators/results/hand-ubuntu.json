@@ -1,0 +1,68 @@
+{
+  "list_comp": [
+    4,
+    16,
+    36
+  ],
+  "next_three": [
+    4,
+    16,
+    36
+  ],
+  "exhausted": true,
+  "dict_comp": {
+    "1": 1,
+    "2": 4,
+    "3": 9
+  },
+  "set_comp": [
+    0,
+    1,
+    2
+  ],
+  "fib_ten": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    21,
+    34
+  ],
+  "flatten": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "flat_comp": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "iterator_protocol": {
+    "iter_is_self": true,
+    "values": [
+      3,
+      2,
+      1
+    ]
+  },
+  "single_use": {
+    "first": [
+      0,
+      1,
+      4,
+      9,
+      16
+    ],
+    "second": []
+  },
+  "leaked_variable": "outer"
+}

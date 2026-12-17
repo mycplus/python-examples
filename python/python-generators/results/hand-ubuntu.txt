@@ -1,0 +1,10 @@
+list comp [4, 16, 36]
+next three 4 16 36 exhausted True
+dict comp {1: 1, 2: 4, 3: 9}
+set comp [0, 1, 2]
+fib ten [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+flatten [1, 2, 3, 4, 5] flat comp [1, 2, 3, 4, 5]
+countdown {'iter_is_self': True, 'values': [3, 2, 1]} type Countdown
+single use [0, 1, 4, 9, 16] []
+comprehension variable after outer
+wrote hand.json
