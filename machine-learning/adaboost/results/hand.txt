@@ -1,0 +1,10 @@
+errors [0.25     0.166667 0.3     ]
+library errors [0.25     0.166667 0.3     ]
+alphas [1.098612 1.609438 0.847298]
+library alphas [1.098612 1.609438 0.847298]
+weights after round 1 [0.083333 0.083333 0.083333 0.25     0.083333 0.25     0.083333 0.083333]
+votes [0 0 1 1 1 1 1 1] library [0 0 1 1 1 1 1 1]
+breast errors difference 3.331e-16
+breast alphas difference 1.554e-15
+breast votes agreement 1.0
+wrote hand.json
