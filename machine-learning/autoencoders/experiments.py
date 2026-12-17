@@ -13,6 +13,8 @@ import autoencoder
 RESULTS = Path(__file__).resolve().parent / "results"
 LATENTS = (2, 4, 8, 16, 32)
 EPOCHS = 600
+LONG_EPOCHS = 6000
+LONG_LATENTS = (8, 32)
 LR = 2e-3
 
 
@@ -41,6 +43,28 @@ def main() -> None:
         print(
             f"latent {latent:>2}  linear {rows[-1]['linear']:.6f}  "
             f"nonlinear {rows[-1]['nonlinear']:.6f}  pca {rows[-1]['pca']:.6f}"
+        )
+
+    long_rows = []
+    for latent in LONG_LATENTS:
+        torch.manual_seed(0)
+        linear = autoencoder.Autoencoder(latent=latent, linear=True)
+        autoencoder.train(linear, train_x, epochs=LONG_EPOCHS, lr=LR)
+        torch.manual_seed(0)
+        nonlinear = autoencoder.Autoencoder(latent=latent, linear=False)
+        autoencoder.train(nonlinear, train_x, epochs=LONG_EPOCHS, lr=LR)
+        long_rows.append(
+            {
+                "latent": latent,
+                "steps": LONG_EPOCHS,
+                "linear": autoencoder.evaluate(linear, test_x),
+                "nonlinear": autoencoder.evaluate(nonlinear, test_x),
+                "pca": autoencoder.pca_error(train_x, test_x, latent),
+            }
+        )
+        print(
+            f"long latent {latent:>2}  steps {LONG_EPOCHS}  linear {long_rows[-1]['linear']:.6f}  "
+            f"nonlinear {long_rows[-1]['nonlinear']:.6f}  pca {long_rows[-1]['pca']:.6f}"
         )
 
     noisy_test = autoencoder.add_noise(test_x, 0.30, 11)
@@ -74,6 +98,7 @@ def main() -> None:
 
     payload = {
         "rows": rows,
+        "long_rows": long_rows,
         "denoise": denoise,
         "codes": code_points,
         "originals": sample.numpy().tolist(),

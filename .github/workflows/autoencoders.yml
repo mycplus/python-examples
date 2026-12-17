@@ -45,5 +45,10 @@ jobs:
           denoise = data["denoise"]
           assert denoise["denoised"] < denoise["noisy_baseline"]
           assert denoise["denoised"] < 1.5 * denoise["clean_input"]
+          long_rows = {row["latent"]: row for row in data["long_rows"]}
+          for latent in (8, 32):
+              assert long_rows[latent]["linear"] < 1.05 * long_rows[latent]["pca"], long_rows[latent]
+          assert long_rows[32]["nonlinear"] < 0.5 * rows[32]["nonlinear"], long_rows[32]
+          assert long_rows[8]["nonlinear"] < rows[8]["nonlinear"], long_rows[8]
           print("autoencoder json ok", denoise)
           PY

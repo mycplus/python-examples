@@ -5,9 +5,9 @@ Companion code for [Autoencoders](https://www.mycplus.com/computer-science/ai/au
 | File | What it is |
 | --- | --- |
 | `autoencoder.py` | The data split, the linear and nonlinear models, training, the PCA baseline and the noise helper |
-| `experiments.py` | Reconstruction by latent size, the denoiser, the latent codes and the reconstruction grid |
+| `experiments.py` | Reconstruction by latent size at 600 steps, a 6,000-step run at latents 8 and 32, the denoiser, the latent codes and the reconstruction grid |
 | `tests/` | 8 tests for the split, pixel range, output shapes, training progress, PCA, noise and the denoiser shape |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | Ubuntu 24.04.5 run of the current script (`experiments-ubuntu.txt`, `autoencoders-ubuntu.json`, `python-ubuntu.txt`), an earlier Windows 11 run without the 6,000-step rows (`experiments.txt`, `autoencoders-windows.json`), and the CI runs (`ci-runner.txt`) |
 
 ## Data
 
@@ -26,5 +26,5 @@ python -m unittest discover -s tests -v
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows, with PyTorch 2.15.0, NumPy 2.5.5 and scikit-learn 1.9.1.
 - `ruff check` is clean.
 - The 8 tests pass.
-- The JSON is checked against bounds: at latent 2 the nonlinear model beats the linear one, at latent 8 the nonlinear model beats PCA, at latent 32 PCA beats the nonlinear model, and the denoiser improves on the noisy baseline.
-- The numbers are checked with tolerances; the table reproduced exactly across builds.
+- The JSON is checked against bounds: at latent 2 the nonlinear model beats the linear one, at latent 8 the nonlinear model beats PCA, at latent 32 PCA beats the nonlinear model, and the denoiser improves on the noisy baseline. With 6,000 steps the linear model comes within 5 percent of PCA at latents 8 and 32, and the nonlinear model at latent 32 at least halves its 600-step error.
+- The numbers are checked with tolerances. The linear and PCA columns match across builds; the nonlinear column differs in the sixth decimal between Linux and Windows.
