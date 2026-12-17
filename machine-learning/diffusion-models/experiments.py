@@ -74,7 +74,7 @@ def main() -> None:
 
     payload = {
         "metrics": metrics,
-        "train_points": train_points[:800].tolist(),
+        "train_points": train_points[::5].tolist(),
         "samples": samples[:800].tolist(),
         "fast_samples": fast_samples[:400].tolist(),
         "losses": losses[::100],
