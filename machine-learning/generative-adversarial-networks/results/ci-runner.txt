@@ -1,0 +1,15 @@
+GitHub Actions, workflow generative-adversarial-networks, commit f8279d7, run of 2026-12-08
+torch 2.15.0 and numpy 2.5.5 from requirements.txt
+Every job: ruff clean, 9 tests OK, bounds check "gan json ok"
+Format per seed: seed/modes covered/share near the ring/nearest-neighbour distance
+
+job           os                  python   seeds                                                                                     real_nn
+147809767147  ubuntu-24.04        3.12.16  0/8/0.360/0.4776 1/8/0.359/0.5170 2/1/0.159/0.9253 3/1/0.523/0.3956 4/5/0.304/0.6191  0.011619
+147809766574  ubuntu-24.04        3.13.18  0/8/0.360/0.4776 1/8/0.359/0.5170 2/1/0.159/0.9253 3/1/0.523/0.3956 4/5/0.304/0.6191  0.011619
+147809767563  ubuntu-24.04        3.14.10  0/8/0.360/0.4776 1/8/0.358/0.5170 2/1/0.159/0.9253 3/1/0.523/0.3956 4/5/0.303/0.6194  0.011619
+147809766887  windows-2025-vs2026 3.12.10  0/8/0.360/0.4776 1/8/0.358/0.5170 2/1/0.159/0.9254 3/1/0.523/0.3956 4/5/0.304/0.6191  0.011619
+147809766977  windows-2025-vs2026 3.13.17  0/8/0.360/0.4776 1/8/0.358/0.5170 2/1/0.159/0.9254 3/1/0.523/0.3956 4/5/0.304/0.6191  0.011619
+147809766996  windows-2025-vs2026 3.14.10  0/8/0.360/0.4776 1/8/0.358/0.5170 2/1/0.159/0.9254 3/1/0.523/0.3956 4/5/0.304/0.6191  0.011619
+
+The mode pattern 8, 8, 1, 1, 5 is identical on every job. Shares agree to two decimals and distances to
+three; the fourth decimal differs by platform.

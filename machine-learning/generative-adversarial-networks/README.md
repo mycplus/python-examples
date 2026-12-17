@@ -7,7 +7,7 @@ Companion code for [Generative Adversarial Networks](https://www.mycplus.com/com
 | `gan.py` | The eight-Gaussian data, the generator and discriminator, the training loop and the coverage metric |
 | `experiments.py` | Five seeds, coverage counts, nearest-neighbour distances, and the best and collapsed runs |
 | `tests/` | 9 tests for coverage, the network shapes, the data radius, the training history and the noise |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | Captured output and JSON from Windows 11 (`experiments.txt`, `gan-windows.json`) and Ubuntu 24.04.5 (`experiments-ubuntu.txt`, `gan-ubuntu.json`), and the six CI runs on Ubuntu and Windows (`ci-runner.txt`) |
 
 ## Data
 
