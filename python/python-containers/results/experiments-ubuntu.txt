@@ -1,0 +1,13 @@
+python 3.12.3 | Linux 5.15.146.1-microsoft-standard-WSL2
+rows 200000 unique ids 49130 queries 1000 hits 804
+membership ms list 558.5 set 0.056 dict 0.066 list_over_set 9959
+scaling {'rows': 10000, 'list_ms': 65.9, 'set_ms': 0.04, 'dict_ms': 0.05}
+scaling {'rows': 50000, 'list_ms': 248.9, 'set_ms': 0.05, 'dict_ms': 0.057}
+scaling {'rows': 100000, 'list_ms': 385.2, 'set_ms': 0.055, 'dict_ms': 0.064}
+scaling {'rows': 200000, 'list_ms': 556.5, 'set_ms': 0.057, 'dict_ms': 0.068}
+dedupe {'set_ms': 6.05, 'dict_ms': 11.18, 'unique': 49130, 'order_matches': True, 'first_five': [25247, 49673, 27562, 2653, 16968]}
+counting {'counter_ms': 7.51, 'manual_ms': 11.14, 'equal': True, 'top': [['cart', 25212], ['logout', 25197], ['search', 25130], ['purchase', 25043], ['support', 24975]]}
+pairs {'tuple_ms': 19.85, 'string_ms': 30.26, 'equal': True, 'total': 200000, 'top': [['west|logout', 4285], ['north|support', 4283], ['east|cart', 4266]]}
+sizes {'list_bytes': 1624056, 'tuple_bytes': 1600040, 'set_bytes': 2097368, 'dict_bytes': 2621528, 'set_peak_mb': 2.622, 'dict_peak_mb': 3.932} built 49130 49130
+groups {'central': 33334, 'east': 33396, 'island': 33019, 'north': 33583, 'south': 33120, 'west': 33548}
+wrote containers.json

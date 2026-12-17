@@ -1,0 +1,61 @@
+{
+  "ids": [
+    1,
+    2,
+    1,
+    3,
+    2,
+    1
+  ],
+  "ordered_unique": [
+    1,
+    2,
+    3
+  ],
+  "set_unique": [
+    1,
+    2,
+    3
+  ],
+  "queries": [
+    1,
+    4,
+    2,
+    7
+  ],
+  "expected_hits": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "list_hits": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "set_hits": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "dict_hits": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "event_counts": {
+    "buy": 3,
+    "view": 3
+  },
+  "manual_equal": true,
+  "pairs": {
+    "north|buy": 2,
+    "north|view": 1,
+    "south|buy": 1,
+    "south|view": 2
+  }
+}

@@ -1,0 +1,8 @@
+ordered unique [1, 2, 3] set [1, 2, 3]
+queries [1, 4, 2, 7] expected [True, False, True, False]
+list [True, False, True, False] set [True, False, True, False] dict [True, False, True, False]
+event counts {'buy': 3, 'view': 3}
+manual counts match True
+pair counts [('north|buy', 2), ('north|view', 1), ('south|buy', 1), ('south|view', 2)]
+pair total 6
+wrote hand.json
