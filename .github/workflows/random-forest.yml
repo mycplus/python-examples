@@ -1,0 +1,60 @@
+name: random-forest
+
+on:
+  push:
+    paths: ['machine-learning/random-forest/**', '.github/workflows/random-forest.yml']
+  pull_request:
+    paths: ['machine-learning/random-forest/**', '.github/workflows/random-forest.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/random-forest
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/random-forest/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Ensemble, OOB and importance are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/random_forest.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert hand["probability_difference"] < 1e-12
+          assert hand["vote"] == hand["forest_predict"]
+          assert hand["oob_difference"] < 1e-10, hand["oob_difference"]
+          models = {row["name"]: row for row in data["models"]}
+          assert models["RandomForest"]["accuracy"] > models["Bagging"]["accuracy"] > models["DecisionTree"]["accuracy"]
+          assert models["RandomForest"]["accuracy"] > 0.95
+          trees = {row["trees"]: row for row in data["tree_counts"]}
+          assert trees[1]["oob"] < 0.5
+          assert trees[100]["accuracy"] > trees[1]["accuracy"] + 0.15
+          assert trees[25]["accuracy"] > trees[5]["accuracy"]
+          features = {row["max_features"]: row for row in data["max_features"]}
+          assert features["1.0"]["accuracy"] < features["sqrt"]["accuracy"]
+          importance = data["importance"]
+          assert importance["mdi_top"][0] == 21
+          assert importance["perm_top"][0] == 21
+          assert 36 in importance["mdi_top"] and 36 not in importance["perm_top"]
+          print("random forest json ok", models["RandomForest"]["accuracy"], trees[1]["oob"], trees[100]["oob"])
+          PY

@@ -1,0 +1,12 @@
+tree probabilities for first test sample
+  tree 0: [0. 1. 0. 0. 0. 0. 0. 0. 0. 0.]
+  tree 1: [0. 1. 0. 0. 0. 0. 0. 0. 0. 0.]
+  tree 2: [0. 0. 0. 0. 1. 0. 0. 0. 0. 0.]
+mean [0.     0.6667 0.     0.     0.3333 0.     0.     0.     0.     0.    ]
+forest [0.     0.6667 0.     0.     0.3333 0.     0.     0.     0.     0.    ]
+probability difference 0.0
+majority vote [1 4 5 6 9] forest predict [1 4 5 6 9]
+three-tree OOB manual 0.786307 sklearn 0.622912
+manual OOB 0.973747 sklearn OOB 0.973747
+OOB difference 0.0
+wrote hand.json
