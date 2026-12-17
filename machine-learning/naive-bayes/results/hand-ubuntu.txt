@@ -1,0 +1,17 @@
+vocabulary ['barked' 'cat' 'dog' 'ran' 'sat' 'slept' 'the']
+priors [0.5 0.5]
+  barked   A 0.076923  B 0.153846
+  cat      A 0.230769  B 0.076923
+  dog      A 0.076923  B 0.230769
+  ran      A 0.076923  B 0.153846
+  sat      A 0.153846  B 0.076923
+  slept    A 0.153846  B 0.076923
+  the      A 0.230769  B 0.230769
+query counts [[0 0 1 0 0 1 1]]
+log joint [[-6.59623578 -6.19077068]]
+probability [[0.4 0.6]]
+predicted B
+sklearn priors [-0.69314718 -0.69314718]
+sklearn predicted [1]
+probability difference 2.220e-16
+wrote hand.json

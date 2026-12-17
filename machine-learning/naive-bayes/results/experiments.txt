@@ -1,0 +1,17 @@
+vocabulary 12270 train 2254 test 1499
+scratch check {'agreement': 1.0, 'scratch_accuracy': 0.8779186124082722, 'library_accuracy': 0.8779186124082722, 'probability_difference': 3.214650767802141e-13, 'log_probability_difference': 7.566995918750763e-10}
+scratch rounded p 3.21465e-13 logp 7.566996e-10
+MultinomialNB {'name': 'MultinomialNB', 'accuracy': 0.8779, 'f1': 0.8762, 'log_loss': 1.1209, 'brier': 0.2028}
+BernoulliNB {'name': 'BernoulliNB', 'accuracy': 0.7452, 'f1': 0.7374, 'log_loss': 3.0932, 'brier': 0.4757}
+ComplementNB {'name': 'ComplementNB', 'accuracy': 0.8819, 'f1': 0.8803, 'log_loss': 0.6716, 'brier': 0.1722}
+LogisticRegression {'name': 'LogisticRegression', 'accuracy': 0.8572, 'f1': 0.8542, 'log_loss': 0.6542, 'brier': 0.3196}
+alpha 0.01 {'alpha': 0.01, 'accuracy': 0.8712474983322215, 'f1': 0.8699860350688174, 'log_loss': 1.6323342262413398}
+alpha 0.1 {'alpha': 0.1, 'accuracy': 0.8765843895930621, 'f1': 0.8753289648408562, 'log_loss': 1.3688398177832688}
+alpha 0.5 {'alpha': 0.5, 'accuracy': 0.8779186124082722, 'f1': 0.8763787154085045, 'log_loss': 1.1937849438580443}
+alpha 1.0 {'alpha': 1.0, 'accuracy': 0.8779186124082722, 'f1': 0.8761870903771096, 'log_loss': 1.1209258081266205}
+alpha 2.0 {'alpha': 2.0, 'accuracy': 0.8765843895930621, 'f1': 0.8748452752628646, 'log_loss': 1.0427753228962724}
+alpha 5.0 {'alpha': 5.0, 'accuracy': 0.8645763842561708, 'f1': 0.8624805803936905, 'log_loss': 0.9374194777610625}
+reliability rounded MultinomialNB [(0.265, 0.333, 51), (0.516, 0.571, 14), (0.589, 0.5, 16), (0.664, 0.667, 12), (0.734, 0.45, 20), (0.815, 0.444, 18), (0.886, 0.639, 36), (0.998, 0.932, 1320)]
+reliability rounded LogisticRegression [(0.296, 0.407, 150), (0.362, 0.614, 184), (0.438, 0.831, 172), (0.512, 0.936, 188), (0.586, 0.949, 158), (0.664, 0.995, 185), (0.737, 0.988, 167), (0.809, 0.986, 141), (0.886, 1.0, 102), (0.956, 1.0, 52)]
+alpha rounded [(0.01, '0.8712', '0.8700', '1.6323'), (0.1, '0.8766', '0.8753', '1.3688'), (0.5, '0.8779', '0.8764', '1.1938'), (1.0, '0.8779', '0.8762', '1.1209'), (2.0, '0.8766', '0.8748', '1.0428'), (5.0, '0.8646', '0.8625', '0.9374')]
+wrote naive_bayes.json
