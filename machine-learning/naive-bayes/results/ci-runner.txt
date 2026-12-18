@@ -1,0 +1,20 @@
+GitHub Actions, workflow naive-bayes, commit 578564b, run of 2026-12-17
+numpy 2.5.5 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 9 tests OK, hand probability difference 2.220e-16, vocabulary 12270, bounds check "naive bayes json ok"
+Models as accuracy/macro F1/log loss/Brier in the order MultinomialNB, BernoulliNB, ComplementNB, LogisticRegression
+
+job           os                  python   scratch p    scratch logp
+153995846405  ubuntu-24.04        3.12.16  4.26159e-13  7.057679e-10
+153995846389  ubuntu-24.04        3.13.18  4.78562e-13  6.912160e-10
+153995846455  ubuntu-24.04        3.14.10  4.78562e-13  6.912160e-10
+153995846485  windows-2025-vs2026 3.12.10  3.21465e-13  7.566996e-10
+153995846344  windows-2025-vs2026 3.13.17  3.21465e-13  7.566996e-10
+153995845785  windows-2025-vs2026 3.14.11  3.21465e-13  7.566996e-10
+
+Identical on every job:
+  models  0.8779/0.8762/1.1209/0.2028 0.7452/0.7374/3.0932/0.4757 0.8819/0.8803/0.6716/0.1722 0.8572/0.8542/0.6542/0.3196
+  MultinomialNB top reliability bin (confidence, accuracy, count)       (0.998, 0.932, 1320)
+  LogisticRegression top reliability bin (confidence, accuracy, count)  (0.956, 1.0, 52)
+  alpha sweep accuracy, macro F1 and log loss to four decimals
+Scratch predictions agree with scikit-learn on all 1,499 test documents on every job; the probability
+differences vary with the platform's floating-point summation order and stay below 5e-13.

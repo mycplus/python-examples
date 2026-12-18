@@ -8,7 +8,7 @@ Companion code for [Naive Bayes](https://www.mycplus.com/computer-science/ai/nai
 | `hand_check.py` | The six-word corpus worked by hand and checked against scikit-learn |
 | `experiments.py` | The scratch-vs-library check, the four models, the alpha sweep, the reliability bins and the Brier score |
 | `tests/` | 9 tests for the hand values, smoothing, scikit-learn agreement, vectorizer shapes and the metric helpers |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | Captured output and JSON from Windows 11 (`experiments.txt`, `hand.txt`, `*-windows.json`) and Ubuntu 24.04.5 (`*-ubuntu.*`), and the six CI runs on Ubuntu and Windows (`ci-runner.txt`) |
 
 ## Data
 
