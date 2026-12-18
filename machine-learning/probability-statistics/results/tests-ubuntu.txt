@@ -1,0 +1,15 @@
+test_false_positive_rate (test_probability.TestAB.test_false_positive_rate) ... ok
+test_power (test_probability.TestAB.test_power) ... ok
+test_diabetes_correlations (test_probability.TestCorrelation.test_diabetes_correlations) ... ok
+test_one_outlier_moves_pearson (test_probability.TestCorrelation.test_one_outlier_moves_pearson) ... ok
+test_ab_z_test (test_probability.TestHand.test_ab_z_test) ... ok
+test_bernoulli_moments (test_probability.TestHand.test_bernoulli_moments) ... ok
+test_screening_counts (test_probability.TestHand.test_screening_counts) ... ok
+test_interval_coverage (test_probability.TestSampling.test_interval_coverage) ... ok
+test_sampling_distribution (test_probability.TestSampling.test_sampling_distribution) ... ok
+test_screening_simulation (test_probability.TestScreening.test_screening_simulation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.857s
+
+OK

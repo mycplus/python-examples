@@ -1,0 +1,32 @@
+{
+  "population": 10000,
+  "prevalence": 0.01,
+  "sensitivity": 0.9,
+  "specificity": 0.95,
+  "diseased": 100,
+  "healthy": 9900,
+  "tp": 90,
+  "fn": 10,
+  "tn": 9405,
+  "fp": 495,
+  "positive_total": 585,
+  "ppv": 0.1538,
+  "formula": 0.1538,
+  "npv": 0.9989,
+  "ab": {
+    "a": 100,
+    "b": 110,
+    "n_per": 1000,
+    "p1": 0.1,
+    "p2": 0.11,
+    "pooled": 0.105,
+    "se": 0.0137,
+    "z": 0.7294,
+    "p_value": 0.4657
+  },
+  "bernoulli": {
+    "mean": 0.01,
+    "variance": 0.0099,
+    "sd": 0.0995
+  }
+}

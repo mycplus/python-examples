@@ -1,0 +1,31 @@
+screening {'prevalence': 0.01, 'tp': 1828, 'fp': 9894, 'fn': 205, 'tn': 188073, 'ppv': 0.1559, 'formula': 0.1538, 'npv': 0.9989}
+screening {'prevalence': 0.05, 'tp': 9045, 'fp': 9523, 'fn': 991, 'tn': 180441, 'ppv': 0.4871, 'formula': 0.4865, 'npv': 0.9945}
+screening {'prevalence': 0.1, 'tp': 18033, 'fp': 8862, 'fn': 1987, 'tn': 171118, 'ppv': 0.6705, 'formula': 0.6667, 'npv': 0.9885}
+screening alt {'prevalence': 0.01, 'specificity': 0.99, 'tp': 1839, 'fp': 1994, 'fn': 203, 'tn': 195964, 'ppv': 0.4798, 'formula': 0.4762}
+sampling {'n': 10, 'mean_of_means': 0.9975, 'sd_of_means': 0.3172, 'theory': 0.3162}
+sampling {'n': 30, 'mean_of_means': 0.9947, 'sd_of_means': 0.1853, 'theory': 0.1826}
+sampling {'n': 100, 'mean_of_means': 0.9952, 'sd_of_means': 0.1006, 'theory': 0.1}
+sampling {'n': 300, 'mean_of_means': 0.9987, 'sd_of_means': 0.0569, 'theory': 0.0577}
+coverage {'n': 10, 'z_coverage': 0.9505, 't_coverage': 0.906, 't_critical': 2.262}
+coverage {'n': 30, 'z_coverage': 0.952, 't_coverage': 0.93, 't_critical': 2.045}
+coverage {'n': 100, 'z_coverage': 0.954, 't_coverage': 0.948, 't_critical': 1.984}
+coverage {'n': 300, 'z_coverage': 0.948, 't_coverage': 0.9475, 't_critical': 1.968}
+ab {'n_per': 1000, 'control': 0.1, 'treatment': 0.1, 'significant': 111, 'rate': 0.0555}
+ab {'n_per': 1000, 'control': 0.1, 'treatment': 0.11, 'significant': 222, 'rate': 0.111}
+ab {'n_per': 1000, 'control': 0.1, 'treatment': 0.12, 'significant': 589, 'rate': 0.2945}
+ab {'n_per': 5000, 'control': 0.1, 'treatment': 0.1, 'significant': 109, 'rate': 0.0545}
+ab {'n_per': 5000, 'control': 0.1, 'treatment': 0.11, 'significant': 757, 'rate': 0.3785}
+ab {'n_per': 20000, 'control': 0.1, 'treatment': 0.1, 'significant': 96, 'rate': 0.048}
+ab {'n_per': 20000, 'control': 0.1, 'treatment': 0.11, 'significant': 1773, 'rate': 0.8865}
+corr {'feature': 'bmi', 'pearson': 0.5865, 'spearman': 0.5614}
+corr {'feature': 's5', 'pearson': 0.5659, 'spearman': 0.5894}
+corr {'feature': 'bp', 'pearson': 0.4415, 'spearman': 0.4162}
+corr {'feature': 's4', 'pearson': 0.4305, 'spearman': 0.4489}
+corr {'feature': 's3', 'pearson': -0.3948, 'spearman': -0.41}
+corr {'feature': 's6', 'pearson': 0.3825, 'spearman': 0.3508}
+corr {'feature': 's1', 'pearson': 0.212, 'spearman': 0.2324}
+corr {'feature': 'age', 'pearson': 0.1879, 'spearman': 0.1978}
+corr {'feature': 's2', 'pearson': 0.1741, 'spearman': 0.1958}
+corr {'feature': 'sex', 'pearson': 0.0431, 'spearman': 0.0374}
+corr clean {'pearson': 0.0555, 'spearman': 0.0853} outlier {'pearson': 0.5449, 'spearman': 0.1113}
+wrote probability.json

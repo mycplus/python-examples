@@ -1,0 +1,6 @@
+diseased 100 healthy 9900
+tp 90 fn 10 tn 9405 fp 495
+positive total 585 ppv 0.1538 formula 0.1538 npv 0.9989
+ab p1 0.1 p2 0.11 pooled 0.105 se 0.0137 z 0.7294 p 0.4657
+bernoulli p 0.01 mean 0.01 variance 0.0099 sd 0.0995
+wrote hand.json
