@@ -1,0 +1,18 @@
+test_raw_and_standardised_rankings (test_linear_algebra.TestCosine.test_raw_and_standardised_rankings) ... ok
+test_standardised_class_means_are_opposite (test_linear_algebra.TestCosine.test_standardised_class_means_are_opposite) ... ok
+test_least_squares_by_hand (test_linear_algebra.TestHand.test_least_squares_by_hand) ... ok
+test_matrix_product (test_linear_algebra.TestHand.test_matrix_product) ... ok
+test_vector_projection (test_linear_algebra.TestHand.test_vector_projection) ... ok
+test_condition_numbers (test_linear_algebra.TestLeastSquares.test_condition_numbers) ... ok
+test_exact_duplicate_is_rank_deficient (test_linear_algebra.TestLeastSquares.test_exact_duplicate_is_rank_deficient) ... ok
+test_near_duplicate_blows_up_coefficients (test_linear_algebra.TestLeastSquares.test_near_duplicate_blows_up_coefficients) ... ok
+test_normal_equations_match_sklearn (test_linear_algebra.TestLeastSquares.test_normal_equations_match_sklearn) ... ok
+test_explained_variance (test_linear_algebra.TestSVD.test_explained_variance) ... ok
+test_pca_and_eigenvalues_agree (test_linear_algebra.TestSVD.test_pca_and_eigenvalues_agree) ... ok
+test_reconstruction_error (test_linear_algebra.TestSVD.test_reconstruction_error) ... ok
+test_storage (test_linear_algebra.TestSVD.test_storage) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.050s
+
+OK

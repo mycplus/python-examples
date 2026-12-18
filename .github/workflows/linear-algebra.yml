@@ -1,0 +1,79 @@
+name: linear-algebra
+
+on:
+  push:
+    paths: ['machine-learning/linear-algebra/**', '.github/workflows/linear-algebra.yml']
+  pull_request:
+    paths: ['machine-learning/linear-algebra/**', '.github/workflows/linear-algebra.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/linear-algebra
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/linear-algebra/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Cosine, least squares, conditioning and SVD are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          import numpy as np
+          data = json.load(open("results/linear_algebra.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert hand["dot"] == 12 and hand["cosine"] == 0.6
+          assert hand["projection"] == [3.0, 0.0] and hand["residual_dot_v"] == 0.0
+          assert hand["product"] == [[19, 22], [43, 50]]
+          assert hand["transpose_identity"] is True
+          assert hand["slope"] == 1.5 and round(hand["intercept"], 4) == 0.3333
+          assert round(hand["sse"], 4) == 0.1667
+          cosine = data["cosine"]
+          assert cosine["raw_neighbour"] == 368 and cosine["z_neighbour"] == 77
+          assert cosine["top10_overlap"] == 1
+          assert cosine["mean_raw"] == 0.9752 and cosine["mean_z"] == -0.1192
+          assert cosine["class_mean_z"] == -1.0
+          ls = data["least_squares"]
+          assert ls["coef_diff"] < 1e-10
+          assert ls["orthogonality"] < 1e-9
+          assert ls["cond"] == 21.68 and ls["cond_ata"] == 470.1
+          assert ls["sse"] == 1263985.79 and ls["rmse"] == 53.4761
+          dup = data["duplicate"]
+          assert dup["rank"] == 11 and dup["columns"] == 12
+          rows = {row["label"]: row for row in dup["rows"]}
+          assert rows["baseline"]["coef0"] == -0.4761
+          assert rows["exact duplicate"]["coef0"] == -0.2381
+          assert rows["exact duplicate"]["coef_copy"] == -0.2381
+          assert abs(rows["exact duplicate"]["max_change"]) < 1e-10
+          near = next(row for row in dup["rows"] if "1e-08" in row["label"])
+          assert abs(near["coef0"]) > 1e7 and abs(near["coef_copy"]) > 1e7
+          assert near["coef0"] * near["coef_copy"] < 0
+          assert near["max_change"] < 5.0 and near["rmse"] < 54.0
+          svd = data["svd"]
+          assert svd["ratios"][0] == 0.4427
+          assert svd["cumulative"][4] == 0.8473 and svd["cumulative"][9] == 0.9516
+          assert svd["cumulative"][19] == 0.9956
+          assert svd["reconstruction"]["5"] == 0.3907 and svd["reconstruction"]["10"] == 0.2201
+          assert svd["pca5_explained"] == 0.8473
+          assert svd["matrix_bytes"] == 136560 and svd["rank5_bytes"] == 23960
+          print("linear algebra json ok", cosine["mean_raw"], ls["coef_diff"], svd["cumulative"][4])
+          PY
