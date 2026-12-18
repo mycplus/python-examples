@@ -1,0 +1,14 @@
+test_quadratic_steps (test_optim.TestHand.test_quadratic_steps) ... ok
+test_w2_first_three_steps (test_optim.TestHand.test_w2_first_three_steps) ... ok
+test_w2_sweep (test_optim.TestLearningRate.test_w2_sweep) ... ok
+test_batch_curve (test_optim.TestLeastSquares.test_batch_curve) ... ok
+test_batch_diverges_at_high_rate (test_optim.TestLeastSquares.test_batch_diverges_at_high_rate) ... ok
+test_data_and_optimum (test_optim.TestLeastSquares.test_data_and_optimum) ... ok
+test_minibatch_curve (test_optim.TestLeastSquares.test_minibatch_curve) ... ok
+test_sgd_curve (test_optim.TestLeastSquares.test_sgd_curve) ... ok
+test_steps_and_losses (test_optim.TestQuadratic.test_steps_and_losses) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.310s
+
+OK

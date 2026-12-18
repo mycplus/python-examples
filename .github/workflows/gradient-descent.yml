@@ -1,0 +1,78 @@
+name: gradient-descent
+
+on:
+  push:
+    paths: ['machine-learning/gradient-descent/**', '.github/workflows/gradient-descent.yml']
+  pull_request:
+    paths: ['machine-learning/gradient-descent/**', '.github/workflows/gradient-descent.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/gradient-descent
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/gradient-descent/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Learning rates, optimizers and curves are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/gradient_descent.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert hand["w2"]["0.1"] == [0.8, 0.64, 0.512]
+          assert hand["w2"]["0.9"] == [-0.8, 0.64, -0.512]
+          assert hand["w2"]["1.0"] == [-1.0, 1.0, -1.0]
+          assert hand["w2"]["1.1"] == [-1.2, 1.44, -1.728]
+          assert hand["quadratic"][0] == [0, [2.0, 1.0], 6.0]
+          assert hand["quadratic"][3] == [3, [1.024, 0.216], 1.141888]
+          w2 = {row["lr"]: row for row in data["w2"]["rows"]}
+          assert w2[0.001]["steps_to_0.01"] == 1151 and w2[0.001]["loss25"] == 0.904747
+          assert w2[0.01]["steps_to_0.01"] == 114 and w2[0.01]["loss25"] == 0.36417
+          assert w2[0.1]["steps_to_0.01"] == 11 and w2[0.5]["steps_to_0.01"] == 1
+          assert w2[0.9]["steps_to_0.01"] == 11
+          assert w2[1.0]["steps_to_0.01"] is None and w2[1.0]["loss25"] == 1.0
+          assert w2[1.1]["steps_to_0.01"] is None and w2[1.1]["loss25"] == 9100.43815
+          quad = {(row["method"], row["lr"]): row for row in data["quadratic"]["rows"]}
+          assert quad[("gd", 0.005)]["steps"] is None and quad[("gd", 0.005)]["loss200"] == 0.017951
+          assert quad[("gd", 0.009)]["steps"] == 127 and quad[("gd", 0.009)]["loss200"] == 0.000699
+          assert quad[("gd", 0.01)]["steps"] is None and quad[("gd", 0.01)]["loss200"] == 100.000309
+          assert quad[("momentum", 0.01)]["steps"] == 45 and quad[("adam", 0.1)]["steps"] == 11
+          diabetes = data["diabetes"]
+          assert diabetes["rows"] == 442 and diabetes["features"] == 10
+          assert diabetes["optimal_rmse"] == 53.4761
+          assert diabetes["gram_eigen_min"] == 0.0086 and diabetes["gram_eigen_max"] == 4.0242
+          curves = diabetes["curves"]
+          assert curves["batch"]["final"] == 53.5292 and curves["batch"]["first_below"] == 7
+          assert curves["minibatch"]["final"] == 53.5554 and curves["minibatch"]["first_below"] == 6
+          assert curves["sgd"]["final"] == 53.548 and curves["sgd"]["first_below"] == 8
+          assert len(curves["batch"]["curve"]) == len(curves["minibatch"]["curve"]) == len(curves["sgd"]["curve"]) == 200
+          batch = {row["lr"]: row for row in diabetes["grids"]["batch"]}
+          assert batch[0.3]["diverged"] is True and batch[0.3]["final"] is None
+          assert batch[0.24]["final"] == 53.5164 and batch[0.1]["final"] == 53.5815
+          sgd = {row["lr"]: row for row in diabetes["grids"]["sgd"]}
+          assert sgd[0.01]["final"] == 55.2884
+          mini = {row["lr"]: row for row in diabetes["grids"]["minibatch"]}
+          assert mini[0.1]["final"] == 54.9447
+          print("gradient descent json ok", curves["batch"]["final"], curves["sgd"]["final"], diabetes["optimal_rmse"])
+          PY

@@ -1,0 +1,34 @@
+w2 {'lr': 0.001, 'loss25': 0.904747, 'steps_to_0.01': 1151}
+w2 {'lr': 0.01, 'loss25': 0.36417, 'steps_to_0.01': 114}
+w2 {'lr': 0.1, 'loss25': 1.4e-05, 'steps_to_0.01': 11}
+w2 {'lr': 0.5, 'loss25': 0.0, 'steps_to_0.01': 1}
+w2 {'lr': 0.9, 'loss25': 1.4e-05, 'steps_to_0.01': 11}
+w2 {'lr': 1.0, 'loss25': 1.0, 'steps_to_0.01': None}
+w2 {'lr': 1.1, 'loss25': 9100.43815, 'steps_to_0.01': None}
+quadratic {'method': 'gd', 'lr': 0.005, 'steps': None, 'loss200': 0.017951}
+quadratic {'method': 'gd', 'lr': 0.009, 'steps': 127, 'loss200': 0.000699}
+quadratic {'method': 'gd', 'lr': 0.01, 'steps': None, 'loss200': 100.000309}
+quadratic {'method': 'momentum', 'lr': 0.01, 'steps': 45, 'loss200': 0.0}
+quadratic {'method': 'adam', 'lr': 0.1, 'steps': 11, 'loss200': 0.0}
+diabetes optimal rmse 53.4761 rows 442 intercept+features 11
+gram eigen min max 0.0086 4.0242
+batch {'lr': 0.1, 'diverged': False, 'first_below': 15, 'final': 53.5815, 'updates': 1}
+batch {'lr': 0.2, 'diverged': False, 'first_below': 7, 'final': 53.5292, 'updates': 1}
+batch {'lr': 0.24, 'diverged': False, 'first_below': 28, 'final': 53.5164, 'updates': 1}
+batch {'lr': 0.3, 'diverged': True, 'first_below': None, 'final': None, 'updates': 1}
+minibatch {'lr': 0.005, 'diverged': False, 'first_below': 24, 'final': 53.6067, 'updates': 14}
+minibatch {'lr': 0.01, 'diverged': False, 'first_below': 12, 'final': 53.5651, 'updates': 14}
+minibatch {'lr': 0.02, 'diverged': False, 'first_below': 6, 'final': 53.5554, 'updates': 14}
+minibatch {'lr': 0.05, 'diverged': False, 'first_below': 4, 'final': 53.8476, 'updates': 14}
+minibatch {'lr': 0.1, 'diverged': False, 'first_below': 7, 'final': 54.9447, 'updates': 14}
+sgd {'lr': 0.0001, 'diverged': False, 'first_below': 38, 'final': 53.6313, 'updates': 442}
+sgd {'lr': 0.0002, 'diverged': False, 'first_below': 19, 'final': 53.5926, 'updates': 442}
+sgd {'lr': 0.0005, 'diverged': False, 'first_below': 8, 'final': 53.548, 'updates': 442}
+sgd {'lr': 0.001, 'diverged': False, 'first_below': 4, 'final': 53.5977, 'updates': 442}
+sgd {'lr': 0.002, 'diverged': False, 'first_below': 2, 'final': 53.773, 'updates': 442}
+sgd {'lr': 0.005, 'diverged': False, 'first_below': 2, 'final': 54.1208, 'updates': 442}
+sgd {'lr': 0.01, 'diverged': False, 'first_below': 28, 'final': 55.2884, 'updates': 442}
+chosen batch {'lr': 0.2, 'updates': 1, 'first_below': 7, 'final': 53.5292}
+chosen minibatch {'lr': 0.02, 'updates': 14, 'first_below': 6, 'final': 53.5554}
+chosen sgd {'lr': 0.0005, 'updates': 442, 'first_below': 8, 'final': 53.548}
+wrote gradient_descent.json
