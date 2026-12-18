@@ -1,0 +1,20 @@
+GitHub Actions, workflow random-forest, commit 8057612, run of 2026-12-17
+numpy 2.5.5 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 9 tests OK, bounds check "random forest json ok"
+
+job           os                  python
+154496016364  ubuntu-24.04        3.12.16
+154496017006  ubuntu-24.04        3.13.18
+154496016988  ubuntu-24.04        3.14.10
+154496016987  windows-2025-vs2026 3.12.10
+154496016874  windows-2025-vs2026 3.13.17
+154496016991  windows-2025-vs2026 3.14.11
+
+Identical on every job:
+  three-tree probability difference 0.0; three-tree OOB manual 0.786307, sklearn 0.622912
+  100-tree OOB manual 0.973747, sklearn 0.973747
+  models (accuracy, macro F1): DecisionTree 0.8426 0.8433; Bagging 0.9556 0.9557; RandomForest 0.9704 0.9703
+  tree counts (trees, accuracy, OOB): 1 0.7333 0.3548; 2 0.7315 0.5163; 5 0.8759 0.7399; 10 0.9481 0.8504;
+    25 0.9667 0.9332; 50 0.9685 0.9618; 100 0.9704 0.9737; 200 0.9778 0.9730; 400 0.9796 0.9753
+  max_features accuracy: sqrt 0.9704, 0.3 0.9722, 0.5 0.9704, 0.8 0.9611, 1.0 0.9574
+  MDI and permutation top-ten pixel lists and values

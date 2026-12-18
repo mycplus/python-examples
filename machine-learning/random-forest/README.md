@@ -8,7 +8,7 @@ Companion code for [Random Forest](https://www.mycplus.com/computer-science/ai/r
 | `hand_check.py` | A three-tree probability average and vote, and the manual OOB against scikit-learn |
 | `experiments.py` | The model comparison, tree-count and max-features sweeps, and both importance measures |
 | `tests/` | 9 tests for the split, the probability average, the vote, the argmax and manual OOB |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | Captured output and JSON from Windows 11 (`experiments.txt`, `hand.txt`, `*-windows.json`) and Ubuntu 24.04.5 (`*-ubuntu.*`), and the six CI runs on Ubuntu and Windows (`ci-runner.txt`) |
 
 ## Data
 
