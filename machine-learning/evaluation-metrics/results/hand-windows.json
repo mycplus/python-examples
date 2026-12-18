@@ -1,0 +1,24 @@
+{
+  "confusion": {
+    "tp": 8,
+    "fp": 2,
+    "fn": 4,
+    "tn": 86
+  },
+  "accuracy": 0.94,
+  "precision": 0.8,
+  "recall": 0.6667,
+  "specificity": 0.9773,
+  "f1": 0.7273,
+  "balanced_accuracy": 0.822,
+  "errors": [
+    2.0,
+    -2.0,
+    3.0,
+    -3.0
+  ],
+  "mae": 2.5,
+  "mse": 6.5,
+  "rmse": 2.5495,
+  "r2": 0.948
+}

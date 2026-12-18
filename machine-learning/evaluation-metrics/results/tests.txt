@@ -1,0 +1,15 @@
+test_balanced_logistic_metrics (test_metrics.TestClassification.test_balanced_logistic_metrics) ... ok
+test_logistic_metrics (test_metrics.TestClassification.test_logistic_metrics) ... ok
+test_majority_baseline (test_metrics.TestClassification.test_majority_baseline) ... ok
+test_recall_falls_as_threshold_rises (test_metrics.TestClassification.test_recall_falls_as_threshold_rises) ... ok
+test_split_sizes_and_prevalence (test_metrics.TestClassification.test_split_sizes_and_prevalence) ... ok
+test_threshold_choice (test_metrics.TestClassification.test_threshold_choice) ... ok
+test_confusion_metrics (test_metrics.TestHand.test_confusion_metrics) ... ok
+test_regression_metrics (test_metrics.TestHand.test_regression_metrics) ... ok
+test_diabetes_ranking_agrees (test_metrics.TestRegression.test_diabetes_ranking_agrees) ... ok
+test_outlier_ranking_flips (test_metrics.TestRegression.test_outlier_ranking_flips) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.566s
+
+OK

@@ -1,0 +1,28 @@
+classification rows 2800 1200 positives 66
+model majority {'accuracy': 0.945, 'balanced_accuracy': 0.5, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'roc_auc': 0.5, 'pr_auc': 0.055, 'log_loss': 1.9824, 'brier': 0.055}
+model logistic {'accuracy': 0.9508, 'balanced_accuracy': 0.6101, 'precision': 0.6522, 'recall': 0.2273, 'f1': 0.3371, 'roc_auc': 0.8704, 'pr_auc': 0.4689, 'log_loss': 0.1481, 'brier': 0.0387}
+model logistic balanced {'accuracy': 0.7858, 'balanced_accuracy': 0.7939, 'precision': 0.1785, 'recall': 0.803, 'f1': 0.292, 'roc_auc': 0.863, 'pr_auc': 0.4331, 'log_loss': 0.4589, 'brier': 0.1493}
+sweep {'threshold': 0.05, 'tp': 53, 'fp': 268, 'fn': 13, 'accuracy': 0.7658, 'precision': 0.1651, 'recall': 0.803, 'f1': 0.2739, 'cost': 0.3317}
+sweep {'threshold': 0.1, 'tp': 46, 'fp': 121, 'fn': 20, 'accuracy': 0.8825, 'precision': 0.2754, 'recall': 0.697, 'f1': 0.3948, 'cost': 0.2675}
+sweep {'threshold': 0.2, 'tp': 35, 'fp': 38, 'fn': 31, 'accuracy': 0.9425, 'precision': 0.4795, 'recall': 0.5303, 'f1': 0.5036, 'cost': 0.29}
+sweep {'threshold': 0.3, 'tp': 23, 'fp': 17, 'fn': 43, 'accuracy': 0.95, 'precision': 0.575, 'recall': 0.3485, 'f1': 0.434, 'cost': 0.3725}
+sweep {'threshold': 0.4, 'tp': 17, 'fp': 12, 'fn': 49, 'accuracy': 0.9492, 'precision': 0.5862, 'recall': 0.2576, 'f1': 0.3579, 'cost': 0.4183}
+sweep {'threshold': 0.5, 'tp': 15, 'fp': 8, 'fn': 51, 'accuracy': 0.9508, 'precision': 0.6522, 'recall': 0.2273, 'f1': 0.3371, 'cost': 0.4317}
+sweep {'threshold': 0.6, 'tp': 12, 'fp': 3, 'fn': 54, 'accuracy': 0.9525, 'precision': 0.8, 'recall': 0.1818, 'f1': 0.2963, 'cost': 0.4525}
+sweep {'threshold': 0.7, 'tp': 9, 'fp': 2, 'fn': 57, 'accuracy': 0.9508, 'precision': 0.8182, 'recall': 0.1364, 'f1': 0.2338, 'cost': 0.4767}
+sweep {'threshold': 0.8, 'tp': 3, 'fp': 0, 'fn': 63, 'accuracy': 0.9475, 'precision': 1.0, 'recall': 0.0455, 'f1': 0.087, 'cost': 0.525}
+best f1 {'threshold': 0.19, 'tp': 36, 'fp': 40, 'fn': 30, 'accuracy': 0.9417, 'precision': 0.4737, 'recall': 0.5455, 'f1': 0.507, 'cost': 0.2833}
+best cost {'threshold': 0.11, 'tp': 46, 'fp': 102, 'fn': 20, 'accuracy': 0.8983, 'precision': 0.3108, 'recall': 0.697, 'f1': 0.4299, 'cost': 0.2517}
+cost at 0.5 0.4317
+outliers {'name': 'mean', 'mae': 8.0154, 'rmse': 9.7539, 'r2': -0.0003}
+outliers {'name': 'OLS', 'mae': 2.5277, 'rmse': 5.7594, 'r2': 0.6512}
+outliers {'name': 'Huber', 'mae': 2.3405, 'rmse': 5.896, 'r2': 0.6345}
+outliers {'name': 'forest', 'mae': 3.6736, 'rmse': 7.1312, 'r2': 0.4653}
+diabetes {'name': 'mean', 'mae': 59.5287, 'rmse': 71.4247, 'r2': -0.0}
+diabetes {'name': 'OLS', 'mae': 44.6176, 'rmse': 55.6518, 'r2': 0.3929}
+diabetes {'name': 'Huber', 'mae': 45.0595, 'rmse': 56.1562, 'r2': 0.3818}
+diabetes {'name': 'forest', 'mae': 47.7996, 'rmse': 59.3601, 'r2': 0.3093}
+diabetes {'name': 'boosting', 'mae': 48.2183, 'rmse': 60.5819, 'r2': 0.2806}
+outliers rounded [('mean', '8.0154', '9.7539', '-0.0003'), ('OLS', '2.5277', '5.7594', '0.6512'), ('Huber', '2.3405', '5.8960', '0.6345'), ('forest', '3.6736', '7.1312', '0.4653')]
+diabetes rounded [('mean', '59.53', '71.42', '-0.00'), ('OLS', '44.62', '55.65', '0.39'), ('Huber', '45.06', '56.16', '0.38'), ('forest', '47.80', '59.36', '0.31'), ('boosting', '48.22', '60.58', '0.28')]
+wrote evaluation.json

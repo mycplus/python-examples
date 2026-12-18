@@ -1,0 +1,77 @@
+name: evaluation-metrics
+
+on:
+  push:
+    paths: ['machine-learning/evaluation-metrics/**', '.github/workflows/evaluation-metrics.yml']
+  pull_request:
+    paths: ['machine-learning/evaluation-metrics/**', '.github/workflows/evaluation-metrics.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/evaluation-metrics
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/evaluation-metrics/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Metrics, thresholds and ranking are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/evaluation.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert hand["accuracy"] == 0.94 and hand["recall"] == 0.6667 and hand["f1"] == 0.7273
+          assert hand["mae"] == 2.5 and hand["rmse"] == 2.5495 and hand["r2"] == 0.948
+          clf = data["classification"]
+          assert clf["test_rows"] == 1200 and clf["test_positives"] == 66
+          models = clf["models"]
+          assert models["majority"]["accuracy"] == 0.945
+          assert models["majority"]["recall"] == 0.0
+          assert models["majority"]["pr_auc"] == 0.055
+          assert models["majority"]["log_loss"] == 1.9824
+          assert models["logistic"]["accuracy"] == 0.9508
+          assert models["logistic"]["balanced_accuracy"] == 0.6101
+          assert models["logistic"]["recall"] == 0.2273
+          assert models["logistic"]["f1"] == 0.3371
+          assert models["logistic"]["pr_auc"] == 0.4689
+          assert models["logistic"]["log_loss"] == 0.1481
+          assert models["logistic balanced"]["accuracy"] == 0.7858
+          assert models["logistic balanced"]["recall"] == 0.803
+          thresholds = data["thresholds"]
+          assert thresholds["best_f1"]["threshold"] == 0.19 and thresholds["best_f1"]["f1"] == 0.507
+          assert thresholds["best_cost"]["threshold"] == 0.11
+          assert thresholds["best_cost"]["cost"] == 0.2517
+          assert thresholds["best_cost"]["fp"] == 102 and thresholds["best_cost"]["fn"] == 20
+          assert thresholds["cost_at_half"] == 0.4317
+          outliers = {row["name"]: row for row in data["regression"]["outliers"]["models"]}
+          assert outliers["Huber"]["mae"] < outliers["OLS"]["mae"]
+          assert outliers["OLS"]["rmse"] < outliers["Huber"]["rmse"]
+          assert outliers["Huber"]["mae"] == 2.3405 and outliers["OLS"]["mae"] == 2.5277
+          assert outliers["OLS"]["rmse"] == 5.7594 and outliers["Huber"]["rmse"] == 5.896
+          diabetes = {row["name"]: row for row in data["regression"]["diabetes"]["models"]}
+          assert round(diabetes["OLS"]["mae"], 2) == 44.62
+          assert round(diabetes["OLS"]["rmse"], 2) == 55.65
+          order = sorted(diabetes, key=lambda name: diabetes[name]["mae"])
+          assert order == ["OLS", "Huber", "forest", "boosting", "mean"], order
+          print("evaluation json ok", models["logistic"]["accuracy"], thresholds["best_cost"], outliers["Huber"]["mae"])
+          PY
