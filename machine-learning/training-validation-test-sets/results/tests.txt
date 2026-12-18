@@ -1,0 +1,14 @@
+test_bookkeeping (test_protocol.TestHand.test_bookkeeping) ... ok
+test_training_cannot_choose (test_protocol.TestHand.test_training_cannot_choose) ... ok
+test_validation_selects_the_lower_threshold (test_protocol.TestHand.test_validation_selects_the_lower_threshold) ... ok
+test_knn_candidates (test_protocol.TestModels.test_knn_candidates) ... ok
+test_logistic_pipeline (test_protocol.TestModels.test_logistic_pipeline) ... ok
+test_noise_and_balanced_labels (test_protocol.TestModels.test_noise_and_balanced_labels) ... ok
+test_split_is_deterministic (test_protocol.TestSplits.test_split_is_deterministic) ... ok
+test_split_is_disjoint_and_complete (test_protocol.TestSplits.test_split_is_disjoint_and_complete) ... ok
+test_split_sizes (test_protocol.TestSplits.test_split_sizes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.105s
+
+OK

@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "threshold": 4.5,
+      "train": 1.0,
+      "val": 1.0,
+      "test": 0.6666666666666666
+    },
+    {
+      "threshold": 6.5,
+      "train": 1.0,
+      "val": 0.6666666666666666,
+      "test": 1.0
+    }
+  ],
+  "selected": {
+    "threshold": 4.5,
+    "train": 1.0,
+    "val": 1.0,
+    "test": 0.6666666666666666
+  },
+  "best_test": {
+    "threshold": 6.5,
+    "train": 1.0,
+    "val": 0.6666666666666666,
+    "test": 1.0
+  },
+  "bookkeeping": {
+    "train_rows": 6,
+    "val_rows": 3,
+    "test_rows": 3,
+    "disjoint": true,
+    "covers_all": true
+  }
+}

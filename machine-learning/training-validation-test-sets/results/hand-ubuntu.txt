@@ -1,0 +1,5 @@
+rows rounded [{'threshold': 4.5, 'train': 1.0, 'val': 1.0, 'test': 0.6667}, {'threshold': 6.5, 'train': 1.0, 'val': 0.6667, 'test': 1.0}]
+best on validation {'threshold': 4.5, 'train': 1.0, 'val': 1.0, 'test': 0.6666666666666666}
+best on test {'threshold': 6.5, 'train': 1.0, 'val': 0.6666666666666666, 'test': 1.0}
+bookkeeping {'train_rows': 6, 'val_rows': 3, 'test_rows': 3, 'disjoint': True, 'covers_all': True}
+wrote hand.json

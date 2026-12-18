@@ -1,0 +1,73 @@
+name: training-validation-test-sets
+
+on:
+  push:
+    paths: ['machine-learning/training-validation-test-sets/**', '.github/workflows/training-validation-test-sets.yml']
+  pull_request:
+    paths: ['machine-learning/training-validation-test-sets/**', '.github/workflows/training-validation-test-sets.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/training-validation-test-sets
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/training-validation-test-sets/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Variance, selection and leakage are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/f05.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          rows = {row["threshold"]: row for row in hand["rows"]}
+          assert rows[4.5]["train"] == rows[6.5]["train"] == 1.0
+          assert rows[4.5]["val"] == 1.0 and rows[6.5]["val"] < 0.7
+          assert rows[4.5]["test"] < 0.7 and rows[6.5]["test"] == 1.0
+          assert hand["selected"]["threshold"] == 4.5
+          assert hand["bookkeeping"] == {"train_rows": 6, "val_rows": 3, "test_rows": 3, "disjoint": True, "covers_all": True}
+          assert data["split_sizes"] == [341, 114, 114]
+          holdout = data["holdout"]["summary"]
+          assert abs(holdout["test_min"] - 0.9386) < 1e-6
+          assert holdout["test_max"] == 1.0
+          assert abs(holdout["gap_mean"] + 0.0061) < 1e-6
+          assert abs(holdout["gap_sd"] - 0.0221) < 1e-6
+          assert holdout["val_below"] == 54 and holdout["val_above"] == 33 and holdout["val_equal"] == 13
+          selection = data["selection"]["summary"]
+          assert abs(selection["val_best_mean"] - 0.9723) < 1e-6
+          assert abs(selection["test_at_val_best_mean"] - 0.9618) < 1e-6
+          assert abs(selection["best_test_mean"] - 0.9765) < 1e-6
+          assert abs(selection["optimism"] - 0.0147) < 1e-6
+          leakage = data["leakage"]
+          assert abs(leakage["random"]["leaky"] - 0.6163) < 1e-6
+          assert abs(leakage["random"]["proper"] - 0.5060) < 1e-6
+          assert leakage["random"]["leaky"] - leakage["random"]["proper"] > 0.1
+          assert abs(leakage["real"]["leaky"] - 0.9477) < 1e-6
+          assert abs(leakage["real"]["proper"] - 0.9475) < 1e-6
+          cv = data["cross_validation"]
+          assert len(cv["folds"]) == 5
+          assert abs(cv["mean"] - 0.9649) < 1e-6
+          assert abs(cv["val"] - 0.9474) < 1e-6
+          assert abs(cv["test"] - 0.9825) < 1e-6
+          print("f05 json ok", holdout["test_min"], selection["optimism"], leakage["random"])
+          PY
