@@ -8,7 +8,7 @@ Companion code for [Support Vector Machines](https://www.mycplus.com/computer-sc
 | `hand_check.py` | The four-point linear SVM, its margin and the RBF kernel values |
 | `experiments.py` | The from-scratch runs, three model comparison, scaling, C and gamma sweeps and the 2D margin model |
 | `tests/` | 10 tests for the tiny SVM, kernel values, split shapes, scaling and hinge loss |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | Captured output and JSON from Windows 11 (`experiments.txt`, `hand.txt`, `*-windows.json`) and Ubuntu 24.04.5 (`*-ubuntu.*`), and the six CI runs on Ubuntu and Windows (`ci-runner.txt`) |
 
 ## Data
 

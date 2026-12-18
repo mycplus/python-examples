@@ -1,0 +1,22 @@
+GitHub Actions, workflow support-vector-machines, commit 93116da, run of 2026-12-17
+numpy 2.5.5 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 10 tests OK, bounds check "svm json ok"
+
+job           os                  python
+154270992040  ubuntu-24.04        3.12.16
+154270992451  ubuntu-24.04        3.13.18
+154270992403  ubuntu-24.04        3.14.10
+154270991999  windows-2025-vs2026 3.12.10
+154270992352  windows-2025-vs2026 3.13.17
+154270991892  windows-2025-vs2026 3.14.10
+
+Identical on every job:
+  tiny margin 1.414213562373095, decision and kernel differences 0.0
+  models (accuracy, macro F1): LogisticRegression 0.9591 0.9564; LinearSVC 0.9532 0.9497; RBF SVC 0.9532 0.9501
+  raw features: accuracy 0.9064, macro F1 0.8956, 105 support vectors
+  C sweep accuracy: 0.6257 0.9181 0.9532 0.9474 0.9357 at C = 0.01 0.1 1 10 100
+  gamma sweep accuracy: 0.7602 0.9532 0.9532 0.9240 0.6316 0.6257 at gamma = 0.0001 0.001 0.01 0.1 1 10
+  pegasos (accuracy, training hinge): 0.9415 1.5884; 0.9415 0.1836; 0.9591 0.0428 at lambda 1e-4 1e-3 1e-2
+  support vector counts: 27 96 | scaling 96 105 | C sweep 298 183 96 74 70 | gamma sweep 291 157 85 166 397 398
+  2D margin model: accuracy 0.8596, 107 support vectors
+The 2D margin model's weights and bias differ in the fifteenth significant digit between builds.
