@@ -1,0 +1,28 @@
+blobs {'k': 2, 'silhouette': 0.6285, 'davies_bouldin': 0.4684, 'ari': 0.5508, 'nmi': 0.6759}
+blobs {'k': 3, 'silhouette': 0.7505, 'davies_bouldin': 0.332, 'ari': 1.0, 'nmi': 1.0}
+blobs {'k': 4, 'silhouette': 0.6152, 'davies_bouldin': 0.6958, 'ari': 0.8699, 'nmi': 0.9055}
+blobs {'k': 5, 'silhouette': 0.467, 'davies_bouldin': 0.9629, 'ari': 0.7331, 'nmi': 0.8291}
+blobs {'k': 6, 'silhouette': 0.3262, 'davies_bouldin': 1.1724, 'ari': 0.5692, 'nmi': 0.7607}
+shape {'dataset': 'moons', 'method': 'KMeans k=2', 'silhouette': 0.4887, 'davies_bouldin': 0.78, 'ari': 0.2408, 'nmi': 0.1835}
+shape {'dataset': 'moons', 'method': 'Spectral, 10 neighbours', 'silhouette': 0.3285, 'davies_bouldin': 1.1651, 'ari': 1.0, 'nmi': 1.0}
+shape {'dataset': 'moons', 'method': 'Agglomerative, single linkage', 'silhouette': 0.3285, 'davies_bouldin': 1.1651, 'ari': 1.0, 'nmi': 1.0}
+shape {'dataset': 'circles', 'method': 'KMeans k=2', 'silhouette': 0.3553, 'davies_bouldin': 1.1695, 'ari': -0.003, 'nmi': 0.0003}
+shape {'dataset': 'circles', 'method': 'Spectral, 10 neighbours', 'silhouette': 0.1092, 'davies_bouldin': 123.5275, 'ari': 1.0, 'nmi': 1.0}
+shape {'dataset': 'circles', 'method': 'Agglomerative, single linkage', 'silhouette': 0.1092, 'davies_bouldin': 123.5275, 'ari': 1.0, 'nmi': 1.0}
+digits {'k': 6, 'silhouette': 0.1515, 'davies_bouldin': 1.9864, 'ari': 0.4295, 'nmi': 0.5968}
+digits {'k': 7, 'silhouette': 0.1623, 'davies_bouldin': 1.9934, 'ari': 0.4766, 'nmi': 0.6335}
+digits {'k': 8, 'silhouette': 0.1784, 'davies_bouldin': 1.8371, 'ari': 0.5738, 'nmi': 0.7091}
+digits {'k': 9, 'silhouette': 0.1893, 'davies_bouldin': 1.7584, 'ari': 0.5995, 'nmi': 0.7219}
+digits {'k': 10, 'silhouette': 0.1825, 'davies_bouldin': 1.9248, 'ari': 0.6657, 'nmi': 0.7425}
+digits {'k': 11, 'silhouette': 0.183, 'davies_bouldin': 1.9207, 'ari': 0.7314, 'nmi': 0.7761}
+digits {'k': 12, 'silhouette': 0.1848, 'davies_bouldin': 1.8573, 'ari': 0.6497, 'nmi': 0.7547}
+digits {'k': 13, 'silhouette': 0.1855, 'davies_bouldin': 1.861, 'ari': 0.7048, 'nmi': 0.7713}
+digits {'k': 14, 'silhouette': 0.1876, 'davies_bouldin': 1.8525, 'ari': 0.7006, 'nmi': 0.7775}
+digits {'k': 15, 'silhouette': 0.174, 'davies_bouldin': 1.8875, 'ari': 0.667, 'nmi': 0.7711}
+digits {'k': 16, 'silhouette': 0.1716, 'davies_bouldin': 1.9189, 'ari': 0.6458, 'nmi': 0.7731}
+digits best k by metric {'silhouette': 9, 'davies_bouldin': 9, 'ari': 11, 'nmi': 14}
+chance {'k': 2, 'ari_mean': 0.0005, 'nmi_mean': 0.0077}
+chance {'k': 5, 'ari_mean': 0.0011, 'nmi_mean': 0.0194}
+chance {'k': 10, 'ari_mean': 0.0002, 'nmi_mean': 0.033}
+chance {'k': 20, 'ari_mean': 0.0001, 'nmi_mean': 0.063}
+wrote clustering_metrics.json

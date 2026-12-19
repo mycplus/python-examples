@@ -1,0 +1,4 @@
+hand {'name': 'true pairs', 'pred': [0, 0, 1, 1], 'silhouette': 0.746, 'davies_bouldin': 0.25, 'ari': 1.0, 'nmi': 1.0}
+hand {'name': 'one point moved', 'pred': [0, 0, 0, 1], 'silhouette': 0.0714, 'davies_bouldin': 0.4667, 'ari': 0.0, 'nmi': 0.3437}
+hand {'name': 'alternating', 'pred': [0, 1, 0, 1], 'silhouette': -0.375, 'davies_bouldin': 4.0, 'ari': -0.5, 'nmi': 0.0}
+wrote hand.json
