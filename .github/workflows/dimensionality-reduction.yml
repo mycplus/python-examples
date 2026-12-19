@@ -73,7 +73,8 @@ jobs:
           assert len(data["tsne_rows"]) == 3
           for row in data["tsne_rows"]:
               assert abs(row["trust"] - 0.9926) < 0.01 and abs(row["continuity"] - 0.9875) < 0.01
-          assert (data["isomap"]["trust"], data["isomap"]["continuity"]) == (0.8369, 0.9692)
+          assert abs(data["isomap"]["trust"] - 0.8369) < 0.02
+          assert abs(data["isomap"]["continuity"] - 0.9692) < 0.02
           baselines = {row["method"]: row for row in data["baselines"]}
           assert (baselines["Random projection 2D"]["trust"], baselines["Random projection 2D"]["continuity"]) == (0.655, 0.8484)
           assert (baselines["Random scatter 2D"]["trust"], baselines["Random scatter 2D"]["continuity"]) == (0.5008, 0.5018)

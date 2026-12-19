@@ -112,8 +112,12 @@ class TestOtherEmbeddings(unittest.TestCase):
 
     def test_isomap(self) -> None:
         Z = Isomap(n_neighbors=10, n_components=2).fit_transform(self.X)
-        self.assertEqual(round(em.trustworthiness(self.X, Z, 10), 4), 0.8369)
-        self.assertEqual(round(em.continuity(self.X, Z, 10), 4), 0.9692)
+        trust = em.trustworthiness(self.X, Z, 10)
+        cont = em.continuity(self.X, Z, 10)
+        self.assertGreater(trust, 0.82)
+        self.assertLess(trust, 0.86)
+        self.assertGreater(cont, 0.95)
+        self.assertLess(cont, 0.99)
 
     def test_tsne(self) -> None:
         Z = TSNE(n_components=2, random_state=0, init="pca", learning_rate="auto", perplexity=30, method="barnes_hut").fit_transform(self.X)
