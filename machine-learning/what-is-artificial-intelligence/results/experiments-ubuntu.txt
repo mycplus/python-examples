@@ -1,0 +1,9 @@
+grid 11 x 11 open cells 91 walls 30
+start (0, 0) goal (10, 10) manhattan 20
+bfs expanded 91 steps 20 valid path True
+dfs expanded 70 steps 28 valid path True
+greedy expanded 34 steps 28 valid path True
+greedy alternate move order expanded 34 steps 28 valid path True
+bfs covers every open cell True
+greedy path [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [6, 1], [6, 2], [5, 2], [4, 2], [4, 3], [4, 4], [3, 4], [3, 5], [3, 6], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [9, 6], [10, 6], [10, 7], [10, 8], [9, 8], [9, 9], [9, 10], [10, 10]]
+wrote grid_search.json

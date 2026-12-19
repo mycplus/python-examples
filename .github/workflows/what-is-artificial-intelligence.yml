@@ -1,0 +1,64 @@
+name: what-is-artificial-intelligence
+
+on:
+  push:
+    paths: ['machine-learning/what-is-artificial-intelligence/**', '.github/workflows/what-is-artificial-intelligence.yml']
+  pull_request:
+    paths: ['machine-learning/what-is-artificial-intelligence/**', '.github/workflows/what-is-artificial-intelligence.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/what-is-artificial-intelligence
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/what-is-artificial-intelligence/requirements-dev.txt
+      - name: Install lint tooling
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Grid search counts are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/grid_search.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          main = data["main"]
+          algos = main["algorithms"]
+          assert main["rows"] == 11 and main["cols"] == 11
+          assert main["open_cells"] == 91 and main["walls"] == 30
+          assert main["manhattan"] == 20 and main["bfs_covers_all_open"] is True
+          assert (algos["bfs"]["expanded"], algos["bfs"]["steps"]) == (91, 20)
+          assert (algos["dfs"]["expanded"], algos["dfs"]["steps"]) == (70, 28)
+          assert (algos["greedy"]["expanded"], algos["greedy"]["steps"]) == (34, 28)
+          assert (algos["greedy_alt"]["expanded"], algos["greedy_alt"]["steps"]) == (34, 28)
+          assert algos["greedy_alt"]["path"] != algos["greedy"]["path"]
+          assert len(algos["bfs"]["explored"]) == 91
+          assert len(algos["bfs"]["path"]) == 21
+          assert len(algos["dfs"]["path"]) == 29 and len(algos["greedy"]["path"]) == 29
+          assert hand["rows"] == 5 and hand["cols"] == 5 and hand["open_cells"] == 19
+          assert hand["manhattan"] == 8 and hand["bfs_covers_all_open"] is True
+          assert (hand["algorithms"]["bfs"]["expanded"], hand["algorithms"]["bfs"]["steps"]) == (19, 8)
+          assert (hand["algorithms"]["dfs"]["expanded"], hand["algorithms"]["dfs"]["steps"]) == (17, 16)
+          assert (hand["algorithms"]["greedy"]["expanded"], hand["algorithms"]["greedy"]["steps"]) == (9, 8)
+          assert len(hand["bfs_expansion_order"]) == 19
+          print("grid search json ok", algos["bfs"]["expanded"], algos["greedy"]["steps"], hand["open_cells"])
+          PY

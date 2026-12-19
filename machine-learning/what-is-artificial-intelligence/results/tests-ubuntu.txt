@@ -1,0 +1,16 @@
+test_grid_properties (test_grid_search.TestGrid.test_grid_properties) ... ok
+test_hand_expansion_order (test_grid_search.TestHandGrid.test_hand_expansion_order) ... ok
+test_hand_metrics (test_grid_search.TestHandGrid.test_hand_metrics) ... ok
+test_hand_path (test_grid_search.TestHandGrid.test_hand_path) ... ok
+test_bfs_is_optimal_and_exhaustive (test_grid_search.TestMainGrid.test_bfs_is_optimal_and_exhaustive) ... ok
+test_dfs_metrics (test_grid_search.TestMainGrid.test_dfs_metrics) ... ok
+test_greedy_metrics (test_grid_search.TestMainGrid.test_greedy_metrics) ... ok
+test_greedy_trades_optimality_for_expansions (test_grid_search.TestMainGrid.test_greedy_trades_optimality_for_expansions) ... ok
+test_no_path_beats_manhattan (test_grid_search.TestMainGrid.test_no_path_beats_manhattan) ... ok
+test_paths_are_valid (test_grid_search.TestMainGrid.test_paths_are_valid) ... ok
+test_repeatable (test_grid_search.TestMainGrid.test_repeatable) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.005s
+
+OK
