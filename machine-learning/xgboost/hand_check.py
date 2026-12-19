@@ -43,6 +43,10 @@ def main() -> None:
     print(f"manual against margin {float(np.max(np.abs(manual - margin))):.3e}")
     print(f"contributions against margin {float(np.max(np.abs(contributions.sum(axis=1) - margin))):.3e}")
     print(f"predict against margin {float(np.max(np.abs(model.predict(data.TINY_X) - margin))):.3e}")
+    first_split = frame[(frame["Tree"] == 0) & (frame["Feature"] != "Leaf")].iloc[0]
+    print("first tree split", "x <", float(first_split["Split"]), "gain", round(float(first_split["Gain"]), 6),
+          "left cover", int(frame[(frame["Tree"] == 0) & (frame["Node"] == 1)]["Cover"].iloc[0]))
+    print("contribution bias column", round(float(contributions[0, -1]), 6))
 
     payload = {
         "base_score": base_score,
@@ -53,6 +57,9 @@ def main() -> None:
         "manual_difference": float(np.max(np.abs(manual - margin))),
         "contribution_difference": float(np.max(np.abs(contributions.sum(axis=1) - margin))),
         "predict_difference": float(np.max(np.abs(model.predict(data.TINY_X) - margin))),
+        "first_split": float(first_split["Split"]),
+        "first_split_gain": float(first_split["Gain"]),
+        "contribution_bias": float(contributions[0, -1]),
     }
     (RESULTS / "hand.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print("wrote hand.json")

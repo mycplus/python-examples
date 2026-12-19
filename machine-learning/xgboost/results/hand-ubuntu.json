@@ -32,5 +32,8 @@
   ],
   "manual_difference": 3.329089359738191e-07,
   "contribution_difference": 4.76837158203125e-07,
-  "predict_difference": 0.0
+  "predict_difference": 0.0,
+  "first_split": 5.0,
+  "first_split_gain": 48.4,
+  "contribution_bias": 6.788045883178711
 }

@@ -6,4 +6,6 @@ first leaf sum -2.563889
 manual against margin 3.329e-07
 contributions against margin 4.768e-07
 predict against margin 0.000e+00
+first tree split x < 5.0 gain 48.4 left cover 4
+contribution bias column 6.788046
 wrote hand.json

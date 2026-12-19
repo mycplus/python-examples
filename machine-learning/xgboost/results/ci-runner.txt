@@ -1,0 +1,19 @@
+GitHub Actions, workflow xgboost, commit 2a84586, run of 2026-12-17 (before the split and bias lines were added to hand_check.py)
+numpy 2.5.5, scikit-learn 1.9.1, xgboost 3.4.1 and pandas 3.1.2 from requirements.txt
+Every job: ruff clean, 10 tests OK, bounds check "xgboost json ok"
+
+job           os                  python
+154695789284  ubuntu-24.04        3.12.16
+154695789444  ubuntu-24.04        3.13.18
+154695789478  ubuntu-24.04        3.14.10
+154695788725  windows-2025-vs2026 3.12.10
+154695789292  windows-2025-vs2026 3.13.17
+154695789290  windows-2025-vs2026 3.14.11
+
+Identical on every job:
+  tiny manual against margin 3.329e-07, contributions against margin 4.768e-07
+  diabetes baselines: tree 76.03, forest 59.36, scikit-learn boosting 200 59.90, XGBoost 200 59.64
+  tree counts: 1 69.90; 10 61.10; 50 57.50; 100 58.44; 200 59.64; 400 61.74
+  depths at 200 trees: 1 57.93; 2 58.27; 3 59.64; 4 61.53; 6 65.87
+  early stopping (depth, trees, RMSE): 1 263 58.95; 2 87 58.68; 3 72 60.46
+  breast (accuracy, macro F1): XGBoost 0.9532 0.9501; scikit-learn boosting 0.9415 0.9380; AdaBoost 0.9591 0.9562; random forest 0.9532 0.9497

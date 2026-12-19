@@ -8,7 +8,7 @@ Companion code for [XGBoost](https://www.mycplus.com/computer-science/ai/xgboost
 | `hand_check.py` | Base score, leaf values from the tree dump, the manual sum, contributions and margins |
 | `experiments.py` | Baselines, tree-count and depth sweeps, early stopping and the breast-cancer comparison |
 | `tests/` | 10 tests for the additive identity, dataset shapes, tree-count and depth behaviour and the breast-cancer ranking |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | Ubuntu 24.04.5 run of the current scripts (`*-ubuntu.*`, `python-ubuntu.txt`), an earlier Windows 11 run without the split and bias lines (`experiments.txt`, `hand.txt`, `*-windows.json`), and the CI runs (`ci-runner.txt`) |
 
 ## Data
 

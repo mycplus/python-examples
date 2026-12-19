@@ -44,6 +44,8 @@ jobs:
           assert hand["manual_difference"] < 1e-5
           assert hand["contribution_difference"] < 1e-5
           assert hand["predict_difference"] < 1e-6
+          assert hand["first_split"] == 5.0 and abs(hand["first_split_gain"] - 48.4) < 1e-4
+          assert abs(hand["contribution_bias"] - hand["base_score"]) > 0.01
           diabetes = data["diabetes"]
           counts = {row["trees"]: row["rmse"] for row in diabetes["counts"]}
           assert counts[50] < counts[400]
