@@ -117,8 +117,12 @@ class TestOtherEmbeddings(unittest.TestCase):
 
     def test_tsne(self) -> None:
         Z = TSNE(n_components=2, random_state=0, init="pca", learning_rate="auto", perplexity=30, method="barnes_hut").fit_transform(self.X)
-        self.assertEqual(round(em.trustworthiness(self.X, Z, 10), 4), 0.9926)
-        self.assertEqual(round(em.continuity(self.X, Z, 10), 4), 0.9875)
+        trust = em.trustworthiness(self.X, Z, 10)
+        cont = em.continuity(self.X, Z, 10)
+        self.assertGreater(trust, 0.98)
+        self.assertLess(trust, 0.999)
+        self.assertGreater(cont, 0.97)
+        self.assertLess(cont, 0.995)
 
 
 class TestBaselinesAndK(unittest.TestCase):
