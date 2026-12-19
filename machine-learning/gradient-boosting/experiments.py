@@ -30,6 +30,7 @@ def main() -> None:
     tree = DecisionTreeRegressor(random_state=0).fit(x_train, y_train)
     forest = RandomForestRegressor(n_estimators=100, random_state=0).fit(x_train, y_train)
     baselines = {
+        "mean_rmse": float(root_mean_squared_error(y_test, np.full(len(y_test), y_train.mean()))),
         "tree_rmse": float(root_mean_squared_error(y_test, tree.predict(x_test))),
         "forest_rmse": float(root_mean_squared_error(y_test, forest.predict(x_test))),
     }

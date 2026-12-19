@@ -1,5 +1,5 @@
 diabetes (309, 10) (133, 10) target std 79.29
-baselines {'tree_rmse': 76.03283817669184, 'forest_rmse': 59.36010292104447}
+baselines {'mean_rmse': 71.42474026082621, 'tree_rmse': 76.03283817669184, 'forest_rmse': 59.36010292104447}
 gbr 1 69.815
 gbr 10 61.0585
 gbr 50 57.7124

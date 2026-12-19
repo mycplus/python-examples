@@ -1,0 +1,17 @@
+GitHub Actions, workflow gradient-boosting, commit 23dc9e3, run of 2026-12-17 (before the mean baseline was added)
+numpy 2.5.5 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 9 tests OK, bounds check "gradient boosting json ok"
+
+job           os                  python
+154678604572  ubuntu-24.04        3.12.16
+154678604912  ubuntu-24.04        3.13.18
+154678604499  ubuntu-24.04        3.14.10
+154678604272  windows-2025-vs2026 3.12.10
+154678603798  windows-2025-vs2026 3.13.17
+154678604370  windows-2025-vs2026 3.14.11
+
+Identical on every job:
+  tiny final reconstruction difference 1.776e-15
+  diabetes baselines: tree RMSE 76.0328, forest RMSE 59.3601
+  diabetes rounds at rate 0.05 (trees, RMSE): 1 69.82; 10 61.06; 50 57.71; 100 58.35; 200 59.90; 400 61.78
+  learning-rate grid (18 cells) and breast-cancer table and baselines

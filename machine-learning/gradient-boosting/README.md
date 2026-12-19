@@ -8,7 +8,7 @@ Companion code for [Gradient Boosting](https://www.mycplus.com/computer-science/
 | `hand_check.py` | The init, residuals, first leaf means and additive reconstruction against `staged_predict` |
 | `experiments.py` | Diabetes baselines, tree-count and learning-rate sweeps, and breast-cancer classification with AdaBoost and forest baselines |
 | `tests/` | 9 tests for the init, residuals, leaf means, reconstruction, splits and boosting beating a single tree |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | Ubuntu 24.04.5 run of the current script (`*-ubuntu.*`, `python-ubuntu.txt`), an earlier Windows 11 run without the mean baseline (`experiments.txt`, `hand.txt`, `*-windows.json`), and the CI runs (`ci-runner.txt`) |
 
 ## Data
 

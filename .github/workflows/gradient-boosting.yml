@@ -47,6 +47,7 @@ jobs:
           counts = {row["trees"]: row["rmse"] for row in diabetes["counts"]}
           assert counts[50] < diabetes["baselines"]["forest_rmse"]
           assert counts[50] < diabetes["baselines"]["tree_rmse"]
+          assert diabetes["baselines"]["tree_rmse"] > diabetes["baselines"]["mean_rmse"]
           assert counts[50] == min(counts.values())
           assert counts[400] > counts[50] + 2
           learning = diabetes["learning"]
