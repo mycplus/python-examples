@@ -1,28 +1,31 @@
 xgboost 3.4.1 learning rates 0.05 and 0.1, depths 1 to 6, 200 and 400 trees
 diabetes (309, 10) (133, 10)
-baselines {'tree': 76.03283817669184, 'forest': 59.36010292104447, 'sklearn_boosting_200': 59.897661698077684, 'xgboost_200': 59.63902771732793}
-trees 1 69.8978
-trees 10 61.0964
-trees 50 57.4972
-trees 100 58.4446
-trees 200 59.639
-trees 400 61.7356
+baselines {'mean': 71.42474026082621, 'tree': 76.03283817669184, 'forest': 59.36010292104447, 'sklearn_boosting_200': 59.897661698077684, 'xgboost_200': 59.63902771732793}
+trees 1 69.8978 sklearn 69.815
+trees 10 61.0964 sklearn 61.0585
+trees 50 57.4972 sklearn 57.7124
+trees 100 58.4446 sklearn 58.3481
+trees 200 59.639 sklearn 59.8977
+trees 400 61.7356 sklearn 61.78
 depth 1 57.9296
 depth 2 58.2665
 depth 3 59.639
 depth 4 61.5334
 depth 6 65.865
-early 1 {'depth': 1, 'best_iteration': 263, 'rmse': 58.952616376192296}
-early 2 {'depth': 2, 'best_iteration': 87, 'rmse': 58.677542226026894}
-early 3 {'depth': 3, 'best_iteration': 72, 'rmse': 60.462961765835054}
+early 1 {'depth': 1, 'best_iteration': 263, 'trees_kept': 264, 'trees_built': 284, 'validation_rmse': 54.00038866075744, 'rmse': 58.952616376192296, 'predict_uses_best': True}
+early 2 {'depth': 2, 'best_iteration': 87, 'trees_kept': 88, 'trees_built': 108, 'validation_rmse': 53.72432719898394, 'rmse': 58.677542226026894, 'predict_uses_best': True}
+early 3 {'depth': 3, 'best_iteration': 72, 'trees_kept': 73, 'trees_built': 93, 'validation_rmse': 54.427242408565505, 'rmse': 60.462961765835054, 'predict_uses_best': True}
 breast (398, 30) (171, 30)
+breast majority class rate 0.6257 benign 107 of 171
 breast {'name': 'XGBoost', 'accuracy': 0.9532163742690059, 'f1': 0.9500584112149533}
 breast {'name': 'sklearn boosting', 'accuracy': 0.9415204678362573, 'f1': 0.9379535558780843}
 breast {'name': 'AdaBoost', 'accuracy': 0.9590643274853801, 'f1': 0.9561618751144478}
 breast {'name': 'random forest', 'accuracy': 0.9532163742690059, 'f1': 0.9497354497354498}
-baselines rounded {'tree': '76.03', 'forest': '59.36', 'sklearn_boosting_200': '59.90', 'xgboost_200': '59.64'}
+baselines rounded {'mean': '71.42', 'tree': '76.03', 'forest': '59.36', 'sklearn_boosting_200': '59.90', 'xgboost_200': '59.64'}
 counts rounded [(1, '69.90'), (10, '61.10'), (50, '57.50'), (100, '58.44'), (200, '59.64'), (400, '61.74')]
+sklearn counts rounded [(1, '69.82'), (10, '61.06'), (50, '57.71'), (100, '58.35'), (200, '59.90'), (400, '61.78')]
 depths rounded [(1, '57.93'), (2, '58.27'), (3, '59.64'), (4, '61.53'), (6, '65.87')]
 early rounded [(1, 263, '58.95'), (2, 87, '58.68'), (3, 72, '60.46')]
+early kept [(1, 264, 284, '54.00', True), (2, 88, 108, '53.72', True), (3, 73, 93, '54.43', True)]
 breast rounded [('XGBoost', '0.9532', '0.9501'), ('sklearn boosting', '0.9415', '0.9380'), ('AdaBoost', '0.9591', '0.9562'), ('random forest', '0.9532', '0.9497')]
 wrote xgboost.json

@@ -35,5 +35,29 @@
   "predict_difference": 0.0,
   "first_split": 5.0,
   "first_split_gain": 48.4,
-  "contribution_bias": 6.788045883178711
+  "contribution_bias": 6.788045883178711,
+  "mean_margin": 6.7880449295043945,
+  "gains_lambda_1": [
+    14.1016,
+    34.4048,
+    43.776,
+    48.4,
+    48.151,
+    34.4048,
+    17.2266
+  ],
+  "gains_lambda_0": [
+    25.7857,
+    48.1667,
+    56.0333,
+    60.5,
+    61.6333,
+    48.1667,
+    31.5
+  ],
+  "no_lambda_split": 6.0,
+  "no_lambda_leaves": [
+    -1.075,
+    1.791667
+  ]
 }

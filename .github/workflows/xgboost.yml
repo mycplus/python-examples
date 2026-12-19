@@ -46,17 +46,26 @@ jobs:
           assert hand["predict_difference"] < 1e-6
           assert hand["first_split"] == 5.0 and abs(hand["first_split_gain"] - 48.4) < 1e-4
           assert abs(hand["contribution_bias"] - hand["base_score"]) > 0.01
+          assert abs(hand["contribution_bias"] - hand["mean_margin"]) < 1e-5
+          assert hand["gains_lambda_1"].index(max(hand["gains_lambda_1"])) == 3
+          assert hand["gains_lambda_0"].index(max(hand["gains_lambda_0"])) == 4
+          assert hand["no_lambda_split"] == 6.0
           diabetes = data["diabetes"]
           counts = {row["trees"]: row["rmse"] for row in diabetes["counts"]}
           assert counts[50] < counts[400]
           assert counts[50] < diabetes["baselines"]["tree"]
           assert counts[50] < diabetes["baselines"]["forest"]
           assert counts[50] < diabetes["baselines"]["sklearn_boosting_200"]
+          assert diabetes["baselines"]["tree"] > diabetes["baselines"]["mean"] > diabetes["baselines"]["forest"]
+          assert all(abs(row["rmse"] - row["sklearn_rmse"]) < 0.5 for row in diabetes["counts"])
           assert diabetes["baselines"]["xgboost_200"] < diabetes["baselines"]["sklearn_boosting_200"]
           depths = {row["depth"]: row["rmse"] for row in diabetes["depths"]}
           assert depths[1] < depths[3]
           early = {row["depth"]: row for row in diabetes["early"]}
           assert early[1]["best_iteration"] > early[3]["best_iteration"]
+          assert all(row["trees_kept"] == row["best_iteration"] + 1 and row["predict_uses_best"] for row in early.values())
+          assert all(row["trees_built"] == row["trees_kept"] + 20 for row in early.values())
+          assert abs(data["breast"]["majority"] - 107 / 171) < 1e-12
           breast = {row["name"]: row for row in data["breast"]["models"]}
           assert abs(breast["XGBoost"]["accuracy"] - 0.9532) < 1e-4
           assert breast["XGBoost"]["accuracy"] > breast["sklearn boosting"]["accuracy"]

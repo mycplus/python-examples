@@ -7,5 +7,8 @@ manual against margin 3.329e-07
 contributions against margin 4.768e-07
 predict against margin 0.000e+00
 first tree split x < 5.0 gain 48.4 left cover 4
-contribution bias column 6.788046
+contribution bias column 6.788046 mean margin 6.788045
+lambda 1 gains by left size [14.1016, 34.4048, 43.776, 48.4, 48.151, 34.4048, 17.2266] best left size 4
+lambda 0 gains by left size [25.7857, 48.1667, 56.0333, 60.5, 61.6333, 48.1667, 31.5] best left size 5
+reg_lambda 0 first split x < 6.0 leaves [-1.075, 1.791667]
 wrote hand.json

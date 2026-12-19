@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 from sklearn.ensemble import (
     AdaBoostClassifier,
     GradientBoostingClassifier,
@@ -34,6 +35,7 @@ def main() -> None:
     sklearn_gb = GradientBoostingRegressor(n_estimators=200, learning_rate=0.05, max_depth=3, random_state=0).fit(x_train, y_train)
     xgb_200 = XGBRegressor(n_estimators=200, learning_rate=0.05, max_depth=3, random_state=0, n_jobs=1).fit(x_train, y_train)
     baselines = {
+        "mean": float(root_mean_squared_error(y_test, np.full(len(y_test), y_train.mean()))),
         "tree": float(root_mean_squared_error(y_test, tree.predict(x_test))),
         "forest": float(root_mean_squared_error(y_test, forest.predict(x_test))),
         "sklearn_boosting_200": float(root_mean_squared_error(y_test, sklearn_gb.predict(x_test))),
@@ -45,8 +47,11 @@ def main() -> None:
     for n in (1, 10, 50, 100, 200, 400):
         model = XGBRegressor(n_estimators=n, learning_rate=0.05, max_depth=3, random_state=0, n_jobs=1).fit(x_train, y_train)
         rmse = float(root_mean_squared_error(y_test, model.predict(x_test)))
-        counts.append({"trees": n, "rmse": rmse})
-        print("trees", n, round(rmse, 4))
+        reference = GradientBoostingRegressor(n_estimators=n, learning_rate=0.05, max_depth=3, random_state=0)
+        reference.fit(x_train, y_train)
+        sklearn_rmse = float(root_mean_squared_error(y_test, reference.predict(x_test)))
+        counts.append({"trees": n, "rmse": rmse, "sklearn_rmse": sklearn_rmse})
+        print("trees", n, round(rmse, 4), "sklearn", round(sklearn_rmse, 4))
 
     depths = []
     for depth in (1, 2, 3, 4, 6):
@@ -63,7 +68,17 @@ def main() -> None:
             early_stopping_rounds=20, eval_metric="rmse",
         ).fit(xtr, ytr, eval_set=[(xval, yval)], verbose=False)
         rmse = float(root_mean_squared_error(y_test, model.predict(x_test)))
-        early.append({"depth": depth, "best_iteration": int(model.best_iteration), "rmse": rmse})
+        kept = int(model.best_iteration) + 1
+        manual = model.predict(x_test, iteration_range=(0, kept))
+        early.append({
+            "depth": depth,
+            "best_iteration": int(model.best_iteration),
+            "trees_kept": kept,
+            "trees_built": int(model.get_booster().num_boosted_rounds()),
+            "validation_rmse": float(model.best_score),
+            "rmse": rmse,
+            "predict_uses_best": bool(np.array_equal(manual, model.predict(x_test))),
+        })
         print("early", depth, early[-1])
 
     xb_train, xb_test, yb_train, yb_test = data.load_breast_split()
@@ -76,6 +91,8 @@ def main() -> None:
         ),
         "random forest": RandomForestClassifier(n_estimators=100, random_state=0),
     }
+    majority = float(max(yb_test.mean(), 1 - yb_test.mean()))
+    print("breast majority class rate", round(majority, 4), "benign", int(yb_test.sum()), "of", len(yb_test))
     breast = []
     for name, model in classifiers.items():
         model.fit(xb_train, yb_train)
@@ -90,8 +107,11 @@ def main() -> None:
 
     print("baselines rounded", {key: f"{value:.2f}" for key, value in baselines.items()})
     print("counts rounded", [(row["trees"], f"{row['rmse']:.2f}") for row in counts])
+    print("sklearn counts rounded", [(row["trees"], f"{row['sklearn_rmse']:.2f}") for row in counts])
     print("depths rounded", [(row["depth"], f"{row['rmse']:.2f}") for row in depths])
     print("early rounded", [(row["depth"], row["best_iteration"], f"{row['rmse']:.2f}") for row in early])
+    print("early kept", [(row["depth"], row["trees_kept"], row["trees_built"], f"{row['validation_rmse']:.2f}",
+                          row["predict_uses_best"]) for row in early])
     print("breast rounded", [(row["name"], f"{row['accuracy']:.4f}", f"{row['f1']:.4f}") for row in breast])
 
     payload = {
@@ -108,6 +128,7 @@ def main() -> None:
         "breast": {
             "train_rows": int(xb_train.shape[0]),
             "test_rows": int(xb_test.shape[0]),
+            "majority": majority,
             "models": breast,
         },
     }
