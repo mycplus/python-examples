@@ -1,0 +1,5 @@
+step 0 {'policy': {'A': 'wait', 'B': 'wait'}, 'values': {'A': 10.0, 'B': 0.0}, 'q': {'A:wait': 10.0, 'A:invest': 0.0, 'B:harvest': 12.0, 'B:wait': 0.0}}
+step 1 {'policy': {'A': 'wait', 'B': 'harvest'}, 'values': {'A': 10.0, 'B': 12.0}, 'q': {'A:wait': 10.0, 'A:invest': 10.8, 'B:harvest': 12.0, 'B:wait': 10.8}}
+step 2 {'policy': {'A': 'invest', 'B': 'harvest'}, 'values': {'A': 14.2105, 'B': 15.7895}, 'q': {'A:wait': 13.7895, 'A:invest': 14.2105, 'B:harvest': 15.7895, 'B:wait': 14.2105}}
+optimal values {'A': 14.2105, 'B': 15.7895} Q {'A:wait': 13.7895, 'A:invest': 14.2105, 'B:harvest': 15.7895, 'B:wait': 14.2105} return 14.2105
+wrote hand.json

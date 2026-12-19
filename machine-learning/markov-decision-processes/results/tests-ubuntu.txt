@@ -1,0 +1,14 @@
+test_convergence_lengths_and_tolerance (test_mdp.TestGridWorld.test_convergence_lengths_and_tolerance) ... ok
+test_gamma_rows (test_mdp.TestGridWorld.test_gamma_rows) ... ok
+test_main_grid_and_policy (test_mdp.TestGridWorld.test_main_grid_and_policy) ... ok
+test_main_solution (test_mdp.TestGridWorld.test_main_solution) ... ok
+test_slip_rows (test_mdp.TestGridWorld.test_slip_rows) ... ok
+test_stochastic_value_identity (test_mdp.TestGridWorld.test_stochastic_value_identity) ... ok
+test_transitions_and_rewards (test_mdp.TestGridWorld.test_transitions_and_rewards) ... ok
+test_policy_values (test_mdp.TestHand.test_policy_values) ... ok
+test_q_values_and_improvement (test_mdp.TestHand.test_q_values_and_improvement) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.044s
+
+OK

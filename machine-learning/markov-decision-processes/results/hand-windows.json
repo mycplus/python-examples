@@ -1,0 +1,86 @@
+{
+  "gamma": 0.9,
+  "states": [
+    "A",
+    "B"
+  ],
+  "actions": {
+    "A": [
+      "wait",
+      "invest"
+    ],
+    "B": [
+      "harvest",
+      "wait"
+    ]
+  },
+  "trace": [
+    {
+      "policy": {
+        "A": "wait",
+        "B": "wait"
+      },
+      "values": {
+        "A": 10.0,
+        "B": 0.0
+      },
+      "q": {
+        "A:wait": 10.0,
+        "A:invest": 0.0,
+        "B:harvest": 12.0,
+        "B:wait": 0.0
+      }
+    },
+    {
+      "policy": {
+        "A": "wait",
+        "B": "harvest"
+      },
+      "values": {
+        "A": 10.0,
+        "B": 12.0
+      },
+      "q": {
+        "A:wait": 10.0,
+        "A:invest": 10.8,
+        "B:harvest": 12.0,
+        "B:wait": 10.8
+      }
+    },
+    {
+      "policy": {
+        "A": "invest",
+        "B": "harvest"
+      },
+      "values": {
+        "A": 14.2105,
+        "B": 15.7895
+      },
+      "q": {
+        "A:wait": 13.7895,
+        "A:invest": 14.2105,
+        "B:harvest": 15.7895,
+        "B:wait": 14.2105
+      }
+    }
+  ],
+  "optimal_policy": {
+    "A": "invest",
+    "B": "harvest"
+  },
+  "optimal_values": {
+    "A": 14.2105,
+    "B": 15.7895
+  },
+  "fractions": {
+    "A": "270/19",
+    "B": "300/19"
+  },
+  "q_values": {
+    "A:wait": 13.7895,
+    "A:invest": 14.2105,
+    "B:harvest": 15.7895,
+    "B:wait": 14.2105
+  },
+  "return_from_A": 14.2105
+}

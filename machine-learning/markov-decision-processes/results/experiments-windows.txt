@@ -1,0 +1,20 @@
+main start value 0.102 VI 49 PI 6 policy equal True max diff 5.880018694170985e-13 residual 2.8757551895353117e-13
+path [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]]
+values [0.102, 0.0714, 0.1317, 0.3609, 0.4534]
+values [0.1755, 0.1126, 0.0, 0.4665, 0.5835]
+values [0.2633, 0.2196, 0.0, 0.5986, 0.7348]
+values [0.3609, 0.4665, 0.5986, 0.7505, 0.9094]
+values [0.4534, 0.5835, 0.7348, 0.9094, 0.0]
+policy ['v', '>', '>', '>', 'v']
+policy ['v', '<', '^', '>', 'v']
+policy ['v', 'v', '^', '>', 'v']
+policy ['v', 'v', 'v', '>', 'v']
+policy ['>', '>', '>', '>', '^']
+slip {'slip': 0.0, 'start_value': 0.2505, 'path': [[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [3, 2], [4, 2], [4, 3], [4, 4]], 'vi_iterations': 9, 'pi_iterations': 8, 'policy_equal': False, 'max_value_diff': 0.0, 'policy_diff_states': 2, 'policy_tie_gap': 0.0, 'residual': 0.0}
+slip {'slip': 0.1, 'start_value': 0.1869, 'path': [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [4, 2], [4, 3], [4, 4]], 'vi_iterations': 35, 'pi_iterations': 6, 'policy_equal': True, 'max_value_diff': 4.018452237630754e-13, 'policy_diff_states': 0, 'policy_tie_gap': 0.0, 'residual': 2.6229018956769323e-13}
+slip {'slip': 0.2, 'start_value': 0.102, 'path': [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]], 'vi_iterations': 49, 'pi_iterations': 6, 'policy_equal': True, 'max_value_diff': 5.880018694170985e-13, 'policy_diff_states': 0, 'policy_tie_gap': 0.0, 'residual': 2.8757551895353117e-13}
+slip {'slip': 0.3, 'start_value': 0.0138, 'path': [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]], 'vi_iterations': 77, 'pi_iterations': 7, 'policy_equal': False, 'max_value_diff': 1.7784766714878941e-12, 'policy_diff_states': 1, 'policy_tie_gap': 0.0, 'residual': 5.811809367095577e-13}
+gamma {'gamma': 0.5, 'start_value': -0.077, 'path': [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [4, 2], [4, 3], [4, 4]], 'vi_iterations': 33, 'pi_iterations': 6, 'policy_equal': True, 'max_value_diff': 3.6369518507939347e-13, 'policy_diff_states': 0, 'policy_tie_gap': 0.0, 'residual': 2.1267709815475655e-13}
+gamma {'gamma': 0.9, 'start_value': 0.102, 'path': [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]], 'vi_iterations': 49, 'pi_iterations': 6, 'policy_equal': True, 'max_value_diff': 5.880018694170985e-13, 'policy_diff_states': 0, 'policy_tie_gap': 0.0, 'residual': 2.8757551895353117e-13}
+gamma {'gamma': 0.99, 'start_value': 0.4943, 'path': [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]], 'vi_iterations': 59, 'pi_iterations': 6, 'policy_equal': False, 'max_value_diff': 1.0411116413422405e-12, 'policy_diff_states': 1, 'policy_tie_gap': 0.0, 'residual': 4.554134847012392e-13}
+wrote mdp.json
