@@ -1,0 +1,32 @@
+digits rows 1797 features 64 classes 10 total variance 1201.4787 mean per feature 18.7731
+cumulative evr 2 0.2851
+cumulative evr 5 0.545
+cumulative evr 10 0.7382
+cumulative evr 15 0.8353
+cumulative evr 20 0.8943
+cumulative evr 25 0.933
+cumulative evr 30 0.9591
+cumulative evr 35 0.9761
+cumulative evr 40 0.9882
+cumulative evr 50 0.9995
+cumulative evr 64 1.0
+pca {'dims': 2, 'evr': 0.2851, 'mse': 13.421, 'trust': 0.83, 'continuity': 0.9505}
+pca {'dims': 5, 'evr': 0.545, 'mse': 8.5424, 'trust': 0.9743, 'continuity': 0.9914}
+pca {'dims': 10, 'evr': 0.7382, 'mse': 4.9143, 'trust': 0.9966, 'continuity': 0.9982}
+pca {'dims': 20, 'evr': 0.8943, 'mse': 1.9843, 'trust': 0.9995, 'continuity': 0.9996}
+pca {'dims': 30, 'evr': 0.9591, 'mse': 0.7681, 'trust': 0.9999, 'continuity': 0.9999}
+pca {'dims': 40, 'evr': 0.9882, 'mse': 0.2215, 'trust': 1.0, 'continuity': 1.0}
+tsne {'seed': 0, 'trust': 0.9926, 'continuity': 0.9875}
+tsne {'seed': 1, 'trust': 0.9926, 'continuity': 0.9875}
+tsne {'seed': 2, 'trust': 0.9926, 'continuity': 0.9875}
+isomap {'method': 'Isomap 2D', 'trust': 0.8369, 'continuity': 0.9692}
+baseline {'method': 'Random projection 2D', 'trust': 0.655, 'continuity': 0.8484, 'seeds': 20}
+baseline {'method': 'Random scatter 2D', 'trust': 0.5008, 'continuity': 0.5018, 'seeds': 20}
+k row {'k': 1, 'pca_trust': 0.8333, 'pca_continuity': 0.9672, 'tsne_trust': 0.9979, 'tsne_continuity': 0.997}
+k row {'k': 2, 'pca_trust': 0.8296, 'pca_continuity': 0.9639, 'tsne_trust': 0.9971, 'tsne_continuity': 0.9958}
+k row {'k': 5, 'pca_trust': 0.8304, 'pca_continuity': 0.9569, 'tsne_trust': 0.995, 'tsne_continuity': 0.992}
+k row {'k': 10, 'pca_trust': 0.83, 'pca_continuity': 0.9505, 'tsne_trust': 0.9926, 'tsne_continuity': 0.9875}
+k row {'k': 25, 'pca_trust': 0.8299, 'pca_continuity': 0.9391, 'tsne_trust': 0.987, 'tsne_continuity': 0.9785}
+k row {'k': 50, 'pca_trust': 0.833, 'pca_continuity': 0.9288, 'tsne_trust': 0.979, 'tsne_continuity': 0.9664}
+k row {'k': 100, 'pca_trust': 0.8354, 'pca_continuity': 0.9172, 'tsne_trust': 0.9634, 'tsne_continuity': 0.9439}
+wrote dimensionality.json

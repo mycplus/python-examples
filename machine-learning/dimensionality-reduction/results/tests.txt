@@ -1,0 +1,17 @@
+test_pca2_curve (test_dimensionality.TestBaselinesAndK.test_pca2_curve) ... ok
+test_random_baselines (test_dimensionality.TestBaselinesAndK.test_random_baselines) ... ok
+test_pca2_matches_sklearn (test_dimensionality.TestDigitsPCA.test_pca2_matches_sklearn) ... ok
+test_pca_rows (test_dimensionality.TestDigitsPCA.test_pca_rows) ... ok
+test_variance (test_dimensionality.TestDigitsPCA.test_variance) ... ok
+test_explained_variance (test_dimensionality.TestHand.test_explained_variance) ... ok
+test_trustworthiness (test_dimensionality.TestHand.test_trustworthiness) ... ok
+test_isomap (test_dimensionality.TestOtherEmbeddings.test_isomap) ... ok
+test_tsne (test_dimensionality.TestOtherEmbeddings.test_tsne) ... ok
+test_identity_embedding (test_dimensionality.TestTrust.test_identity_embedding) ... ok
+test_random_scatter_floor (test_dimensionality.TestTrust.test_random_scatter_floor) ... ok
+test_small_random_cross_check (test_dimensionality.TestTrust.test_small_random_cross_check) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 47.771s
+
+OK

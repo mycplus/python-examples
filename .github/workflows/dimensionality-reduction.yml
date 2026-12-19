@@ -1,0 +1,77 @@
+name: dimensionality-reduction
+
+on:
+  push:
+    paths: ['machine-learning/dimensionality-reduction/**', '.github/workflows/dimensionality-reduction.yml']
+  pull_request:
+    paths: ['machine-learning/dimensionality-reduction/**', '.github/workflows/dimensionality-reduction.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/dimensionality-reduction
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/dimensionality-reduction/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Hand values, PCA rows, embeddings and k curves are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/dimensionality.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          pca_hand = hand["pca"]
+          assert pca_hand["covariance"] == [[1.25, 0.0], [0.0, 0.25]]
+          assert pca_hand["eigenvalues"] == [1.25, 0.25]
+          assert pca_hand["evr"] == [0.8333, 0.1667]
+          assert pca_hand["mse_one_component"] == 0.125 and pca_hand["total_variance"] == 1.5
+          trust_hand = hand["trust"]
+          assert trust_hand["k"] == 1 and trust_hand["penalty"] == 6 and trust_hand["denominator"] == 48
+          assert trust_hand["trustworthiness"] == 0.75
+          digits = data["digits"]
+          assert (digits["rows"], digits["features"], digits["classes"]) == (1797, 64, 10)
+          assert digits["total_variance"] == 1201.4787 and digits["mean_variance"] == 18.7731
+          cumulative = digits["cumulative"]
+          for k, value in ((2, 0.2851), (5, 0.545), (10, 0.7382), (20, 0.8943), (40, 0.9882), (50, 0.9995), (64, 1.0)):
+              assert cumulative[k - 1] == value
+          pca = {row["dims"]: row for row in data["pca_rows"]}
+          assert (pca[2]["evr"], pca[2]["mse"], pca[2]["trust"], pca[2]["continuity"]) == (0.2851, 13.421, 0.83, 0.9505)
+          assert (pca[5]["evr"], pca[5]["mse"], pca[5]["trust"], pca[5]["continuity"]) == (0.545, 8.5424, 0.9743, 0.9914)
+          assert (pca[10]["evr"], pca[10]["mse"], pca[10]["trust"], pca[10]["continuity"]) == (0.7382, 4.9143, 0.9966, 0.9982)
+          assert (pca[20]["evr"], pca[20]["mse"], pca[20]["trust"], pca[20]["continuity"]) == (0.8943, 1.9843, 0.9995, 0.9996)
+          assert (pca[30]["evr"], pca[30]["mse"], pca[30]["trust"], pca[30]["continuity"]) == (0.9591, 0.7681, 0.9999, 0.9999)
+          assert (pca[40]["evr"], pca[40]["mse"], pca[40]["trust"], pca[40]["continuity"]) == (0.9882, 0.2215, 1.0, 1.0)
+          assert [(row["seed"], row["trust"], row["continuity"]) for row in data["tsne_rows"]] == [(0, 0.9926, 0.9875), (1, 0.9926, 0.9875), (2, 0.9926, 0.9875)]
+          assert (data["isomap"]["trust"], data["isomap"]["continuity"]) == (0.8369, 0.9692)
+          baselines = {row["method"]: row for row in data["baselines"]}
+          assert (baselines["Random projection 2D"]["trust"], baselines["Random projection 2D"]["continuity"]) == (0.655, 0.8484)
+          assert (baselines["Random scatter 2D"]["trust"], baselines["Random scatter 2D"]["continuity"]) == (0.5008, 0.5018)
+          krows = {row["k"]: row for row in data["k_rows"]}
+          assert (krows[1]["pca_trust"], krows[1]["pca_continuity"], krows[1]["tsne_trust"], krows[1]["tsne_continuity"]) == (0.8333, 0.9672, 0.9979, 0.997)
+          assert (krows[10]["pca_trust"], krows[10]["pca_continuity"], krows[10]["tsne_trust"], krows[10]["tsne_continuity"]) == (0.83, 0.9505, 0.9926, 0.9875)
+          assert (krows[50]["pca_trust"], krows[50]["pca_continuity"], krows[50]["tsne_trust"], krows[50]["tsne_continuity"]) == (0.833, 0.9288, 0.979, 0.9664)
+          assert (krows[100]["pca_trust"], krows[100]["pca_continuity"], krows[100]["tsne_trust"], krows[100]["tsne_continuity"]) == (0.8354, 0.9172, 0.9634, 0.9439)
+          assert len(data["pca2_coords"]) == 1797 and len(data["tsne_coords"]) == 1797 and len(data["labels"]) == 1797
+          print("dimensionality json ok", pca[2]["evr"], data["tsne_rows"][0]["trust"], data["isomap"]["trust"])
+          PY

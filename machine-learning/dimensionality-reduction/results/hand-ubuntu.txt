@@ -1,0 +1,5 @@
+mean [1.5 0.5] covariance [[1.25, 0.0], [0.0, 0.25]]
+eigenvalues [1.25, 0.25] evr [0.8333, 0.1667] mse1 0.125 total variance 1.5
+trust own/sklearn 0.75 0.75
+excess [{'point': 2, 'false_neighbour': 3, 'rank': 3, 'excess': 2}, {'point': 3, 'false_neighbour': 1, 'rank': 3, 'excess': 2}, {'point': 4, 'false_neighbour': 2, 'rank': 3, 'excess': 2}]
+wrote hand.json
