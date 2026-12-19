@@ -1,0 +1,5 @@
+target [1.0, 2.0, 3.0, 4.0] mean 2.5 sst 5.0
+good errors [-0.2, 0.1, -0.1, 0.2] MAE 0.15 MSE 0.025 RMSE 0.1581 R2 0.98
+bad errors [-1.0, 1.0, -2.0, 2.0] MAE 1.5 MSE 2.5 RMSE 1.5811 R2 -1.0
+mean_baseline errors [-1.5, -0.5, 0.5, 1.5] MAE 1.0 MSE 1.25 RMSE 1.118 R2 0.0
+wrote hand.json

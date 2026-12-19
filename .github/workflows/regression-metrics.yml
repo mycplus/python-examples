@@ -1,0 +1,82 @@
+name: regression-metrics
+
+on:
+  push:
+    paths: ['machine-learning/regression-metrics/**', '.github/workflows/regression-metrics.yml']
+  pull_request:
+    paths: ['machine-learning/regression-metrics/**', '.github/workflows/regression-metrics.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/regression-metrics
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/regression-metrics/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Baselines, outlier, R-squared and adjusted R-squared are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+          data = json.load(open("results/regression_metrics.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert hand["sst"] == 5.0
+          good = hand["rows"]["good"]
+          bad = hand["rows"]["bad"]
+          mean = hand["rows"]["mean_baseline"]
+          assert (good["mae"], good["mse"], good["rmse"], good["r2"]) == (0.15, 0.025, 0.1581, 0.98)
+          assert (bad["mae"], bad["mse"], bad["rmse"], bad["r2"]) == (1.5, 2.5, 1.5811, -1.0)
+          assert (mean["mae"], mean["mse"], mean["rmse"], mean["r2"]) == (1.0, 1.25, 1.118, 0.0)
+          delivery = data["delivery"]
+          assert (delivery["rows"], delivery["train_rows"], delivery["test_rows"]) == (200, 150, 50)
+          assert (delivery["ols_intercept"], delivery["ols_slope"]) == (15.2543, 2.4431)
+          assert (delivery["train_mean"], delivery["train_median"]) == (28.9442, 29.595)
+          assert (delivery["test_mean"], delivery["test_median"], delivery["test_sd"]) == (26.4151, 25.1762, 7.6463)
+          assert (delivery["outlier_index"], delivery["outlier_target"], delivery["outlier_prediction"]) == (21, 26.3513, 30.289)
+          clean = delivery["clean"]
+          assert (clean["mae"], clean["mse"], clean["rmse"], clean["r2"]) == (1.7874, 5.0268, 2.2421, 0.914)
+          baselines = {row["label"]: row for row in delivery["baselines"]}
+          assert (baselines["training mean"]["mae"], baselines["training mean"]["rmse"], baselines["training mean"]["r2"]) == (6.9979, 8.0537, -0.1094)
+          assert (baselines["training median"]["mae"], baselines["training median"]["rmse"], baselines["training median"]["r2"]) == (7.2, 8.2812, -0.173)
+          assert (baselines["test mean"]["mae"], baselines["test mean"]["rmse"], baselines["test mean"]["r2"]) == (6.5124, 7.6463, 0.0)
+          assert (baselines["test median"]["mae"], baselines["test median"]["rmse"], baselines["test median"]["r2"]) == (6.4607, 7.746, -0.0263)
+          rows = {row["added"]: row for row in delivery["outlier_rows"]}
+          assert (rows[0]["mae"], rows[0]["mse"], rows[0]["rmse"], rows[0]["r2"]) == (1.7874, 5.0268, 2.2421, 0.914)
+          assert (rows[20]["mae"], rows[20]["mse"], rows[20]["rmse"], rows[20]["r2"]) == (2.0299, 9.8766, 3.1427, 0.8509)
+          assert (rows[40]["mae"], rows[40]["mse"], rows[40]["rmse"], rows[40]["r2"]) == (2.4299, 30.7265, 5.5431, 0.6575)
+          assert (rows[60]["mae"], rows[60]["mse"], rows[60]["rmse"], rows[60]["r2"]) == (2.8299, 67.5763, 8.2205, 0.4756)
+          assert (delivery["delta_mae"], delivery["delta_rmse"], delivery["delta_r2"], delivery["rmse_over_mae_delta"]) == (0.6425, 3.301, 0.2565, 5.14)
+          constants = {row["label"]: row for row in delivery["outlier_constants"]}
+          assert (constants["test mean"]["mae"], constants["test mean"]["rmse"], constants["test mean"]["r2"]) == (7.3636, 9.4723, 0.0)
+          assert (constants["test median"]["mae"], constants["test median"]["rmse"], constants["test median"]["r2"]) == (7.2607, 9.6892, -0.0463)
+          scale = {row["name"]: row for row in data["r2_scale"]["rows"]}
+          assert (scale["sd10"]["mae"], scale["sd10"]["mse"], scale["sd10"]["rmse"], scale["sd10"]["r2"]) == (3.8924, 25.0, 5.0, 0.75)
+          assert (scale["sd20"]["mae"], scale["sd20"]["mse"], scale["sd20"]["rmse"], scale["sd20"]["r2"]) == (3.8924, 25.0, 5.0, 0.9375)
+          adjusted = {row["noise_features"]: row for row in data["adjusted"]["rows"]}
+          assert (adjusted[0]["r2_train"], adjusted[0]["adjusted_r2_train"], adjusted[0]["rmse_test"], adjusted[0]["r2_test"]) == (0.7934, 0.788, 1.8214, 0.8363)
+          assert (adjusted[5]["r2_train"], adjusted[5]["adjusted_r2_train"], adjusted[5]["rmse_test"], adjusted[5]["r2_test"]) == (0.7965, 0.7767, 1.9397, 0.8143)
+          assert (adjusted[10]["r2_train"], adjusted[10]["adjusted_r2_train"], adjusted[10]["rmse_test"], adjusted[10]["r2_test"]) == (0.8018, 0.7663, 2.1697, 0.7677)
+          assert (adjusted[20]["r2_train"], adjusted[20]["adjusted_r2_train"], adjusted[20]["rmse_test"], adjusted[20]["r2_test"]) == (0.8292, 0.7633, 2.627, 0.6594)
+          print("regression metrics json ok", clean["rmse"], rows[40]["rmse"], adjusted[20]["r2_test"])
+          PY

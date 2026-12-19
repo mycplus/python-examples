@@ -1,0 +1,23 @@
+delivery rows 200 train 150 test 50 ols coef 15.2543 2.4431
+train mean/median 28.9442 29.595 test mean/median/sd 26.4151 25.1762 7.6463
+outlier index 21 target 26.3513 pred 30.289
+clean OLS {'mae': 1.7874, 'mse': 5.0268, 'rmse': 2.2421, 'r2': 0.914}
+baseline {'label': 'training mean', 'constant': 28.9442, 'mae': 6.9979, 'mse': 64.8625, 'rmse': 8.0537, 'r2': -0.1094}
+baseline {'label': 'training median', 'constant': 29.595, 'mae': 7.2, 'mse': 68.5781, 'rmse': 8.2812, 'r2': -0.173}
+baseline {'label': 'test mean', 'constant': 26.4151, 'mae': 6.5124, 'mse': 58.4662, 'rmse': 7.6463, 'r2': 0.0}
+baseline {'label': 'test median', 'constant': 25.1762, 'mae': 6.4607, 'mse': 60.001, 'rmse': 7.746, 'r2': -0.0263}
+outlier {'added': 0, 'target': 26.3513, 'mae': 1.7874, 'mse': 5.0268, 'rmse': 2.2421, 'r2': 0.914}
+outlier {'added': 20, 'target': 46.3513, 'mae': 2.0299, 'mse': 9.8766, 'rmse': 3.1427, 'r2': 0.8509}
+outlier {'added': 40, 'target': 66.3513, 'mae': 2.4299, 'mse': 30.7265, 'rmse': 5.5431, 'r2': 0.6575}
+outlier constant {'label': 'test mean', 'constant': 27.2151, 'mae': 7.3636, 'mse': 89.7242, 'rmse': 9.4723, 'r2': 0.0}
+outlier constant {'label': 'test median', 'constant': 25.1762, 'mae': 7.2607, 'mse': 93.8812, 'rmse': 9.6892, 'r2': -0.0463}
+outlier {'added': 60, 'target': 86.3513, 'mae': 2.8299, 'mse': 67.5763, 'rmse': 8.2205, 'r2': 0.4756}
+deltas at +40: mae 0.6425 rmse 3.301 r2 0.2565 ratio 5.14
+scale {'name': 'sd10', 'target_sd': 10.0, 'mae': 3.8924, 'mse': 25.0, 'rmse': 5.0, 'r2': 0.75}
+scale {'name': 'sd20', 'target_sd': 20.0, 'mae': 3.8924, 'mse': 25.0, 'rmse': 5.0, 'r2': 0.9375}
+adjusted design n 120 train 80 test 40
+adjusted {'noise_features': 0, 'parameters': 3, 'r2_train': 0.7934, 'adjusted_r2_train': 0.788, 'rmse_test': 1.8214, 'r2_test': 0.8363}
+adjusted {'noise_features': 5, 'parameters': 8, 'r2_train': 0.7965, 'adjusted_r2_train': 0.7767, 'rmse_test': 1.9397, 'r2_test': 0.8143}
+adjusted {'noise_features': 10, 'parameters': 13, 'r2_train': 0.8018, 'adjusted_r2_train': 0.7663, 'rmse_test': 2.1697, 'r2_test': 0.7677}
+adjusted {'noise_features': 20, 'parameters': 23, 'r2_train': 0.8292, 'adjusted_r2_train': 0.7633, 'rmse_test': 2.627, 'r2_test': 0.6594}
+wrote regression_metrics.json

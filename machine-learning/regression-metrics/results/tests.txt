@@ -1,0 +1,17 @@
+test_adjusted_values (test_regression_metrics.TestAdjusted.test_adjusted_values) ... ok
+test_r2_mse_identity (test_regression_metrics.TestAdjusted.test_r2_mse_identity) ... ok
+test_rmse_and_r2_rank_identically (test_regression_metrics.TestAdjusted.test_rmse_and_r2_rank_identically) ... ok
+test_train_rises_while_adjusted_and_test_fall (test_regression_metrics.TestAdjusted.test_train_rises_while_adjusted_and_test_fall) ... ok
+test_baselines (test_regression_metrics.TestDelivery.test_baselines) ... ok
+test_clean_metrics (test_regression_metrics.TestDelivery.test_clean_metrics) ... ok
+test_data_and_fit (test_regression_metrics.TestDelivery.test_data_and_fit) ... ok
+test_one_outlier (test_regression_metrics.TestDelivery.test_one_outlier) ... ok
+test_outlier_constants (test_regression_metrics.TestDelivery.test_outlier_constants) ... ok
+test_four_metrics_by_hand (test_regression_metrics.TestHand.test_four_metrics_by_hand) ... ok
+test_perfect_and_mean (test_regression_metrics.TestHand.test_perfect_and_mean) ... ok
+test_same_errors_different_r2 (test_regression_metrics.TestR2Scale.test_same_errors_different_r2) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.027s
+
+OK
