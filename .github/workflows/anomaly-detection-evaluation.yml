@@ -1,0 +1,107 @@
+name: anomaly-detection-evaluation
+
+on:
+  push:
+    paths: ['machine-learning/anomaly-detection-evaluation/**', '.github/workflows/anomaly-detection-evaluation.yml']
+  pull_request:
+    paths: ['machine-learning/anomaly-detection-evaluation/**', '.github/workflows/anomaly-detection-evaluation.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/anomaly-detection-evaluation
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/anomaly-detection-evaluation/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Hand values, rankings, types, thresholds and prevalence are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          data = json.load(open("results/anomaly.json", encoding="utf-8"))
+          assert (hand["rows"], hand["anomalies"], hand["normal"]) == (3030, 30, 3000)
+          policies = {row["name"]: row for row in hand["policies"]}
+          majority = policies["flag nothing (majority)"]
+          assert (majority["tp"], majority["fp"], majority["fn"], majority["tn"]) == (0, 0, 30, 3000)
+          assert majority["precision"] is None and majority["recall"] == 0.0 and majority["accuracy"] == 0.9901
+          budget = policies["top-30 alert budget"]
+          assert (budget["tp"], budget["fp"], budget["fn"], budget["tn"]) == (20, 10, 10, 2990)
+          assert (budget["precision"], budget["recall"], budget["f1"], budget["fpr"], budget["accuracy"]) == (0.6667, 0.6667, 0.6667, 0.0033, 0.9934)
+          threshold = policies["99th-percentile threshold"]
+          assert (threshold["tp"], threshold["fp"], threshold["fn"], threshold["tn"]) == (20, 37, 10, 2963)
+          assert (threshold["precision"], threshold["recall"], threshold["f1"], threshold["fpr"], threshold["accuracy"]) == (0.3509, 0.6667, 0.4598, 0.0123, 0.9845)
+
+          meta = data["data"]
+          assert (meta["train_rows"], meta["test_rows"], meta["test_normal_rows"], meta["test_anomalies"]) == (5000, 3030, 3000, 30)
+          assert meta["prevalence"] == 0.0099 and meta["rows_per_type"] == 10
+          assert len(data["points"]) == 3030
+          assert all(len(curve) == 180 for curve in data["curves"].values() for curve in curve.values())
+
+          expected_ranking = {
+              "Isolation forest": (0.895, 0.4639, 0.85, 0.5667, 0.6333, 0.6333, 0.2, 0.6667),
+              "One-class SVM": (0.9864, 0.7273, 1.0, 0.6667, 0.6667, 0.6667, 0.2, 0.6667),
+              "LOF": (0.8473, 0.6548, 0.95, 0.6333, 0.6667, 0.6667, 0.2, 0.6667),
+              "kNN distance": (0.9607, 0.6902, 1.0, 0.6667, 0.6667, 0.6667, 0.2, 0.6667),
+              "Mahalanobis": (0.6684, 0.6695, 1.0, 0.6667, 0.6667, 0.6667, 0.2, 0.6667),
+          }
+          for row in data["ranking"]:
+              got = (row["roc_auc"], row["average_precision"], row["p20"], row["r20"], row["p30"], row["r30"], row["p100"], row["r100"])
+              assert got == expected_ranking[row["detector"]], row["detector"]
+
+          expected_types = {
+              "Isolation forest": (9, 0, 10, 19),
+              "One-class SVM": (10, 0, 10, 20),
+              "LOF": (10, 0, 10, 20),
+              "kNN distance": (10, 0, 10, 20),
+              "Mahalanobis": (10, 0, 10, 20),
+          }
+          for row in data["types"]:
+              assert (row["shifted"], row["gap"], row["cluster"], row["total"]) == expected_types[row["detector"]], row["detector"]
+
+          expected_threshold = {
+              "Isolation forest": (0.6418, 20, 46, 10, 0.303, 0.0153, 0.9815),
+              "One-class SVM": (0.0001, 20, 57, 10, 0.2597, 0.019, 0.9779),
+              "LOF": (1.3744, 20, 57, 10, 0.2597, 0.019, 0.9779),
+              "kNN distance": (0.4449, 20, 56, 10, 0.2632, 0.0187, 0.9782),
+              "Mahalanobis": (2.8004, 20, 37, 10, 0.3509, 0.0123, 0.9845),
+          }
+          assert data["threshold"]["percentile"] == 0.99
+          for row in data["threshold"]["rows"]:
+              got = (row["threshold"], row["tp"], row["fp"], row["fn"], row["precision"], row["fpr"], row["accuracy"])
+              assert got == expected_threshold[row["detector"]], row["detector"]
+
+          expected_prevalence = [
+              (0.0099, 3000, 0.895, 0.4639, 0.303, 0.6667, 0.0153, 0.9815),
+              (0.05, 570, 0.9081, 0.7116, 0.8333, 0.6667, 0.007, 0.9767),
+              (0.1, 270, 0.9221, 0.7609, 0.9091, 0.6667, 0.0074, 0.96),
+              (0.2, 120, 0.8669, 0.7821, 0.9524, 0.6667, 0.0083, 0.9267),
+          ]
+          assert len(data["prevalence"]["rows"]) == 4
+          for row, expected in zip(data["prevalence"]["rows"], expected_prevalence):
+              got = (row["prevalence"], row["negatives"], row["roc_auc"], row["average_precision"], row["precision"], row["recall"], row["fpr"], row["accuracy"])
+              assert got == expected
+          print("anomaly json ok", data["ranking"][0]["roc_auc"], data["ranking"][1]["average_precision"], data["types"][0]["gap"])
+          PY

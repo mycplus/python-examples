@@ -1,0 +1,21 @@
+train rows 5000 test rows 3030 test anomalies 30 prevalence 0.0099
+ranking {'detector': 'Isolation forest', 'roc_auc': 0.895, 'average_precision': 0.4639, 'p10': 0.7, 'r10': 0.2333, 'p20': 0.85, 'r20': 0.5667, 'p30': 0.6333, 'r30': 0.6333, 'p50': 0.4, 'r50': 0.6667, 'p100': 0.2, 'r100': 0.6667}
+types top30 {'detector': 'Isolation forest', 'shifted': 9, 'gap': 0, 'cluster': 10, 'total': 19}
+threshold {'detector': 'Isolation forest', 'threshold': 0.6418, 'train_alert_rate': 0.01, 'tp': 20, 'fp': 46, 'fn': 10, 'tn': 2954, 'precision': 0.303, 'recall': 0.6667, 'f1': 0.4167, 'fpr': 0.0153, 'accuracy': 0.9815}
+ranking {'detector': 'One-class SVM', 'roc_auc': 0.9864, 'average_precision': 0.7273, 'p10': 1.0, 'r10': 0.3333, 'p20': 1.0, 'r20': 0.6667, 'p30': 0.6667, 'r30': 0.6667, 'p50': 0.4, 'r50': 0.6667, 'p100': 0.2, 'r100': 0.6667}
+types top30 {'detector': 'One-class SVM', 'shifted': 10, 'gap': 0, 'cluster': 10, 'total': 20}
+threshold {'detector': 'One-class SVM', 'threshold': 0.0001, 'train_alert_rate': 0.01, 'tp': 20, 'fp': 57, 'fn': 10, 'tn': 2943, 'precision': 0.2597, 'recall': 0.6667, 'f1': 0.3738, 'fpr': 0.019, 'accuracy': 0.9779}
+ranking {'detector': 'LOF', 'roc_auc': 0.8473, 'average_precision': 0.6548, 'p10': 1.0, 'r10': 0.3333, 'p20': 0.95, 'r20': 0.6333, 'p30': 0.6667, 'r30': 0.6667, 'p50': 0.4, 'r50': 0.6667, 'p100': 0.2, 'r100': 0.6667}
+types top30 {'detector': 'LOF', 'shifted': 10, 'gap': 0, 'cluster': 10, 'total': 20}
+threshold {'detector': 'LOF', 'threshold': 1.3744, 'train_alert_rate': 0.01, 'tp': 20, 'fp': 57, 'fn': 10, 'tn': 2943, 'precision': 0.2597, 'recall': 0.6667, 'f1': 0.3738, 'fpr': 0.019, 'accuracy': 0.9779}
+ranking {'detector': 'kNN distance', 'roc_auc': 0.9607, 'average_precision': 0.6902, 'p10': 1.0, 'r10': 0.3333, 'p20': 1.0, 'r20': 0.6667, 'p30': 0.6667, 'r30': 0.6667, 'p50': 0.4, 'r50': 0.6667, 'p100': 0.2, 'r100': 0.6667}
+types top30 {'detector': 'kNN distance', 'shifted': 10, 'gap': 0, 'cluster': 10, 'total': 20}
+threshold {'detector': 'kNN distance', 'threshold': 0.4449, 'train_alert_rate': 0.01, 'tp': 20, 'fp': 56, 'fn': 10, 'tn': 2944, 'precision': 0.2632, 'recall': 0.6667, 'f1': 0.3774, 'fpr': 0.0187, 'accuracy': 0.9782}
+ranking {'detector': 'Mahalanobis', 'roc_auc': 0.6684, 'average_precision': 0.6695, 'p10': 1.0, 'r10': 0.3333, 'p20': 1.0, 'r20': 0.6667, 'p30': 0.6667, 'r30': 0.6667, 'p50': 0.4, 'r50': 0.6667, 'p100': 0.2, 'r100': 0.6667}
+types top30 {'detector': 'Mahalanobis', 'shifted': 10, 'gap': 0, 'cluster': 10, 'total': 20}
+threshold {'detector': 'Mahalanobis', 'threshold': 2.8004, 'train_alert_rate': 0.01, 'tp': 20, 'fp': 37, 'fn': 10, 'tn': 2963, 'precision': 0.3509, 'recall': 0.6667, 'f1': 0.4598, 'fpr': 0.0123, 'accuracy': 0.9845}
+prevalence {'prevalence': 0.0099, 'negatives': 3000, 'anomalies': 30, 'roc_auc': 0.895, 'average_precision': 0.4639, 'precision': 0.303, 'recall': 0.6667, 'fpr': 0.0153, 'accuracy': 0.9815}
+prevalence {'prevalence': 0.05, 'negatives': 570, 'anomalies': 30, 'roc_auc': 0.9081, 'average_precision': 0.7116, 'precision': 0.8333, 'recall': 0.6667, 'fpr': 0.007, 'accuracy': 0.9767}
+prevalence {'prevalence': 0.1, 'negatives': 270, 'anomalies': 30, 'roc_auc': 0.9221, 'average_precision': 0.7609, 'precision': 0.9091, 'recall': 0.6667, 'fpr': 0.0074, 'accuracy': 0.96}
+prevalence {'prevalence': 0.2, 'negatives': 120, 'anomalies': 30, 'roc_auc': 0.8669, 'average_precision': 0.7821, 'precision': 0.9524, 'recall': 0.6667, 'fpr': 0.0083, 'accuracy': 0.9267}
+wrote anomaly.json

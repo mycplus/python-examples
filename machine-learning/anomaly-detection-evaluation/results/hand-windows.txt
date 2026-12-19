@@ -1,0 +1,5 @@
+policy {'name': 'flag nothing (majority)', 'tp': 0, 'fp': 0, 'fn': 30, 'tn': 3000, 'precision': None, 'recall': 0.0, 'f1': 0.0, 'fpr': 0.0, 'accuracy': 0.9901}
+policy {'name': 'top-30 alert budget', 'tp': 20, 'fp': 10, 'fn': 10, 'tn': 2990, 'precision': 0.6667, 'recall': 0.6667, 'f1': 0.6667, 'fpr': 0.0033, 'accuracy': 0.9934}
+policy {'name': '99th-percentile threshold', 'tp': 20, 'fp': 37, 'fn': 10, 'tn': 2963, 'precision': 0.3509, 'recall': 0.6667, 'f1': 0.4598, 'fpr': 0.0123, 'accuracy': 0.9845}
+majority accuracy 0.9901
+wrote hand.json

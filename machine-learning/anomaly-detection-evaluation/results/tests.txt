@@ -1,0 +1,14 @@
+test_data_shape (test_anomaly_evaluation.TestBenchmark.test_data_shape) ... ok
+test_prevalence_rows (test_anomaly_evaluation.TestBenchmark.test_prevalence_rows) ... ok
+test_ranking (test_anomaly_evaluation.TestBenchmark.test_ranking) ... ok
+test_threshold_rows (test_anomaly_evaluation.TestBenchmark.test_threshold_rows) ... ok
+test_top_100_gap_and_recall (test_anomaly_evaluation.TestBenchmark.test_top_100_gap_and_recall) ... ok
+test_types_at_top_30 (test_anomaly_evaluation.TestBenchmark.test_types_at_top_30) ... ok
+test_alert_policies (test_anomaly_evaluation.TestHand.test_alert_policies) ... ok
+test_confusion_and_f1 (test_anomaly_evaluation.TestHelpers.test_confusion_and_f1) ... ok
+test_precision_recall_at_k (test_anomaly_evaluation.TestHelpers.test_precision_recall_at_k) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.650s
+
+OK
