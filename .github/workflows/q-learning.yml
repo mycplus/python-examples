@@ -1,0 +1,105 @@
+name: q-learning
+
+on:
+  push:
+    paths: ['machine-learning/q-learning/**', '.github/workflows/q-learning.yml']
+  pull_request:
+    paths: ['machine-learning/q-learning/**', '.github/workflows/q-learning.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/q-learning
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/q-learning/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Hand values, 20-seed results, Q errors and ablations are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          data = json.load(open("results/qlearning.json", encoding="utf-8"))
+
+          assert hand["gamma"] == 0.9 and hand["alpha"] == 0.5
+          assert (hand["q_safe"], hand["q_risky"], hand["bellman_check"]) == (0.0, 1.8182, 1.8182)
+          assert [row["new_q"] for row in hand["updates"]] == [0.5, 0.975, 1.4263]
+          assert [row["target"] for row in hand["updates"]] == [1.0, 1.45, 1.8775]
+          assert [row["td_error"] for row in hand["updates"]] == [1.0, 0.95, 0.9025]
+
+          reference = data["reference"]
+          assert reference["greedy_start"] == 0.102
+          assert reference["q_star"][0] == [0.049, 0.0364, 0.102, 0.0584]
+          assert reference["q_star"][19] == [0.6384, 0.7809, 0.9094, 0.6665]
+          assert reference["path"] == [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]]
+          assert reference["nonterminal_states"] == 22
+
+          summary = data["main"]["summary"]
+          assert summary["greedy_start"] == {"mean": 0.0976, "std": 0.0006, "min": 0.0965, "max": 0.0992}
+          assert summary["gap_to_optimal"] == {"mean": 0.0044, "std": 0.0006, "min": 0.0028, "max": 0.0055}
+          assert summary["policy_match"] == {"mean": 0.8386, "std": 0.0465, "min": 0.7727, "max": 0.9091}
+          assert summary["q_error_max"] == {"mean": 0.589, "std": 0.0543, "min": 0.4777, "max": 0.7048}
+          assert summary["q_error_mean"] == {"mean": 0.1396, "std": 0.0115, "min": 0.1149, "max": 0.1577}
+          assert summary["success_last200"] == {"mean": 0.9902, "std": 0.0104, "min": 0.955, "max": 1.0}
+          assert summary["steps_last200"] == {"mean": 11.4022, "std": 0.2139, "min": 11.015, "max": 11.85}
+          assert summary["return_last200"] == {"mean": 0.5244, "std": 0.0199, "min": 0.4564, "max": 0.5594}
+
+          checkpoints = data["main"]["checkpoints"]
+          assert [(row["episode"], row["greedy_start_mean"], row["policy_match_mean"], row["q_error_max_mean"]) for row in checkpoints] == [
+              (50, -0.3462, 0.5068, 0.8482),
+              (100, -0.1053, 0.6795, 0.7674),
+              (250, 0.0954, 0.8068, 0.6365),
+              (500, 0.0978, 0.8364, 0.5943),
+              (1000, 0.0974, 0.8273, 0.5918),
+              (2000, 0.0976, 0.8386, 0.589),
+          ]
+          curve = data["main"]["curve"]
+          assert len(curve["episodes"]) == 2000
+          assert (curve["returns_mean"][0], curve["returns_mean"][1999]) == (-1.794, 0.57)
+          assert curve["returns_mean"][49] == -1.642 and curve["returns_mean"][999] == 0.524
+          assert curve["success_mean"][-1] == 1.0
+
+          seed = data["seed0"]
+          assert (seed["greedy_start"], seed["gap_to_optimal"], seed["policy_match"], seed["q_error_max"]) == (0.0976, 0.0044, 0.8636, 0.5375)
+          assert (seed["q_error_max_state"], seed["q_error_max_action"], seed["q_error_max_visits"]) == (19, 0, 12)
+          assert seed["final_q"][19] == [0.1009, 0.2991, 0.9012, 0.2083]
+          assert seed["q_start"] == [0.0461, 0.025, 0.1004, 0.0478]
+          assert seed["path"] == [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]]
+          assert sum(row["traps_last200"] for row in data["main"]["finals"]) == 39
+          paths = {}
+          for row in data["main"]["finals"]:
+              key = tuple(tuple(c) for c in row["path"])
+              paths[key] = paths.get(key, 0) + 1
+          assert sorted(paths.values()) == [3, 17]
+
+          hyper = data["hyper"]
+          alpha = {row["alpha"]: (row["greedy_start_mean"], row["gap_mean"]) for row in hyper["alpha_rows"]}
+          assert alpha == {0.01: (0.0844, 0.0175), 0.05: (0.096, 0.006), 0.1: (0.0976, 0.0044), 0.5: (0.0975, 0.0046)}
+          gamma = {row["gamma"]: (row["exact_start"], row["greedy_start_mean"], row["gap_mean"]) for row in hyper["gamma_rows"]}
+          assert gamma == {0.5: (-0.077, -0.0772, 0.0002), 0.9: (0.102, 0.0976, 0.0044), 0.99: (0.4943, 0.4903, 0.0039)}
+          explore = {row["label"]: (row["gap_mean"], row["policy_match_mean"]) for row in hyper["exploration_rows"]}
+          assert explore == {"decay 1.0 to 0.05 over 500": (0.0044, 0.8318), "fixed 0.1": (0.0056, 0.7864), "fixed 0.3": (0.0046, 0.8045)}
+          print("qlearning json ok", summary["greedy_start"]["mean"], seed["q_error_max"], explore["fixed 0.1"])
+          PY

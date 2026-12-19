@@ -1,0 +1,15 @@
+test_epsilon_greedy (test_qlearning.TestEnvironment.test_epsilon_greedy) ... ok
+test_exact_reference (test_qlearning.TestEnvironment.test_exact_reference) ... ok
+test_transitions (test_qlearning.TestEnvironment.test_transitions) ... ok
+test_hand_fixed_point (test_qlearning.TestHand.test_hand_fixed_point) ... ok
+test_three_updates (test_qlearning.TestHand.test_three_updates) ... ok
+test_final_metrics (test_qlearning.TestSeed0.test_final_metrics) ... ok
+test_learning_progress (test_qlearning.TestSeed0.test_learning_progress) ... ok
+test_stale_q_error (test_qlearning.TestSeed0.test_stale_q_error) ... ok
+test_training_tail (test_qlearning.TestSeed0.test_training_tail) ... ok
+test_visits_match_steps (test_qlearning.TestSeed0.test_visits_match_steps) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.291s
+
+OK

@@ -1,0 +1,37 @@
+{
+  "gamma": 0.9,
+  "alpha": 0.5,
+  "q_safe": 0.0,
+  "q_risky": 1.8182,
+  "bellman_check": 1.8182,
+  "updates": [
+    {
+      "sample": 1,
+      "old_q": 0.0,
+      "reward": 1.0,
+      "next_max": 0.0,
+      "target": 1.0,
+      "td_error": 1.0,
+      "new_q": 0.5
+    },
+    {
+      "sample": 2,
+      "old_q": 0.5,
+      "reward": 1.0,
+      "next_max": 0.5,
+      "target": 1.45,
+      "td_error": 0.95,
+      "new_q": 0.975
+    },
+    {
+      "sample": 3,
+      "old_q": 0.975,
+      "reward": 1.0,
+      "next_max": 0.975,
+      "target": 1.8775,
+      "td_error": 0.9025,
+      "new_q": 1.4263
+    }
+  ],
+  "note": "safe gives reward 0 and goes to G; risky gives reward 1 and goes to G with probability 0.5 or stays in A with probability 0.5"
+}
