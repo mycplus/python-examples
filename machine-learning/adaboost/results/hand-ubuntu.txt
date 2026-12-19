@@ -4,7 +4,7 @@ alphas [1.098612 1.609438 0.847298]
 library alphas [1.098612 1.609438 0.847298]
 weights after round 1 [0.083333 0.083333 0.083333 0.25     0.083333 0.25     0.083333 0.083333]
 votes [0 0 1 1 1 1 1 1] library [0 0 1 1 1 1 1 1]
-breast errors difference 3.331e-16
-breast alphas difference 1.665e-15
+breast errors difference 4.441e-16
+breast alphas difference 1.998e-15
 breast votes agreement 1.0
 wrote hand.json

@@ -1,0 +1,18 @@
+GitHub Actions, workflow adaboost, commit 2de4a50, run of 2026-12-17 (before the ten-draw noise repeats were added)
+numpy 2.5.5 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 9 tests OK, bounds check "adaboost json ok"
+
+job           os                  python   scratch-vs-library differences
+154596998136  ubuntu-24.04        3.12.16  error 4.441e-16 alpha 1.998e-15
+154596998744  ubuntu-24.04        3.13.18  error 4.441e-16 alpha 1.998e-15
+154596998679  ubuntu-24.04        3.14.10  error 4.441e-16 alpha 1.998e-15
+154596998793  windows-2025-vs2026 3.12.10  error 3.331e-16 alpha 1.554e-15
+154596998809  windows-2025-vs2026 3.13.17  error 3.331e-16 alpha 1.554e-15
+154596998761  windows-2025-vs2026 3.14.11  error 3.331e-16 alpha 1.554e-15
+
+Identical on every job:
+  tiny errors 0.25 0.166667 0.3, alphas 1.098612 1.609438 0.847298, votes [0 0 1 1 1 1 1 1] matching the library
+  stump counts (stumps, accuracy, macro F1): 1 0.8889 0.8818; 5 0.9298 0.9251; 10 0.9415 0.9376; 25 0.9357 0.9307;
+    50 0.9415 0.9376; 100 0.9415 0.9376; 200 0.9591 0.9562
+  stump 0.8889, forest 0.9532; first ten errors and alphas
+  single-draw noise (rate, AdaBoost, forest): 0.0 0.9591 0.9532; 0.05 0.9357 0.9240; 0.1 0.9181 0.9240; 0.2 0.9240 0.9532

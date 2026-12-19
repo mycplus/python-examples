@@ -44,8 +44,8 @@
     "alpha_difference": 0.0
   },
   "breast": {
-    "error_difference": 3.3306690738754696e-16,
-    "alpha_difference": 1.6653345369377348e-15,
+    "error_difference": 4.440892098500626e-16,
+    "alpha_difference": 1.9984014443252818e-15,
     "agreement": 1.0
   }
 }

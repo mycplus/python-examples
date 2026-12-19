@@ -91,6 +91,38 @@ def main() -> None:
 
     print("noise rounded", [(row["noise"], f"{row['adaboost']:.4f}", f"{row['random_forest']:.4f}") for row in noise])
 
+    # One flip draw is noisy, so repeat each noise level with ten independent draws.
+    repeats = []
+    for rate in (0.05, 0.10, 0.20):
+        ada_scores, rf_scores = [], []
+        for draw in range(10):
+            labels = y_train.copy()
+            flip = np.random.default_rng(100 + draw).choice(len(labels), size=int(rate * len(labels)), replace=False)
+            labels[flip] = 1 - labels[flip]
+            ada = AdaBoostClassifier(
+                estimator=DecisionTreeClassifier(max_depth=1, random_state=0), n_estimators=200, random_state=0
+            ).fit(x_train, labels)
+            rf = RandomForestClassifier(n_estimators=100, random_state=0).fit(x_train, labels)
+            ada_scores.append(float(accuracy_score(y_test, ada.predict(x_test))))
+            rf_scores.append(float(accuracy_score(y_test, rf.predict(x_test))))
+        row = {
+            "noise": rate,
+            "draws": 10,
+            "adaboost": ada_scores,
+            "random_forest": rf_scores,
+            "adaboost_mean": float(np.mean(ada_scores)),
+            "random_forest_mean": float(np.mean(rf_scores)),
+            "adaboost_below": int(sum(a < r for a, r in zip(ada_scores, rf_scores))),
+        }
+        repeats.append(row)
+        print(
+            "noise repeats",
+            rate,
+            f"adaboost mean {row['adaboost_mean']:.4f} range {min(ada_scores):.4f} to {max(ada_scores):.4f}",
+            f"forest mean {row['random_forest_mean']:.4f} range {min(rf_scores):.4f} to {max(rf_scores):.4f}",
+            f"adaboost below forest in {row['adaboost_below']} of 10",
+        )
+
     payload = {
         "train_rows": int(x_train.shape[0]),
         "test_rows": int(x_test.shape[0]),
@@ -100,6 +132,7 @@ def main() -> None:
         "first": first,
         "scratch_check": scratch_check,
         "noise": noise,
+        "noise_repeats": repeats,
     }
     (RESULTS / "adaboost.json").write_text(json.dumps(payload) + "\n", encoding="utf-8")
     print("wrote adaboost.json")

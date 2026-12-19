@@ -55,5 +55,9 @@ jobs:
           noise = {row["noise"]: row for row in data["noise"]}
           assert noise[0.0]["adaboost"] > noise[0.0]["random_forest"]
           assert noise[0.2]["adaboost"] < noise[0.2]["random_forest"]
+          repeats = {row["noise"]: row for row in data["noise_repeats"]}
+          for rate in (0.1, 0.2):
+              assert repeats[rate]["adaboost_mean"] < repeats[rate]["random_forest_mean"], repeats[rate]
+              assert repeats[rate]["adaboost_below"] >= 8, repeats[rate]
           print("adaboost json ok", counts[200]["accuracy"], data["forest"]["accuracy"], noise[0.2])
           PY

@@ -10,14 +10,17 @@ ada {'stumps': 200, 'accuracy': 0.9590643274853801, 'f1': 0.9561618751144478}
 forest {'name': 'Random forest', 'accuracy': 0.9532163742690059, 'f1': 0.9497354497354498}
 first errors [0.0678 0.1078 0.1698 0.2069 0.2257 0.3416 0.2219 0.2753 0.284  0.2555]
 first alphas [2.6204 2.1138 1.5871 1.344  1.2327 0.6563 1.2547 0.968  0.9249 1.0694]
-scratch check {'error_difference': 3.3306690738754696e-16, 'alpha_difference': 1.6653345369377348e-15, 'scratch_accuracy': 0.9590643274853801, 'library_accuracy': 0.9590643274853801, 'agreement': 1.0}
+scratch check {'error_difference': 4.440892098500626e-16, 'alpha_difference': 1.9984014443252818e-15, 'scratch_accuracy': 0.9590643274853801, 'library_accuracy': 0.9590643274853801, 'agreement': 1.0}
 counts rounded [(1, '0.8889', '0.8818'), (5, '0.9298', '0.9251'), (10, '0.9415', '0.9376'), (25, '0.9357', '0.9307'), (50, '0.9415', '0.9376'), (100, '0.9415', '0.9376'), (200, '0.9591', '0.9562')]
 models rounded stump 0.8889 forest 0.9532
 first rounded [0.0678, 0.1078, 0.1698, 0.2069, 0.2257, 0.3416, 0.2219, 0.2753, 0.284, 0.2555] [2.6204, 2.1138, 1.5871, 1.344, 1.2327, 0.6563, 1.2547, 0.968, 0.9249, 1.0694]
-scratch rounded error 3.331e-16 alpha 1.665e-15
+scratch rounded error 4.441e-16 alpha 1.998e-15
 noise {'noise': 0.0, 'adaboost': 0.9590643274853801, 'random_forest': 0.9532163742690059}
 noise {'noise': 0.05, 'adaboost': 0.935672514619883, 'random_forest': 0.9239766081871345}
 noise {'noise': 0.1, 'adaboost': 0.9181286549707602, 'random_forest': 0.9239766081871345}
 noise {'noise': 0.2, 'adaboost': 0.9239766081871345, 'random_forest': 0.9532163742690059}
 noise rounded [(0.0, '0.9591', '0.9532'), (0.05, '0.9357', '0.9240'), (0.1, '0.9181', '0.9240'), (0.2, '0.9240', '0.9532')]
+noise repeats 0.05 adaboost mean 0.9357 range 0.9181 to 0.9649 forest mean 0.9462 range 0.9298 to 0.9649 adaboost below forest in 6 of 10
+noise repeats 0.1 adaboost mean 0.9129 range 0.8772 to 0.9298 forest mean 0.9421 range 0.9298 to 0.9591 adaboost below forest in 10 of 10
+noise repeats 0.2 adaboost mean 0.8614 range 0.8129 to 0.8889 forest mean 0.9164 range 0.9006 to 0.9415 adaboost below forest in 10 of 10
 wrote adaboost.json
