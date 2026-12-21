@@ -1,0 +1,18 @@
+GitHub Actions, workflow training-validation-test-sets, commit f580677, run of 2026-12-18 (before the
+cross-validation, majority-class and candidate-count lines were added)
+numpy 2.5.5 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 9 tests OK, JSON bounds check passed
+
+job           os                  python
+155359536360  ubuntu-24.04        3.12.16
+155359536225  ubuntu-24.04        3.13.18
+155359536345  ubuntu-24.04        3.14.10
+155359536313  windows-latest      3.12.10
+155359535732  windows-latest      3.13.17
+155359536314  windows-latest      3.14.11
+
+Identical on every job: the hand case, the holdout, selection, leakage and cross_validation lines.
+  split 341/114/114; test accuracy 0.9386 to 1.0 (mean 0.9777, SD 0.0138); validation minus test mean -0.0061, SD 0.0221
+  selection: best validation 0.9723, test of chosen 0.9618, best test 0.9765, optimism 0.0147
+  leakage: random labels 0.6163 leaky against 0.5060 proper; real labels 0.9477 against 0.9475
+  seed-0 cross-validation 0.9649 (folds 0.9275 0.9559 1.0 0.9706 0.9706), validation 0.9474, test 0.9825

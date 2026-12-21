@@ -53,11 +53,16 @@ jobs:
           assert abs(holdout["gap_mean"] + 0.0061) < 1e-6
           assert abs(holdout["gap_sd"] - 0.0221) < 1e-6
           assert holdout["val_below"] == 54 and holdout["val_above"] == 33 and holdout["val_equal"] == 13
+          assert abs(holdout["majority_test_mean"] - 0.6276) < 1e-6
+          assert holdout["cv_sd"] < holdout["val_sd"] and holdout["abs_cv_minus_test"] < holdout["abs_val_minus_test"]
+          assert holdout["cv_closer"] == 61 and holdout["val_closer"] == 39
           selection = data["selection"]["summary"]
           assert abs(selection["val_best_mean"] - 0.9723) < 1e-6
           assert abs(selection["test_at_val_best_mean"] - 0.9618) < 1e-6
           assert abs(selection["best_test_mean"] - 0.9765) < 1e-6
           assert abs(selection["optimism"] - 0.0147) < 1e-6
+          growth = [selection["optimism_by_candidates"][key] for key in ("1", "3", "10", "30")]
+          assert growth[0] == 0.0 and growth == sorted(growth)
           leakage = data["leakage"]
           assert abs(leakage["random"]["leaky"] - 0.6163) < 1e-6
           assert abs(leakage["random"]["proper"] - 0.5060) < 1e-6

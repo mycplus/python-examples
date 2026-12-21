@@ -15,6 +15,7 @@ from sklearn.preprocessing import StandardScaler
 import protocol
 
 RESULTS = Path(__file__).resolve().parent / "results"
+OPTIMISM_COUNTS = (1, 3, 10, 30)
 
 
 def main() -> None:
@@ -31,6 +32,8 @@ def main() -> None:
         train_accuracy = float(accuracy_score(y_train, model.predict(x_train)))
         val_accuracy = float(accuracy_score(y_val, model.predict(x_val)))
         test_accuracy = float(accuracy_score(y_test, model.predict(x_test)))
+        cv_mean = float(cross_val_score(protocol.logistic(), x_train, y_train, cv=5, scoring="accuracy").mean())
+        majority_label = int(np.bincount(y_train).argmax())
         holdout.append(
             {
                 "seed": seed,
@@ -38,6 +41,8 @@ def main() -> None:
                 "val": val_accuracy,
                 "test": test_accuracy,
                 "gap": val_accuracy - test_accuracy,
+                "cv": cv_mean,
+                "majority_test": float(np.mean(y_test == majority_label)),
             }
         )
     train_scores = np.array([row["train"] for row in holdout])
@@ -62,6 +67,13 @@ def main() -> None:
         "val_above": int((gaps > 0).sum()),
         "val_below": int((gaps < 0).sum()),
         "val_equal": int((gaps == 0).sum()),
+        "majority_test_mean": round(float(np.mean([row["majority_test"] for row in holdout])), 4),
+        "cv_mean": round(float(np.mean([row["cv"] for row in holdout])), 4),
+        "cv_sd": round(float(np.std([row["cv"] for row in holdout])), 4),
+        "abs_val_minus_test": round(float(np.mean([abs(row["val"] - row["test"]) for row in holdout])), 4),
+        "abs_cv_minus_test": round(float(np.mean([abs(row["cv"] - row["test"]) for row in holdout])), 4),
+        "cv_closer": int(sum(abs(row["cv"] - row["test"]) < abs(row["val"] - row["test"]) for row in holdout)),
+        "val_closer": int(sum(abs(row["cv"] - row["test"]) > abs(row["val"] - row["test"]) for row in holdout)),
     }
     print("holdout", holdout_summary)
 
@@ -76,9 +88,15 @@ def main() -> None:
             )
         best_val = max(candidates, key=lambda row: (row[1], -row[0]))
         best_test = max(candidates, key=lambda row: row[2])
+        by_count = {}
+        for count in OPTIMISM_COUNTS:
+            subset = candidates[:count]
+            chosen = max(subset, key=lambda row: (row[1], -row[0]))
+            by_count[count] = max(row[2] for row in subset) - chosen[2]
         selection.append(
             {
                 "seed": seed,
+                "optimism_by_count": by_count,
                 "k": best_val[0],
                 "val": best_val[1],
                 "test": best_val[2],
@@ -94,6 +112,10 @@ def main() -> None:
             float(np.mean([row["best_test"] - row["test"] for row in selection])), 4
         ),
         "val_gap": round(float(np.mean([row["val"] - row["test"] for row in selection])), 4),
+        "optimism_by_candidates": {
+            str(count): round(float(np.mean([row["optimism_by_count"][count] for row in selection])), 4)
+            for count in OPTIMISM_COUNTS
+        },
         "chosen_k": {str(key): int(value) for key, value in zip(*np.unique([row["k"] for row in selection], return_counts=True))},
     }
     print("selection", selection_summary)
