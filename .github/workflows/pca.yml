@@ -1,0 +1,86 @@
+name: pca
+
+on:
+  push:
+    paths: ['machine-learning/pca/**', '.github/workflows/pca.yml']
+  pull_request:
+    paths: ['machine-learning/pca/**', '.github/workflows/pca.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/pca
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/pca/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Hand values, digits EVR, reconstruction and SVD agreement are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          data = json.load(open("results/pca.json", encoding="utf-8"))
+
+          assert hand["covariance"] == [[1.25, 0.0], [0.0, 0.25]]
+          assert hand["eigenvalues"] == [1.25, 0.25]
+          assert hand["explained_variance_ratio"] == [0.8333, 0.1667]
+          assert hand["total_variance"] == 1.5 and hand["mean"] == [1.5, 0.5]
+          assert hand["singular_values"] == [2.2361, 1.0]
+          assert hand["eigenvalues_from_svd"] == [1.25, 0.25]
+          assert hand["max_eigenvalue_diff"] == 0.0 and hand["min_component_alignment"] == 1.0
+          assert hand["mse_one_component"] == 0.125
+          assert hand["mse_one_component_eig"] == 0.125 and hand["mse_one_component_svd"] == 0.125
+          assert hand["pca_evr"] == [0.8333, 0.1667]
+
+          d = data["digits"]
+          assert (d["n"], d["p"], d["classes"]) == (1797, 64, 10)
+          assert d["total_variance"] == 1201.4787 and d["mean_variance"] == 18.7731
+          assert d["baseline_mse_zero_components"] == 18.7731
+          assert d["max_eigenvalue_diff"] == 0.0
+          assert d["min_alignment_first_ten"] == 1.0 and d["components_near_zero"] == 3
+          assert d["max_evr_diff_cov_vs_sklearn"] == 0.0 and d["max_reconstruction_diff_cov_vs_pca"] == 0.0
+          assert d["cumulative"][0] == 0.1489 and d["cumulative"][1] == 0.2851
+          assert d["cumulative"][9] == 0.7382 and d["cumulative"][19] == 0.8943
+          assert d["cumulative"][39] == 0.9882 and d["cumulative"][49] == 0.9995 and d["cumulative"][63] == 1.0
+          assert d["k_for_threshold"] == {"0.8": 13, "0.9": 21, "0.95": 29, "0.99": 41}
+          stats = {row["k"]: row for row in d["k_stats"]}
+          assert [(k, stats[k]["evr"], stats[k]["mse"]) for k in (1, 2, 5, 10, 20, 30, 40, 50, 64)] == [
+              (1, 0.1489, 15.9777),
+              (2, 0.2851, 13.421),
+              (5, 0.545, 8.5424),
+              (10, 0.7382, 4.9143),
+              (20, 0.8943, 1.9843),
+              (30, 0.9591, 0.7681),
+              (40, 0.9882, 0.2215),
+              (50, 0.9995, 0.0085),
+              (64, 1.0, 0.0),
+          ]
+          assert len(d["mse_by_k"]) == 50 and d["mse_by_k"][0] == 15.9777 and d["mse_by_k"][49] == 0.0085
+          images = d["eigenimages"]
+          assert len(images) == 8
+          assert [item["evr"] for item in images] == [0.1489, 0.1362, 0.1179, 0.0841, 0.0578, 0.0492, 0.0432, 0.0366]
+          assert all(len(item["values"]) == 8 and all(len(row) == 8 for row in item["values"]) for item in images)
+          print("pca json ok", d["total_variance"], d["cumulative"][1], stats[20]["mse"], d["k_for_threshold"]["0.99"])
+          PY

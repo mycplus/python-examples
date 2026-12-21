@@ -1,0 +1,116 @@
+{
+  "points": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.0
+    ],
+    [
+      3.0,
+      1.0
+    ]
+  ],
+  "n": 4,
+  "p": 2,
+  "mean": [
+    1.5,
+    0.5
+  ],
+  "centered": [
+    [
+      -1.5,
+      0.5
+    ],
+    [
+      -0.5,
+      -0.5
+    ],
+    [
+      0.5,
+      -0.5
+    ],
+    [
+      1.5,
+      0.5
+    ]
+  ],
+  "covariance": [
+    [
+      1.25,
+      0.0
+    ],
+    [
+      0.0,
+      0.25
+    ]
+  ],
+  "eigenvalues": [
+    1.25,
+    0.25
+  ],
+  "eigenvectors": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "explained_variance_ratio": [
+    0.8333,
+    0.1667
+  ],
+  "total_variance": 1.5,
+  "singular_values": [
+    2.2361,
+    1.0
+  ],
+  "eigenvalues_from_svd": [
+    1.25,
+    0.25
+  ],
+  "max_eigenvalue_diff": 0.0,
+  "min_component_alignment": 1.0,
+  "component_alignment": [
+    1.0,
+    1.0
+  ],
+  "mse_one_component": 0.125,
+  "mse_one_component_eig": 0.125,
+  "mse_one_component_svd": 0.125,
+  "pca_evr": [
+    0.8333,
+    0.1667
+  ],
+  "pca_singular_values": [
+    2.2361,
+    1.0
+  ],
+  "reconstruction": [
+    [
+      0.0,
+      0.5
+    ],
+    [
+      1.0,
+      0.5
+    ],
+    [
+      2.0,
+      0.5
+    ],
+    [
+      3.0,
+      0.5
+    ]
+  ]
+}

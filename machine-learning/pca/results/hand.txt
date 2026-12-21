@@ -1,0 +1,6 @@
+covariance [[1.25, 0.0], [0.0, 0.25]]
+eigenvalues [1.25, 0.25] EVR [0.8333, 0.1667]
+singular values [2.2361, 1.0] eigenvalues from SVD [1.25, 0.25]
+max eigenvalue diff 0.0 min component alignment 1.0
+MSE one component: PCA 0.125 eig 0.125 svd 0.125
+PCA EVR [0.8333, 0.1667]

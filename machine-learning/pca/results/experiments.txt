@@ -1,0 +1,15 @@
+rows, features 1797 64 total variance 1201.4787 mean variance 18.7731
+max eigenvalue diff 0.0 min leading alignment 1.0
+max EVR diff covariance vs sklearn 0.0 max reconstruction diff 0.0
+k for thresholds {'0.8': 13, '0.9': 21, '0.95': 29, '0.99': 41}
+k 1 EVR 0.1489 MSE 15.9777 MSE from EVR 15.9777
+k 2 EVR 0.2851 MSE 13.421 MSE from EVR 13.421
+k 5 EVR 0.545 MSE 8.5424 MSE from EVR 8.5424
+k 10 EVR 0.7382 MSE 4.9143 MSE from EVR 4.9143
+k 20 EVR 0.8943 MSE 1.9843 MSE from EVR 1.9843
+k 30 EVR 0.9591 MSE 0.7681 MSE from EVR 0.7681
+k 40 EVR 0.9882 MSE 0.2215 MSE from EVR 0.2215
+k 50 EVR 0.9995 MSE 0.0085 MSE from EVR 0.0085
+k 64 EVR 1.0 MSE 0.0 MSE from EVR 0.0
+first eight EVR [0.1489, 0.1362, 0.1179, 0.0841, 0.0578, 0.0492, 0.0432, 0.0366]
+wrote pca.json

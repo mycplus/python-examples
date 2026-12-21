@@ -1,0 +1,16 @@
+test_covariance_matches_svd (test_pca.TestDigits.test_covariance_matches_svd) ... ok
+test_cumulative_evr (test_pca.TestDigits.test_cumulative_evr) ... ok
+test_eigenimages (test_pca.TestDigits.test_eigenimages) ... ok
+test_evr_sums_to_one (test_pca.TestDigits.test_evr_sums_to_one) ... ok
+test_mse_identity (test_pca.TestDigits.test_mse_identity) ... ok
+test_mse_values (test_pca.TestDigits.test_mse_values) ... ok
+test_shape_and_baseline (test_pca.TestDigits.test_shape_and_baseline) ... ok
+test_thresholds (test_pca.TestDigits.test_thresholds) ... ok
+test_covariance_and_eigenvalues (test_pca.TestHand.test_covariance_and_eigenvalues) ... ok
+test_hand_mse (test_pca.TestHand.test_hand_mse) ... ok
+test_svd_matches_eigen (test_pca.TestHand.test_svd_matches_eigen) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.094s
+
+OK
