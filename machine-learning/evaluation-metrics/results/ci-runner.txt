@@ -1,0 +1,15 @@
+GitHub Actions, workflow evaluation-metrics, commit 9a72d50, run of 2026-12-18 (before selection.py and the
+prevalence baseline were added)
+numpy 2.5.5 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 10 tests OK, JSON bounds check passed
+
+job           os              python   diabetes Huber MAE / RMSE
+155397358070  ubuntu-24.04    3.12.16  45.0587 / 56.1551
+155397357821  ubuntu-24.04    3.13.18  45.0587 / 56.1551
+155397358186  ubuntu-24.04    3.14.10  45.0587 / 56.1551
+155397358082  windows-latest  3.12.10  45.0583 / 56.1550
+155397358089  windows-latest  3.13.17  45.0592 / 56.1560
+155397358005  windows-latest  3.14.11  45.0592 / 56.1560
+
+Identical on every job: the hand check, the classification tables, the threshold sweep, best F1, best cost,
+the outlier regression and every diabetes row except Huber, which an iterative solver fits.

@@ -1,0 +1,24 @@
+winner by accuracy {'forest': 50} test means {'logistic': 0.95, 'logistic balanced': 0.8025, 'naive Bayes': 0.9458, 'forest': 0.9605}
+winner by balanced accuracy {'logistic balanced': 49, 'forest': 1} test means {'logistic': 0.5909, 'logistic balanced': 0.7904, 'naive Bayes': 0.659, 'forest': 0.6867}
+winner by F1 {'forest': 48, 'naive Bayes': 2} test means {'logistic': 0.2886, 'logistic balanced': 0.3024, 'naive Bayes': 0.4042, 'forest': 0.5086}
+winner by ROC-AUC {'forest': 49, 'naive Bayes': 1} test means {'logistic': 0.8592, 'logistic balanced': 0.8566, 'naive Bayes': 0.8782, 'forest': 0.9313}
+winner by PR-AUC {'forest': 50} test means {'logistic': 0.4494, 'logistic balanced': 0.4276, 'naive Bayes': 0.4565, 'forest': 0.6846}
+winner by log loss {'logistic': 21, 'forest': 19, 'naive Bayes': 10} test means {'logistic': 0.1536, 'logistic balanced': 0.4437, 'naive Bayes': 0.1573, 'forest': 0.1772}
+winner by Brier {'forest': 50} test means {'logistic': 0.0395, 'logistic balanced': 0.1423, 'naive Bayes': 0.0425, 'forest': 0.0286}
+distinct winners per split {'2': 19, '3': 29, '4': 2}
+forest zero-probability positives {'mean': 1.84, 'max': 5, 'splits_with_any': 42, 'test_positives': 44}
+forest log loss with a 0.005 floor 0.1087
+probability baselines {'zero_log_loss': {'mean': 1.9824, 'sd': 0.0}, 'prior_log_loss': {'mean': 0.213, 'sd': 0.0}, 'zero_brier': {'mean': 0.055, 'sd': 0.0}, 'prior_brier': {'mean': 0.052, 'sd': 0.0}}
+f1_threshold {'mean': 0.2006, 'sd': 0.0514, 'min': 0.1, 'max': 0.4}
+cost10_threshold {'mean': 0.1122, 'sd': 0.0291, 'min': 0.05, 'max': 0.18}
+f1_default {'mean': 0.2886, 'sd': 0.075}
+f1_validation {'mean': 0.4602, 'sd': 0.0643}
+f1_validation_better 49
+cost_by_ratio {'1': {'default': 0.05, 'formula': 0.05, 'validation': 0.0511, 'test best': 0.0468, 'never': 0.055}, '2': {'default': 0.0946, 'formula': 0.0897, 'validation': 0.0881, 'test best': 0.0818, 'never': 0.11}, '5': {'default': 0.2288, 'formula': 0.1656, 'validation': 0.1694, 'test best': 0.1556, 'never': 0.275}, '10': {'default': 0.4523, 'formula': 0.2644, 'validation': 0.2722, 'test best': 0.2479, 'never': 0.55}, '20': {'default': 0.8993, 'formula': 0.4291, 'validation': 0.4259, 'test best': 0.3834, 'never': 1.1}, '50': {'default': 2.2402, 'formula': 0.7311, 'validation': 0.7566, 'test best': 0.6632, 'never': 2.75}}
+formula_threshold {'1': 0.5, '2': 0.3333, '5': 0.1667, '10': 0.0909, '20': 0.0476, '50': 0.0196}
+validation_beats_default_10 50
+formula_beats_default_10 50
+formula_beats_validation_10 30
+formula_ties_validation_10 2
+regression redraws {'huber_mae': 99, 'ols_rmse': 92, 'disagree': 91, 'huber_both': 8, 'ols_both': 1, 'shifted_test_seed0': 11, 'clean_mae': {'OLS': {'mean': 1.5861, 'sd': 0.1443}, 'Huber': {'mean': 1.2043, 'sd': 0.0756}}}
+wrote selection.json

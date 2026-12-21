@@ -8,8 +8,12 @@ test_confusion_metrics (test_metrics.TestHand.test_confusion_metrics) ... ok
 test_regression_metrics (test_metrics.TestHand.test_regression_metrics) ... ok
 test_diabetes_ranking_agrees (test_metrics.TestRegression.test_diabetes_ranking_agrees) ... ok
 test_outlier_ranking_flips (test_metrics.TestRegression.test_outlier_ranking_flips) ... ok
+test_cheapest_threshold_follows_the_ratio (test_selection.TestSelection.test_cheapest_threshold_follows_the_ratio) ... ok
+test_cost_counts_both_errors (test_selection.TestSelection.test_cost_counts_both_errors) ... ok
+test_three_way_split (test_selection.TestSelection.test_three_way_split) ... ok
+test_zero_probability_dominates_log_loss (test_selection.TestSelection.test_zero_probability_dominates_log_loss) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.584s
+Ran 14 tests in 0.783s
 
 OK

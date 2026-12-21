@@ -31,6 +31,7 @@ def classification_data():
 def classifier_models():
     return {
         "majority": DummyClassifier(strategy="most_frequent"),
+        "prevalence": DummyClassifier(strategy="prior"),
         "logistic": LogisticRegression(max_iter=1000),
         "logistic balanced": LogisticRegression(max_iter=1000, class_weight="balanced"),
     }

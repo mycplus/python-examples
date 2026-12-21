@@ -36,6 +36,7 @@ jobs:
         run: |
           python hand_check.py
           python experiments.py
+          python selection.py
           python - <<'PY'
           import json
           data = json.load(open("results/evaluation.json", encoding="utf-8"))
@@ -49,6 +50,7 @@ jobs:
           assert models["majority"]["recall"] == 0.0
           assert models["majority"]["pr_auc"] == 0.055
           assert models["majority"]["log_loss"] == 1.9824
+          assert models["prevalence"]["log_loss"] == 0.213 and models["prevalence"]["brier"] == 0.052
           assert models["logistic"]["accuracy"] == 0.9508
           assert models["logistic"]["balanced_accuracy"] == 0.6101
           assert models["logistic"]["recall"] == 0.2273
@@ -73,5 +75,16 @@ jobs:
           assert round(diabetes["OLS"]["rmse"], 2) == 55.65
           order = sorted(diabetes, key=lambda name: diabetes[name]["mae"])
           assert order == ["OLS", "Huber", "forest", "boosting", "mean"], order
+          selection = json.load(open("results/selection.json", encoding="utf-8"))
+          winners = selection["model_choice"]["winners"]
+          assert winners["accuracy"]["forest"] >= 48 and winners["PR-AUC"]["forest"] >= 48
+          assert winners["balanced accuracy"]["logistic balanced"] >= 45
+          assert winners["log loss"]["logistic"] >= 15 and winners["log loss"]["forest"] <= 25
+          assert selection["model_choice"]["forest_log_loss_floor_0.005"] < 0.12
+          choice = selection["threshold_choice"]
+          assert choice["validation_beats_default_10"] >= 49 and choice["formula_beats_default_10"] >= 49
+          assert choice["f1_validation"]["mean"] > choice["f1_default"]["mean"] + 0.1
+          redraws = selection["regression_redraws"]
+          assert redraws["shifted_test_seed0"] == 11 and 85 <= redraws["disagree"] <= 95
           print("evaluation json ok", models["logistic"]["accuracy"], thresholds["best_cost"], outliers["Huber"]["mae"])
           PY
