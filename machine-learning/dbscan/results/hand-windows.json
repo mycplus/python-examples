@@ -1,0 +1,53 @@
+{
+  "points": [
+    0.0,
+    0.1,
+    0.2,
+    0.35,
+    1.0,
+    1.1,
+    1.2,
+    2.0
+  ],
+  "eps": 0.2,
+  "min_samples": 3,
+  "labels": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    -1
+  ],
+  "sklearn_labels": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    -1
+  ],
+  "core_points": [
+    0.0,
+    0.1,
+    0.2,
+    1.0,
+    1.1,
+    1.2
+  ],
+  "border_points": [
+    0.35
+  ],
+  "noise_points": [
+    2.0
+  ],
+  "clusters": 2,
+  "core_count": 6,
+  "border_count": 1,
+  "noise_count": 1,
+  "labels_equal": true
+}

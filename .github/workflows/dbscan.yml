@@ -1,0 +1,89 @@
+name: dbscan
+
+on:
+  push:
+    paths: ['machine-learning/dbscan/**', '.github/workflows/dbscan.yml']
+  pull_request:
+    paths: ['machine-learning/dbscan/**', '.github/workflows/dbscan.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/dbscan
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/dbscan/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Hand labels, k-distance, 10-seed results and sensitivity are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          data = json.load(open("results/dbscan.json", encoding="utf-8"))
+          assert hand["eps"] == 0.2 and hand["min_samples"] == 3
+          assert hand["labels"] == [0, 0, 0, 0, 1, 1, 1, -1]
+          assert hand["sklearn_labels"] == hand["labels"] and hand["labels_equal"] is True
+          assert (hand["clusters"], hand["core_count"], hand["border_count"], hand["noise_count"]) == (2, 6, 1, 1)
+          assert hand["border_points"] == [0.35] and hand["noise_points"] == [2.0]
+          assert len(hand["core_points"]) == 6
+
+          for name, eps, index in (("moons", 0.1401, 279), ("circles", 0.1952, 275)):
+              d = data["datasets"][name]
+              assert round(d["knee"]["eps"], 4) == eps and d["knee"]["knee_index"] == index and d["knee"]["k"] == 8
+              assert len(d["knee"]["sorted_distances"]) == 300
+          d = data["datasets"]
+          assert d["moons"]["seed0"]["dbscan"] == {"ari": 0.9867, "clusters": 2, "noise": 2}
+          assert d["moons"]["seed0"]["kmeans"] == {"ari": 0.2408, "clusters": 2, "noise": 0}
+          assert (d["moons"]["seed0"]["core"], d["moons"]["seed0"]["border"], d["moons"]["seed0"]["noise"]) == (280, 18, 2)
+          assert d["circles"]["seed0"]["dbscan"] == {"ari": 1.0, "clusters": 2, "noise": 0}
+          assert d["circles"]["seed0"]["kmeans"] == {"ari": -0.003, "clusters": 2, "noise": 0}
+          assert (d["circles"]["seed0"]["core"], d["circles"]["seed0"]["border"], d["circles"]["seed0"]["noise"]) == (276, 24, 0)
+          assert d["moons"]["seed0"]["labels_equal_sklearn"] is True and d["circles"]["seed0"]["labels_equal_sklearn"] is True
+
+          assert d["moons"]["ten_seed"]["dbscan_ari"] == {"mean": 0.9692, "std": 0.0709, "min": 0.7578, "max": 1.0}
+          assert d["moons"]["ten_seed"]["kmeans_ari"] == {"mean": 0.2416, "std": 0.0123, "min": 0.2214, "max": 0.261}
+          assert d["moons"]["ten_seed"]["hdbscan_ari"] == {"mean": 1.0, "std": 0.0, "min": 1.0, "max": 1.0}
+          assert d["circles"]["ten_seed"]["dbscan_ari"] == {"mean": 0.9202, "std": 0.1247, "min": 0.6661, "max": 1.0}
+          assert d["circles"]["ten_seed"]["kmeans_ari"] == {"mean": -0.0031, "std": 0.0002, "min": -0.0034, "max": -0.0026}
+          assert d["circles"]["ten_seed"]["hdbscan_ari"] == {"mean": 0.9993, "std": 0.002, "min": 0.9934, "max": 1.0}
+          assert d["moons"]["ten_seed"]["dbscan_noise"]["mean"] == 1.1
+          assert d["circles"]["ten_seed"]["dbscan_noise"]["mean"] == 0.2
+          assert d["moons"]["ten_seed"]["dbscan_clusters"]["mean"] == 2.1
+          assert d["circles"]["ten_seed"]["dbscan_clusters"]["mean"] == 2.5
+          assert d["moons"]["ten_seed"]["sklearn_agreement"]["mean"] == 1.0 and d["circles"]["ten_seed"]["sklearn_agreement"]["mean"] == 1.0
+
+          assert d["moons"]["knee_k5"] == {"eps": 0.1042, "knee_index": 278, "k": 5, "min_samples": 5, "ari": 0.7228, "clusters": 5, "noise": 5}
+          assert d["circles"]["knee_k5"] == {"eps": 0.136, "knee_index": 263, "k": 5, "min_samples": 5, "ari": 0.5755, "clusters": 11, "noise": 5}
+          assert [(r["min_samples"], r["ari"], r["noise"], r["clusters"]) for r in d["moons"]["min_samples_rows"]] == [
+              (4, 0.9867, 2, 2), (5, 0.9867, 2, 2), (6, 0.9867, 2, 2), (8, 0.9867, 2, 2), (10, 0.8101, 10, 3), (12, 0.2209, 17, 9)]
+          assert [(r["min_samples"], r["ari"], r["noise"], r["clusters"]) for r in d["circles"]["min_samples_rows"]] == [
+              (4, 1.0, 0, 2), (5, 1.0, 0, 2), (6, 1.0, 0, 2), (8, 1.0, 0, 2), (10, 0.5648, 34, 9), (12, 0.7976, 114, 4)]
+          eps_m = {r["eps"]: (r["ari"], r["noise"], r["clusters"]) for r in d["moons"]["eps_rows"]}
+          assert eps_m[0.1] == (0.1548, 38, 17) and eps_m[0.14] == (0.9867, 2, 2) and eps_m[0.22] == (1.0, 0, 2)
+          eps_c = {r["eps"]: (r["ari"], r["noise"], r["clusters"]) for r in d["circles"]["eps_rows"]}
+          assert eps_c[0.1] == (0.4766, 162, 9) and eps_c[0.2] == (1.0, 0, 2) and eps_c[0.3] == (0.0, 0, 1)
+          assert len(d["moons"]["scatter"]["x"]) == 300 and len(d["circles"]["scatter"]["x"]) == 300
+          print("dbscan json ok", d["moons"]["seed0"]["dbscan"]["ari"], d["circles"]["ten_seed"]["hdbscan_ari"]["mean"])
+          PY

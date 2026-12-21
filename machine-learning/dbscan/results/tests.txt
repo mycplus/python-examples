@@ -1,0 +1,15 @@
+test_baseline_ordering (test_dbscan.TestDatasets.test_baseline_ordering) ... ok
+test_eps_collapse (test_dbscan.TestDatasets.test_eps_collapse) ... ok
+test_hdbscan_and_sklearn_agreement (test_dbscan.TestDatasets.test_hdbscan_and_sklearn_agreement) ... ok
+test_knee (test_dbscan.TestDatasets.test_knee) ... ok
+test_min_samples_rows (test_dbscan.TestDatasets.test_min_samples_rows) ... ok
+test_seed0_circles (test_dbscan.TestDatasets.test_seed0_circles) ... ok
+test_seed0_moons (test_dbscan.TestDatasets.test_seed0_moons) ... ok
+test_ten_seed_summary (test_dbscan.TestDatasets.test_ten_seed_summary) ... ok
+test_labels_and_counts (test_dbscan.TestHand.test_labels_and_counts) ... ok
+test_matches_sklearn (test_dbscan.TestHand.test_matches_sklearn) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.832s
+
+OK
