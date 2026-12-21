@@ -8,7 +8,7 @@ Companion code for [Python Lists, Tuples, Dictionaries and Sets](https://www.myc
 | `hand_check.py` | The six-row log: unique order, membership, counts and pair keys |
 | `experiments.py` | Membership at 200,000 rows, four list sizes, dedupe, counting, tuple and string keys, memory and grouping |
 | `tests/` | 9 tests for the seeded log, membership agreement, order, counts, keys, sizes and the hand check |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `results/` | Ubuntu 24.04.5 runs of the current script on Python 3.12, 3.13 and 3.14 (`experiments-ubuntu*.txt`, `*-ubuntu.json`), an earlier Windows 11 run with the first timing method (`experiments.txt`, `*-windows.json`), and the CI runs (`ci-runner.txt`) |
 
 ## Run
 
@@ -25,4 +25,5 @@ The code uses the standard library only. For linting, install `requirements-dev.
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows.
 - `ruff check` is clean.
 - The 9 tests pass.
-- The JSON is checked against loose bounds: the seeded row and unique counts, the 804 hits, the list membership time far above the set, the dedupe order, equal counts, tuple and string keys agreeing, the grouping total and the container size order.
+- Timings are the fastest of 5 single list scans and the fastest of 15 batches for everything else, with `timeit`. Only the ratios and the direction are checked, because the milliseconds depend on the machine.
+- The JSON is checked against loose bounds: the exact list comparison counts at each size, the seeded row and unique counts, the 804 hits, the list membership time far above the set, the dedupe order, equal counts, tuple and string keys agreeing, the grouping total and the container size order.

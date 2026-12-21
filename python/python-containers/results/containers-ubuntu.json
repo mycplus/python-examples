@@ -1,45 +1,57 @@
 {
-  "python": "3.12.3",
-  "system": "Linux 5.15.146.1-microsoft-standard-WSL2",
+  "python": "3.13.18",
+  "system": "Linux 6.18.44-fc-v3140",
   "rows": 200000,
   "unique_ids": 49130,
   "queries": 1000,
   "hits": 804,
   "membership": {
-    "list_ms": 558.5,
-    "set_ms": 0.056,
-    "dict_ms": 0.066,
-    "ratio": 9959
+    "list_ms": 315.6,
+    "set_ms": 0.032,
+    "dict_ms": 0.036,
+    "ratio": 9884
   },
   "scaling": [
     {
       "rows": 10000,
-      "list_ms": 65.9,
-      "set_ms": 0.04,
-      "dict_ms": 0.05
+      "hits": 153,
+      "comparisons": 9157911,
+      "ns_per_comparison": 4.1,
+      "list_ms": 37.5,
+      "set_ms": 0.029,
+      "dict_ms": 0.035
     },
     {
       "rows": 50000,
-      "list_ms": 248.9,
-      "set_ms": 0.05,
-      "dict_ms": 0.057
+      "hits": 519,
+      "comparisons": 34569599,
+      "ns_per_comparison": 4.18,
+      "list_ms": 144.4,
+      "set_ms": 0.034,
+      "dict_ms": 0.036
     },
     {
       "rows": 100000,
-      "list_ms": 385.2,
-      "set_ms": 0.055,
-      "dict_ms": 0.064
+      "hits": 718,
+      "comparisons": 52878112,
+      "ns_per_comparison": 4.18,
+      "list_ms": 221.0,
+      "set_ms": 0.033,
+      "dict_ms": 0.036
     },
     {
       "rows": 200000,
-      "list_ms": 556.5,
-      "set_ms": 0.057,
-      "dict_ms": 0.068
+      "hits": 804,
+      "comparisons": 75026741,
+      "ns_per_comparison": 4.27,
+      "list_ms": 320.6,
+      "set_ms": 0.038,
+      "dict_ms": 0.048
     }
   ],
   "dedupe": {
-    "set_ms": 6.05,
-    "dict_ms": 11.18,
+    "set_ms": 13.58,
+    "dict_ms": 28.77,
     "unique": 49130,
     "order_matches": true,
     "first_five": [
@@ -51,8 +63,8 @@
     ]
   },
   "counting": {
-    "counter_ms": 7.51,
-    "manual_ms": 11.14,
+    "counter_ms": 6.67,
+    "manual_ms": 9.94,
     "equal": true,
     "top": [
       [
@@ -78,8 +90,8 @@
     ]
   },
   "pairs": {
-    "tuple_ms": 19.85,
-    "string_ms": 30.26,
+    "tuple_ms": 11.14,
+    "string_ms": 18.68,
     "equal": true,
     "total": 200000,
     "top": [

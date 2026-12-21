@@ -60,5 +60,8 @@ jobs:
           sizes = data["sizes"]
           assert sizes["list_bytes"] < sizes["set_bytes"] < sizes["dict_bytes"]
           assert data["scaling"][-1]["list_ms"] > data["scaling"][0]["list_ms"]
+          assert [row["hits"] for row in data["scaling"]] == [153, 519, 718, 804]
+          assert [row["comparisons"] for row in data["scaling"]] == [9157911, 34569599, 52878112, 75026741]
+          assert data["dedupe"]["set_ms"] > 0 and data["counting"]["counter_ms"] > 0
           print("containers json ok", data["membership"], data["dedupe"]["set_ms"], data["dedupe"]["dict_ms"])
           PY

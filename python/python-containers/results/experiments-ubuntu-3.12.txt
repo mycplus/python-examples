@@ -1,0 +1,14 @@
+python 3.12.13 | Linux 6.18.44-fc-v3140
+timing: fastest of 5 single list scans; fastest of 15 batches for everything else
+rows 200000 unique ids 49130 queries 1000 hits 804
+membership ms list 331.9 set 0.043 dict 0.047 list_over_set 7793
+scaling {'rows': 10000, 'hits': 153, 'comparisons': 9157911, 'ns_per_comparison': 4.72, 'list_ms': 43.2, 'set_ms': 0.035, 'dict_ms': 0.041}
+scaling {'rows': 50000, 'hits': 519, 'comparisons': 34569599, 'ns_per_comparison': 5.08, 'list_ms': 175.7, 'set_ms': 0.034, 'dict_ms': 0.036}
+scaling {'rows': 100000, 'hits': 718, 'comparisons': 52878112, 'ns_per_comparison': 4.5, 'list_ms': 237.8, 'set_ms': 0.033, 'dict_ms': 0.036}
+scaling {'rows': 200000, 'hits': 804, 'comparisons': 75026741, 'ns_per_comparison': 4.47, 'list_ms': 335.4, 'set_ms': 0.032, 'dict_ms': 0.036}
+dedupe {'set_ms': 8.51, 'dict_ms': 13.18, 'unique': 49130, 'order_matches': True, 'first_five': [25247, 49673, 27562, 2653, 16968]}
+counting {'counter_ms': 4.63, 'manual_ms': 7.02, 'equal': True, 'top': [['cart', 25212], ['logout', 25197], ['search', 25130], ['purchase', 25043], ['support', 24975]]}
+pairs {'tuple_ms': 11.1, 'string_ms': 19.04, 'equal': True, 'total': 200000, 'top': [['west|logout', 4285], ['north|support', 4283], ['east|cart', 4266]]}
+sizes {'list_bytes': 1624056, 'tuple_bytes': 1600040, 'set_bytes': 2097368, 'dict_bytes': 2621528, 'set_peak_mb': 2.622, 'dict_peak_mb': 3.932} built 49130 49130
+groups {'central': 33334, 'east': 33396, 'island': 33019, 'north': 33583, 'south': 33120, 'west': 33548}
+wrote containers.json

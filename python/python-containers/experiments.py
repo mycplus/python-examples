@@ -6,7 +6,7 @@ import gc
 import json
 import platform
 import sys
-import time
+import timeit
 import tracemalloc
 from collections import Counter
 from pathlib import Path
@@ -16,25 +16,26 @@ import containers
 RESULTS = Path(__file__).resolve().parent / "results"
 
 
-def best_of(function, repeats: int = 3):
-    best = None
+def best_of(function, number: int = 1, repeat: int = 15):
+    """Return the fastest per-call time over `repeat` batches of `number` calls, and the last result."""
     result = None
-    for _ in range(repeats):
-        gc.collect()
-        start = time.perf_counter()
+
+    def call():
+        nonlocal result
         result = function()
-        elapsed = time.perf_counter() - start
-        best = elapsed if best is None else min(best, elapsed)
+
+    timer = timeit.Timer(call)
+    gc.collect()
+    best = min(timer.repeat(repeat=repeat, number=number)) / number
     return best, result
 
 
-def average_of(function, repeats: int = 100) -> float:
-    total = 0.0
-    for _ in range(repeats):
-        start = time.perf_counter()
-        function()
-        total += time.perf_counter() - start
-    return total / repeats
+def comparisons(rows: list[int], queries: list[int]) -> int:
+    """Count the == tests a list scan makes: position + 1 for a hit, the whole list for a miss."""
+    first = {}
+    for position, value in enumerate(rows):
+        first.setdefault(value, position)
+    return sum(first[query] + 1 if query in first else len(rows) for query in queries)
 
 
 def main() -> None:
@@ -47,13 +48,14 @@ def main() -> None:
     hits = containers.membership_hits(ids, queries)
 
     print("python", sys.version.split()[0], "|", platform.system(), platform.release())
+    print("timing: fastest of 5 single list scans; fastest of 15 batches for everything else")
     print("rows", len(ids), "unique ids", len(unique), "queries", len(queries), "hits", hits)
 
     containers.membership_hits(ids[:2_000], queries[:200])
 
-    list_time, _ = best_of(lambda: containers.membership_hits(ids, queries), repeats=3)
-    set_time = average_of(lambda: containers.membership_hits(unique, queries), repeats=100)
-    dict_time = average_of(lambda: containers.membership_hits(mapping, queries), repeats=100)
+    list_time, _ = best_of(lambda: containers.membership_hits(ids, queries), number=1, repeat=5)
+    set_time, _ = best_of(lambda: containers.membership_hits(unique, queries), number=200)
+    dict_time, _ = best_of(lambda: containers.membership_hits(mapping, queries), number=200)
     membership = {
         "list_ms": round(list_time * 1000, 1),
         "set_ms": round(set_time * 1000, 3),
@@ -72,11 +74,15 @@ def main() -> None:
         rows = ids[:n]
         row_set = set(rows)
         row_dict = dict.fromkeys(rows)
-        list_n, _ = best_of(lambda rows=rows: containers.membership_hits(rows, queries), repeats=3)
-        set_n = average_of(lambda row_set=row_set: containers.membership_hits(row_set, queries), repeats=100)
-        dict_n = average_of(lambda row_dict=row_dict: containers.membership_hits(row_dict, queries), repeats=100)
+        list_n, _ = best_of(lambda rows=rows: containers.membership_hits(rows, queries), number=1, repeat=5)
+        set_n, _ = best_of(lambda row_set=row_set: containers.membership_hits(row_set, queries), number=200)
+        dict_n, _ = best_of(lambda row_dict=row_dict: containers.membership_hits(row_dict, queries), number=200)
+        compared = comparisons(rows, queries)
         row = {
             "rows": n,
+            "hits": containers.membership_hits(row_set, queries),
+            "comparisons": compared,
+            "ns_per_comparison": round(list_n * 1e9 / compared, 2),
             "list_ms": round(list_n * 1000, 1),
             "set_ms": round(set_n * 1000, 3),
             "dict_ms": round(dict_n * 1000, 3),
@@ -84,8 +90,8 @@ def main() -> None:
         scaling.append(row)
         print("scaling", row)
 
-    set_build, _ = best_of(lambda: set(ids), repeats=5)
-    ordered_build, ordered = best_of(lambda: containers.unique_in_order(ids), repeats=5)
+    set_build, _ = best_of(lambda: set(ids), number=5)
+    ordered_build, ordered = best_of(lambda: containers.unique_in_order(ids), number=5)
     first_seen = []
     seen = set()
     for value in ids:
@@ -101,8 +107,8 @@ def main() -> None:
     }
     print("dedupe", dedupe)
 
-    counter_time, counts = best_of(lambda: Counter(events), repeats=5)
-    manual_time, manual = best_of(lambda: containers.count_manual(events), repeats=5)
+    counter_time, counts = best_of(lambda: Counter(events), number=5)
+    manual_time, manual = best_of(lambda: containers.count_manual(events), number=5)
     counting = {
         "counter_ms": round(counter_time * 1000, 2),
         "manual_ms": round(manual_time * 1000, 2),
@@ -111,8 +117,8 @@ def main() -> None:
     }
     print("counting", counting)
 
-    tuple_time, pairs = best_of(lambda: containers.pair_counts(regions, events), repeats=5)
-    string_time, strings = best_of(lambda: containers.string_pair_counts(regions, events), repeats=5)
+    tuple_time, pairs = best_of(lambda: containers.pair_counts(regions, events), number=5)
+    string_time, strings = best_of(lambda: containers.string_pair_counts(regions, events), number=5)
     pair_summary = {
         "tuple_ms": round(tuple_time * 1000, 2),
         "string_ms": round(string_time * 1000, 2),

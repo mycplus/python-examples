@@ -1,0 +1,13 @@
+GitHub Actions, workflow python-containers, commit 71394d9, run of 2026-12-17 (first timing method:
+best of 3 list scans, mean of 100 set and dict batches, best of 5 for the rest)
+Every job: ruff clean, 9 tests OK, "containers json ok"
+Identical on every job: 200,000 rows, 49,130 unique ids, 804 hits, first five ids, all counts,
+list 1,624,056 bytes, set 2,097,368, dict 2,621,528; tuple 1,600,040 on 3.12 and 3.13, 1,600,048 on 3.14
+
+job           os                  python   list ms  set ms  dict ms  list/set  dedupe set/dict ms  Counter/manual ms  tuple/string ms
+154713212389  ubuntu-24.04        3.12.16  434.9    0.027   0.034    16222     3.38 / 5.92         4.87 / 6.78        12.60 / 15.97
+154713212996  ubuntu-24.04        3.13.18  431.1    0.037   0.040    11597     5.64 / 8.52         5.92 / 8.61        15.69 / 21.31
+154713212884  ubuntu-24.04        3.14.10  544.8    0.048   0.056    11446     6.22 / 9.09         8.08 / 11.42       24.08 / 28.95
+154713213049  windows-latest      3.12.10  510.4    0.062   0.071    8191      5.82 / 13.05        8.36 / 14.36       16.94 / 43.77
+154713212916  windows-latest      3.13.17  516.0    0.050   0.055    10320     7.33 / 11.75        8.79 / 12.98       15.09 / 34.88
+154713212773  windows-latest      3.14.11  507.2    0.050   0.057    10238     5.54 / 8.15         7.14 / 11.39       15.08 / 32.99
