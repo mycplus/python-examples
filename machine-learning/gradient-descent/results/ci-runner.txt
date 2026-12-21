@@ -1,0 +1,14 @@
+GitHub Actions, workflow gradient-descent, commit 1384d01, run of 2026-12-19 (before repeats.py was added)
+numpy 2.5.5 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 9 tests OK, JSON bounds check passed
+
+job           os              python
+155551459001  ubuntu-24.04    3.12.16
+155551458647  ubuntu-24.04    3.13.18
+155551458884  ubuntu-24.04    3.14.10
+155551458940  windows-latest  3.12.10
+155551458946  windows-latest  3.13.17
+155551459164  windows-latest  3.14.11
+
+Identical on every job: the hand steps, the learning-rate table, the quadratic runs, the diabetes optimum and
+eigenvalues, and every batch, mini-batch and SGD row.

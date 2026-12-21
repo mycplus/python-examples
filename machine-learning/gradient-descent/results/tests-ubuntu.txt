@@ -7,8 +7,13 @@ test_data_and_optimum (test_optim.TestLeastSquares.test_data_and_optimum) ... ok
 test_minibatch_curve (test_optim.TestLeastSquares.test_minibatch_curve) ... ok
 test_sgd_curve (test_optim.TestLeastSquares.test_sgd_curve) ... ok
 test_steps_and_losses (test_optim.TestQuadratic.test_steps_and_losses) ... ok
+test_adam_depends_on_orientation (test_repeats.TestRepeats.test_adam_depends_on_orientation) ... ok
+test_adam_first_crossing_is_not_settling (test_repeats.TestRepeats.test_adam_first_crossing_is_not_settling) ... ok
+test_gradient_descent_ignores_orientation (test_repeats.TestRepeats.test_gradient_descent_ignores_orientation) ... ok
+test_saddle_holds_only_the_exact_start (test_repeats.TestRepeats.test_saddle_holds_only_the_exact_start) ... ok
+test_single_seed_matches_the_loop_version (test_repeats.TestRepeats.test_single_seed_matches_the_loop_version) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.310s
+Ran 14 tests in 0.448s
 
 OK

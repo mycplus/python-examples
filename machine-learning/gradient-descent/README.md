@@ -7,8 +7,9 @@ Companion code for [Gradient Descent and Optimization Algorithms](https://www.my
 | `optim.py` | The w² trajectory, the 2D quadratic optimizers, and the batch, mini-batch and SGD least-squares curves |
 | `hand_check.py` | Three steps at four learning rates and the 2D quadratic steps |
 | `experiments.py` | The learning-rate table, the optimizer comparison and the least-squares grids and learning curves |
-| `tests/` | 9 tests for the hand steps, the rate sweep, the optimizers, the design and the three curves |
-| `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
+| `repeats.py` | 20 seeds per mini-batch and SGD rate, a decaying rate, the batch stability limit, 200 random starts in an aligned and a rotated valley, and a saddle point |
+| `tests/` | 14 tests for the hand steps, the rate sweep, the optimizers, the design, the three curves, orientation and the saddle |
+| `results/` | Ubuntu 24.04.5 run of the current scripts (`*-ubuntu.*`), an earlier Windows 11 run made before `repeats.py` (`experiments.txt`, `hand.txt`, `*-windows.json`), and the CI runs (`ci-runner.txt`) |
 
 ## Data
 
@@ -20,6 +21,7 @@ Two synthetic quadratics with known minima, and scikit-learn's diabetes regressi
 python -m pip install -r requirements.txt
 python hand_check.py
 python experiments.py
+python repeats.py
 python -m unittest discover -s tests -v
 ```
 
@@ -27,5 +29,5 @@ python -m unittest discover -s tests -v
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows, with NumPy 2.5.5 and scikit-learn 1.9.1.
 - `ruff check` is clean.
-- The 9 tests pass.
-- The JSON is checked against bounds: the seven learning-rate rows, the five quadratic runs, the diabetes optimum and Gram eigenvalues, the batch, mini-batch and SGD rates, the chosen final RMSEs, the divergence at batch rate 0.3 and the three 200-point curves.
+- The 14 tests pass.
+- The JSON is checked against bounds: the seven learning-rate rows, the five quadratic runs, the diabetes optimum and Gram eigenvalues, the batch, mini-batch and SGD rates, the chosen final RMSEs, the divergence at batch rate 0.3 the three 200-point curves, the seed spread and decayed rate, the stability limit, the settling steps in both valleys and the saddle.

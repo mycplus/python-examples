@@ -37,6 +37,7 @@ jobs:
         run: |
           python hand_check.py
           python experiments.py
+          python repeats.py
           python - <<'PY'
           import json
           data = json.load(open("results/gradient_descent.json", encoding="utf-8"))
@@ -75,5 +76,20 @@ jobs:
           assert sgd[0.01]["final"] == 55.2884
           mini = {row["lr"]: row for row in diabetes["grids"]["minibatch"]}
           assert mini[0.1]["final"] == 54.9447
+          repeats = json.load(open("results/repeats.json", encoding="utf-8"))
+          noisy, small = repeats["stochastic"]["SGD 0.005"], repeats["stochastic"]["SGD 0.0005"]
+          decayed = repeats["stochastic"]["SGD decayed 0.005"]
+          assert small["min"] < 53.5292 < small["max"]
+          assert noisy["mean"] > small["mean"] + 0.5 and decayed["max"] < 53.51
+          stability = repeats["stability"]
+          assert stability["limit"] == 0.2485
+          assert stability["runs"]["0.99"]["rmse_2000"] < 53.48 and stability["runs"]["1.01"]["rmse_2000"] > 1e6
+          valley = repeats["valley"]
+          assert valley["gd"]["aligned"]["by_lr"] == valley["gd"]["rotated"]["by_lr"]
+          assert valley["momentum"]["aligned"]["median"] < valley["gd"]["aligned"]["median"]
+          assert valley["adam"]["corner"]["0.1"] > 60
+          assert valley["adam"]["rotated"]["by_lr"]["0.1"] > 2 * valley["adam"]["aligned"]["by_lr"]["0.1"]
+          assert repeats["saddle"]["0.0"]["steps_to_minimum"] is None
+          assert repeats["saddle"]["1e-06"]["steps_to_minimum"] > repeats["saddle"]["0.001"]["steps_to_minimum"]
           print("gradient descent json ok", curves["batch"]["final"], curves["sgd"]["final"], diabetes["optimal_rmse"])
           PY
