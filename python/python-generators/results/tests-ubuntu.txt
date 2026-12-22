@@ -1,0 +1,20 @@
+test_generator_memory_does_not_follow_the_file (test_laziness.TestPipeline.test_generator_memory_does_not_follow_the_file) ... ok
+test_line_counts_agree_on_plain_text (test_laziness.TestPipeline.test_line_counts_agree_on_plain_text) ... ok
+test_three_styles_agree (test_laziness.TestPipeline.test_three_styles_agree) ... ok
+test_sizes (test_laziness.TestTraps.test_sizes) ... ok
+test_traps (test_laziness.TestTraps.test_traps) ... ok
+test_comprehension_equals_loop (test_pipelines.TestComprehensions.test_comprehension_equals_loop) ... ok
+test_comprehension_variable_does_not_leak (test_pipelines.TestComprehensions.test_comprehension_variable_does_not_leak) ... ok
+test_dict_and_set_comprehensions (test_pipelines.TestComprehensions.test_dict_and_set_comprehensions) ... ok
+test_filtered_comprehension_and_generator_agree (test_pipelines.TestComprehensions.test_filtered_comprehension_and_generator_agree) ... ok
+test_countdown_iterator_protocol (test_pipelines.TestIterators.test_countdown_iterator_protocol) ... ok
+test_fibonacci_with_islice (test_pipelines.TestIterators.test_fibonacci_with_islice) ... ok
+test_generator_is_single_use (test_pipelines.TestIterators.test_generator_is_single_use) ... ok
+test_generator_yields_then_stops (test_pipelines.TestIterators.test_generator_yields_then_stops) ... ok
+test_yield_from_matches_nested_comprehension (test_pipelines.TestIterators.test_yield_from_matches_nested_comprehension) ... ok
+test_count_lines_matches_readlines (test_pipelines.TestStreaming.test_count_lines_matches_readlines) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 10.574s
+
+OK

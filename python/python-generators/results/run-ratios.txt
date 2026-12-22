@@ -1,0 +1,15 @@
+11 runs of experiments.py (best of 3 each)
+experiments-ubuntu-3.12.txt: loop/comprehension 1.19, list sum/generator sum 1.34, read all/stream 0.91
+experiments-ubuntu-3.13.txt: loop/comprehension 0.82, list sum/generator sum 1.35, read all/stream 1.21
+experiments-ubuntu-3.14.txt: loop/comprehension 1.16, list sum/generator sum 1.23, read all/stream 1.25
+experiments-ubuntu.txt: loop/comprehension 1.27, list sum/generator sum 1.11, read all/stream 0.99
+experiments.txt: loop/comprehension 1.12, list sum/generator sum 1.06, read all/stream 0.77
+ci ubuntu-24.04 3.12.16: loop/comprehension 1.22, list sum/generator sum 1.20, read all/stream 1.13
+ci ubuntu-24.04 3.13.18: loop/comprehension 1.12, list sum/generator sum 1.08, read all/stream 1.13
+ci ubuntu-24.04 3.14.10: loop/comprehension 1.08, list sum/generator sum 1.00, read all/stream 1.12
+ci windows-latest 3.12.10: loop/comprehension 1.03, list sum/generator sum 1.36, read all/stream 1.16
+ci windows-latest 3.13.17: loop/comprehension 1.08, list sum/generator sum 1.32, read all/stream 1.13
+ci windows-latest 3.14.11: loop/comprehension 1.13, list sum/generator sum 1.28, read all/stream 1.07
+range loop/comprehension: 0.82 to 1.27, above 1 in 10 of 11
+range list sum/generator sum: 1.00 to 1.36, above 1 in 10 of 11
+range read all/stream: 0.77 to 1.25, above 1 in 8 of 11

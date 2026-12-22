@@ -1,0 +1,36 @@
+python  3.14.6
+system  Linux
+buffer_size  131072
+build_list append_loop {'ms': 33.5, 'peak_kb': 40445.0}
+build_list comprehension {'ms': 31.5, 'peak_kb': 40445.0}
+sum list {'ms': 43.6, 'peak_kb': 40445.0}
+sum generator {'ms': 30.3, 'peak_kb': 0.4}
+log_mb  10.9
+errors  [20000, 959802]
+pipeline lists {'ms': 324.8, 'peak_kb': 346705.7}
+pipeline generators {'ms': 137.0, 'peak_kb': 150.3}
+pipeline plain_loop {'ms': 129.2, 'peak_kb': 148.9}
+count_lines iterate {'ms': 35.9, 'peak_kb': 149.0}
+count_lines readlines {'ms': 47.3, 'peak_kb': 60486.1}
+count_lines splitlines {'ms': 43.5, 'peak_kb': 70242.6}
+peak_kb_by_lines 1000 {'lists': 343.6, 'generators': 149.2}
+peak_kb_by_lines 10000 {'lists': 3464.3, 'generators': 149.6}
+peak_kb_by_lines 100000 {'lists': 34578.4, 'generators': 149.6}
+peak_kb_by_lines 1000000 {'lists': 346705.7, 'generators': 150.1}
+traps shares_of_list [0.25, 0.25, 0.5]
+traps shares_of_generator []
+traps shares_fixed_of_generator [0.25, 0.25, 0.5]
+traps file_closed_too_early I/O operation on closed file.
+traps file_read_correctly 2
+traps in_consumes [True, False, []]
+traps odd_file_lines {'iteration': 2, 'splitlines': 5}
+traps inputs_examined_for_first_ten 19
+sizes getsizeof_list 8448728
+sizes getsizeof_generator 208
+sizes tracemalloc_list_mb 40.45
+sizes tee_after_one_copy_is_read_mb 40.98
+sizes tee_second_copy_still_has 0
+passes 1 {'list_ms': 62.6, 'generator_ms': 54.4}
+passes 2 {'list_ms': 74.7, 'generator_ms': 109.7}
+passes 5 {'list_ms': 72.7, 'generator_ms': 150.4}
+wrote laziness.json
