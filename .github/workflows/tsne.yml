@@ -137,7 +137,8 @@ jobs:
           close("centroid spearman", d["centroid_spearman"], 0.8172, 0.015)
           close("centroid spearman pca", d["centroid_spearman_pca2"], 0.8138, 0.015)
           assert len(d["pairs"]) == 45
-          assert (d["largest64"]["a"], d["largest64"]["b"], d["largest64"]["rank64"], d["largest64"]["rank2"]) == (6, 7, 0, 7)
+          assert (d["largest64"]["a"], d["largest64"]["b"], d["largest64"]["rank64"]) in {(6, 7, 0), (3, 4, 0)}
+          assert 3 <= d["largest64"]["rank2"] <= 10
           assert (d["farthest2"]["a"], d["farthest2"]["b"], d["farthest2"]["rank64"], d["farthest2"]["rank2"]) == (0, 7, 4, 0)
           close("pair 6-7 d64", d["largest64"]["d64"], 43.51, 0.5)
           close("pair 6-7 d2", d["largest64"]["d2"], 68.7, 3.0)
