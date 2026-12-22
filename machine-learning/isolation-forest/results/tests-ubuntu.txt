@@ -1,0 +1,15 @@
+test_contamination_threshold (test_isolation_forest.TestBenchmark.test_contamination_threshold) ... ok
+test_path_lengths_by_type (test_isolation_forest.TestBenchmark.test_path_lengths_by_type) ... ok
+test_per_type_recall (test_isolation_forest.TestBenchmark.test_per_type_recall) ... ok
+test_protocol (test_isolation_forest.TestBenchmark.test_protocol) ... ok
+test_seeds (test_isolation_forest.TestBenchmark.test_seeds) ... ok
+test_sup05_agreement (test_isolation_forest.TestBenchmark.test_sup05_agreement) ... ok
+test_trees (test_isolation_forest.TestBenchmark.test_trees) ... ok
+test_generator_and_depths (test_isolation_forest.TestComputation.test_generator_and_depths) ... ok
+test_hand_c_formula (test_isolation_forest.TestComputation.test_hand_c_formula) ... ok
+test_depths_and_scores (test_isolation_forest.TestHand.test_depths_and_scores) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.467s
+
+OK

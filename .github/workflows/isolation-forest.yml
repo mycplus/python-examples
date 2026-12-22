@@ -1,0 +1,83 @@
+name: isolation-forest
+
+on:
+  push:
+    paths: ['machine-learning/isolation-forest/**', '.github/workflows/isolation-forest.yml']
+  pull_request:
+    paths: ['machine-learning/isolation-forest/**', '.github/workflows/isolation-forest.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/isolation-forest
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/isolation-forest/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Hand path lengths, SUP05 agreement, path tables and stability are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          data = json.load(open("results/iso.json", encoding="utf-8"))
+          assert (hand["n"], hand["c_n"], hand["normal_mean_depth"], hand["normal_mean_score"], hand["anomaly_depth"], hand["anomaly_score"]) == (6, 2.9, 3.4, 0.4467, 1, 0.7874)
+          rows = {row["point"]: (row["path_length"], row["score"]) for row in hand["rows"]}
+          assert rows == {0.0: (4, 0.3844), 1.0: (4, 0.3844), 2.0: (3, 0.4882), 3.0: (3, 0.4882), 4.0: (3, 0.4882), 100.0: (1, 0.7874)}
+
+          s = data["settings"]
+          assert (s["train_normal"], s["test_rows"], s["test_anomalies"], s["test_normal"], s["prevalence"]) == (5000, 3030, 30, 3000, 0.0099)
+          assert (s["shifted"], s["gap"], s["cluster"]) == (10, 10, 10)
+          assert (s["n_estimators"], s["random_state"], s["max_samples"], s["n_features"]) == (300, 0, 256, 2)
+          assert (s["threshold_quantile"], s["contamination"]) == (0.99, 0.01)
+
+          m = data["main"]
+          assert (m["roc_auc"], m["average_precision"], m["top30_total"]) == (0.895, 0.4639, 19)
+          assert m["top30_types"] == {"shifted": 9, "gap": 0, "cluster": 10}
+          assert [(r["k"], r["precision"], r["recall"]) for r in m["ranking"]] == [
+              (10, 0.7, 0.2333), (20, 0.85, 0.5667), (30, 0.6333, 0.6333), (50, 0.4, 0.6667), (100, 0.2, 0.6667)]
+          assert m["threshold"] == {"value": 0.6418, "tp": 20, "fp": 46, "fn": 10, "tn": 2954, "precision": 0.303, "recall": 0.6667, "fpr": 0.0153, "accuracy": 0.9815}
+          assert m["contamination"] == {"value": 0.01, "offset": -0.6418, "threshold": 0.6418, "alerts": 66, "tp": 20, "fp": 46, "score_diff": 0.0}
+          assert m["threshold_recall"] == {"shifted": 10, "gap": 0, "cluster": 10}
+          p = m["path"]
+          assert p["groups"]["normal"] == {"n": 3000, "mean_depth": 7.6933, "sd_depth": 0.4324, "mean_score": 0.4784}
+          assert p["groups"]["shifted"] == {"n": 10, "mean_depth": 5.2857, "sd_depth": 0.0932, "mean_score": 0.6828}
+          assert p["groups"]["gap"] == {"n": 10, "mean_depth": 7.606, "sd_depth": 0.0165, "mean_score": 0.488}
+          assert p["groups"]["cluster"] == {"n": 10, "mean_depth": 5.2963, "sd_depth": 0.0146, "mean_score": 0.6895}
+          assert (p["mean_depth"], p["min_depth"], p["max_depth"], p["effective_mean"], p["c_max_samples"]) == (7.6772, 4.39, 7.98, 10.9435, 10.2448)
+          assert p["score_formula_max_diff"] <= p["score_formula_tolerance"] == 1e-11
+
+          seeds = data["seeds"]["summary"]
+          assert seeds["roc_auc"] == {"mean": 0.8915, "std": 0.0074, "min": 0.8748, "max": 0.9063}
+          assert seeds["average_precision"] == {"mean": 0.4265, "std": 0.0426, "min": 0.3221, "max": 0.466}
+          assert seeds["top30_anomalies"] == {"mean": 18.2, "std": 1.5362, "min": 15.0, "max": 20.0}
+          assert seeds["precision_at_30"] == {"mean": 0.6066, "std": 0.0512, "min": 0.5, "max": 0.6667}
+          assert seeds["gap_in_top30"] == {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0}
+          assert seeds["tp"] == {"mean": 20.0, "std": 0.0, "min": 20.0, "max": 20.0}
+          assert seeds["fp"] == {"mean": 45.4, "std": 3.0397, "min": 41.0, "max": 52.0}
+          trees = {row["n_estimators"]: (row["roc_auc"], row["average_precision"], row["top30_anomalies"], row["gap_in_top30"]) for row in data["trees"]["rows"]}
+          assert trees == {10: (0.8742, 0.3973, 13, 0), 50: (0.8587, 0.4465, 16, 0), 100: (0.8915, 0.4723, 20, 0), 300: (0.895, 0.4639, 19, 0), 500: (0.8991, 0.4661, 19, 0), 800: (0.895, 0.461, 19, 0)}
+          assert len(data["scatter"]["x"]) == 3030
+          print("iso json ok", m["roc_auc"], m["top30_types"]["gap"], seeds["roc_auc"]["mean"])
+          PY
