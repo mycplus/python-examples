@@ -32,7 +32,15 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Unit tests
-        run: python -m unittest discover -s tests -v
+        run: |
+          set +e
+          python -m unittest discover -s tests -v > tests-output.log 2>&1
+          status=$?
+          cat tests-output.log
+          if [ $status -ne 0 ]; then
+            grep -E "^(FAIL|ERROR|AssertionError|Traceback|  File|    assert)" tests-output.log | tail -n 24 | while IFS= read -r line; do echo "::error title=unit-test::$line"; done
+          fi
+          exit $status
       - name: Hand perplexity, SUP04 agreement, perplexity rows, distances and areas are within bounds
         run: |
           python hand_check.py
