@@ -1,3 +1,12 @@
+test_bonferroni_holds_the_family_rate (test_inference.TestInference.test_bonferroni_holds_the_family_rate) ... ok
+test_peeking_raises_the_false_positive_rate (test_inference.TestInference.test_peeking_raises_the_false_positive_rate) ... ok
+test_planned_size_reaches_its_power (test_inference.TestInference.test_planned_size_reaches_its_power) ... ok
+test_skewed_misses_fall_on_one_side (test_inference.TestInference.test_skewed_misses_fall_on_one_side) ... ok
+test_small_tests_exaggerate_the_lift (test_inference.TestInference.test_small_tests_exaggerate_the_lift) ... ok
+test_t_covers_normal_data_at_every_size_but_not_skewed_data (test_inference.TestInference.test_t_covers_normal_data_at_every_size_but_not_skewed_data) ... ok
+test_two_positive_tests (test_inference.TestInference.test_two_positive_tests) ... ok
+test_vectorised_p_value_matches_the_single_test (test_inference.TestInference.test_vectorised_p_value_matches_the_single_test) ... ok
+test_wilson_interval (test_inference.TestInference.test_wilson_interval) ... ok
 test_false_positive_rate (test_probability.TestAB.test_false_positive_rate) ... ok
 test_power (test_probability.TestAB.test_power) ... ok
 test_diabetes_correlations (test_probability.TestCorrelation.test_diabetes_correlations) ... ok
@@ -10,6 +19,6 @@ test_sampling_distribution (test_probability.TestSampling.test_sampling_distribu
 test_screening_simulation (test_probability.TestScreening.test_screening_simulation) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.857s
+Ran 19 tests in 1.755s
 
 OK

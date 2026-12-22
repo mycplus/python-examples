@@ -1,0 +1,10 @@
+GitHub Actions, workflow probability-statistics, commit 365467c, run of 2026-12-18 (before inference.py was added)
+numpy 2.5.5, scipy 1.18.1 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 10 tests OK, JSON bounds check passed
+
+job           os              python   screening, sampling, coverage, A/B and correlation lines (31)
+155540501768  ubuntu-24.04    3.12.16  reference
+155540501756  ubuntu-24.04    3.13.18  identical
+155540501133  ubuntu-24.04    3.14.10  identical
+155540501515  windows-latest  3.12.10  identical
+windows-latest 3.13.17 and 3.14.11 (job 155540501673): identical
