@@ -112,12 +112,13 @@ class TestComputation(unittest.TestCase):
     def test_seed0_fit(self) -> None:
         X, y = lab.digits()
         Z, kl = lab.fit_tsne(X, perplexity=30, seed=0)
-        self.assertEqual(round(float(kl), 4), 0.7536)
+        # KL is optimiser output and moves in the third decimal with the linear-algebra backend.
+        self.assertAlmostEqual(float(kl), 0.7536, delta=0.001)
         scores = lab.map_scores(Z, X, y)
-        self.assertEqual(round(scores["trust"], 4), 0.9926)
-        self.assertEqual(round(scores["continuity"], 4), 0.9875)
-        self.assertEqual(round(scores["one_nn"], 4), 0.9878)
-        self.assertEqual(round(scores["five_nn"], 4), 0.9889)
+        self.assertAlmostEqual(scores["trust"], 0.9926, delta=0.0002)
+        self.assertAlmostEqual(scores["continuity"], 0.9875, delta=0.0002)
+        self.assertAlmostEqual(scores["one_nn"], 0.9878, delta=0.0002)
+        self.assertAlmostEqual(scores["five_nn"], 0.9889, delta=0.0002)
 
     def test_knn_uses_labels(self) -> None:
         # A point at 0 labelled 1, a point at 0.01 labelled 0 and a point at 100 labelled 0.
