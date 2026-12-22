@@ -1,0 +1,27 @@
+adjusted datasets 2000
+adjusted means {'0': {'r2_train': 0.7668, 'adjusted_r2_train': 0.7607, 'r2_test': 0.7362, 'rmse_test': 2.0327}, '5': {'r2_train': 0.7819, 'adjusted_r2_train': 0.7607, 'r2_test': 0.7178, 'rmse_test': 2.1015}, '10': {'r2_train': 0.7966, 'adjusted_r2_train': 0.7602, 'r2_test': 0.6974, 'rmse_test': 2.1754}, '20': {'r2_train': 0.8268, 'adjusted_r2_train': 0.76, 'r2_test': 0.6435, 'rmse_test': 2.3559}}
+adjusted true_share_explained 0.7647
+adjusted training_r2_never_falls 1.0
+adjusted adjusted_falls_at_every_step 0.193
+adjusted adjusted_higher_with_20_noise_features 0.4565
+range 0 to 10 {'target_sd': 7.5294, 'mae': 1.5848, 'rmse': 1.9929, 'r2': 0.9299}
+range 3 to 7 {'target_sd': 3.5079, 'mae': 1.6028, 'rmse': 2.0033, 'r2': 0.6739}
+range 4.5 to 5.5 {'target_sd': 2.143, 'mae': 1.6053, 'rmse': 2.0149, 'r2': 0.116}
+mean_or_median mean {'mae': 5.8213, 'rmse': 8.0926, 'r2': 0.4449, 'mean_error': 0.3744, 'total_against_actual': 0.9895, 'arrive_later_than_predicted': 0.3881}
+mean_or_median median {'mae': 5.5824, 'rmse': 8.4764, 'r2': 0.391, 'mean_error': 2.5467, 'total_against_actual': 0.9283, 'arrive_later_than_predicted': 0.5072}
+mean_or_median ninetieth {'mae': 11.2664, 'rmse': 12.4086, 'r2': -0.305, 'mean_error': -9.414, 'total_against_actual': 1.265, 'arrive_later_than_predicted': 0.111}
+constants mean 27.38
+constants median 19.89
+constants best_constant {'mse': 27.4, 'mae': 19.9, 'mape': 10.65}
+constants total_forecast_if_mape_wins 0.3889
+certainty 50 {'rmse_low': 1.609, 'rmse_high': 2.4061, 'r2_low': 0.886, 'r2_high': 0.954}
+certainty 500 {'rmse_low': 1.8815, 'rmse_high': 2.1359, 'r2_low': 0.9173, 'r2_high': 0.9374}
+certainty 5000 {'rmse_low': 1.9685, 'rmse_high': 2.044, 'r2_low': 0.925, 'r2_high': 0.9313}
+library r2_right_order 0.584
+library r2_arguments_swapped -2.0588
+library mae_either_order [0.6, 0.6]
+library squared_false TypeError
+library mape_is_a_fraction 0.1
+library mape_with_one_zero 2251799813685248.0
+library r2_constant_target 0.0
+wrote metric_studies.json
