@@ -85,6 +85,7 @@ def bfs(grid: list[list[str]], start: tuple[int, int], goal: tuple[int, int]) ->
 
 
 def dfs(grid: list[list[str]], start: tuple[int, int], goal: tuple[int, int]) -> dict:
+    """Stack search that marks cells when they are pushed. See approaches.depth_first for the backtracking version."""
     stack = [start]
     parent = {start: None}
     explored: list[tuple[int, int]] = []

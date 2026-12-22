@@ -1,0 +1,10 @@
+GitHub Actions, workflow what-is-artificial-intelligence, commit af86450, run of 2026-12-19 (before approaches.py was added)
+Standard library only. Every job: ruff clean, 11 tests OK, JSON bounds check passed
+
+job           os              python   grid, search counts and paths (18 lines)
+155558964291  ubuntu-24.04    3.12.16  identical
+155558964235  ubuntu-24.04    3.13.18  identical
+155558964206  ubuntu-24.04    3.14.10  identical
+155558964387  windows-latest  3.12.10  identical
+155558964111  windows-latest  3.13.17  identical
+155558963879  windows-latest  3.14.11  identical

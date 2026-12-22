@@ -1,3 +1,10 @@
+test_a_star_is_shortest_with_fewer_cells (test_approaches.TestAgents.test_a_star_is_shortest_with_fewer_cells) ... ok
+test_depth_first_backtracks (test_approaches.TestAgents.test_depth_first_backtracks) ... ok
+test_learning_reaches_the_shortest_route_then_fails_on_a_new_wall (test_approaches.TestAgents.test_learning_reaches_the_shortest_route_then_fails_on_a_new_wall) ... ok
+test_simple_rule_gets_stuck (test_approaches.TestAgents.test_simple_rule_gets_stuck) ... ok
+test_visits_count_every_move (test_approaches.TestAgents.test_visits_count_every_move) ... ok
+test_wall_follower_arrives_with_legal_moves (test_approaches.TestAgents.test_wall_follower_arrives_with_legal_moves) ... ok
+test_guarantees_hold_on_random_mazes (test_approaches.TestManyMazes.test_guarantees_hold_on_random_mazes) ... ok
 test_grid_properties (test_grid_search.TestGrid.test_grid_properties) ... ok
 test_hand_expansion_order (test_grid_search.TestHandGrid.test_hand_expansion_order) ... ok
 test_hand_metrics (test_grid_search.TestHandGrid.test_hand_metrics) ... ok
@@ -11,6 +18,6 @@ test_paths_are_valid (test_grid_search.TestMainGrid.test_paths_are_valid) ... ok
 test_repeatable (test_grid_search.TestMainGrid.test_repeatable) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.005s
+Ran 18 tests in 0.135s
 
 OK

@@ -1,0 +1,26 @@
+one_maze blocked_cell  [3, 5]
+one_maze cells_that_break_every_shortest_route  [[22, [3, 5]], [22, [3, 6]]]
+one_maze original down_or_right_rule None
+one_maze original wall_follower_moves 50
+one_maze original wall_follower_path [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [9, 1], [9, 0], [8, 0], [7, 0], [6, 0], [6, 1], [6, 2], [5, 2], [4, 2], [4, 3], [4, 4], [5, 4], [4, 4], [3, 4], [3, 5], [3, 6], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [8, 5], [8, 4], [7, 4], [7, 3], [7, 4], [8, 4], [9, 4], [9, 3], [10, 3], [10, 2], [10, 3], [10, 4], [10, 5], [10, 6], [10, 7], [10, 8], [9, 8], [9, 9], [9, 10], [10, 10]]
+one_maze original search_steps 20
+one_maze original a_star {'expanded': 39, 'steps': 20}
+one_maze original depth_first {'expanded': 72, 'steps': 44}
+one_maze changed wall_follower_moves 56
+one_maze changed search_steps 22
+one_maze learning seeds 20
+one_maze learning first_attempt_moves {'median': 471.5, 'low': 157, 'high': 1353}
+one_maze learning attempts_until_shortest_for_good {'median': 154.5, 'low': 129, 'high': 210}
+one_maze learning moves_until_shortest_for_good {'median': 11168.5, 'low': 10490, 'high': 12420}
+one_maze learning stuck_after_change_without_retraining 20
+one_maze learning moves_to_recover_after_change {'median': 2389.0, 'low': 2016, 'high': 3092}
+one_maze learning median_moves_by_attempt [471.5, 644.5, 470.0, 396.0, 339.0, 271.5, 286.0, 243.5, 274.5, 209.0, 186.0, 178.5, 191.0, 171.0, 138.0, 163.0, 132.0, 159.5, 140.0, 109.5, 132.5, 134.0, 113.0, 121.5, 84.5, 103.5, 98.5, 111.0, 83.5, 103.0, 80.0, 97.0, 62.0, 64.5, 56.5, 62.5, 56.0, 63.5, 87.5, 75.0, 53.5, 43.5, 46.5, 48.0, 53.0, 40.0, 50.5, 53.0, 47.5, 48.0, 55.5, 40.5, 57.0, 33.0, 46.5, 36.5, 41.5, 39.0, 36.5, 37.5, 35.0, 31.0, 35.0, 36.5, 29.5, 32.0, 36.0, 32.0, 40.0, 30.0, 28.5, 30.0, 44.5, 28.5, 29.0, 30.5, 27.5, 29.5, 28.5, 30.5, 31.5, 29.5, 26.0, 28.0, 27.5, 27.0, 25.0, 27.5, 27.0, 26.5, 25.5, 24.0, 24.5, 23.5, 24.5, 25.5, 23.5, 25.0, 24.5, 23.5]
+many_mazes mazes  1000
+many_mazes size  31
+many_mazes wall_share  0.3
+many_mazes methods breadth_first {'median_share_of_open_cells_expanded': 0.9627, 'shortest_route_found': 1000, 'median_length_ratio': 1.0, 'worst_length_ratio': 1.0}
+many_mazes methods depth_first {'median_share_of_open_cells_expanded': 0.7849, 'shortest_route_found': 0, 'median_length_ratio': 3.6667, 'worst_length_ratio': 5.8333}
+many_mazes methods greedy {'median_share_of_open_cells_expanded': 0.1366, 'shortest_route_found': 59, 'median_length_ratio': 1.1333, 'worst_length_ratio': 2.0645}
+many_mazes methods a_star {'median_share_of_open_cells_expanded': 0.195, 'shortest_route_found': 1000, 'median_length_ratio': 1.0, 'worst_length_ratio': 1.0}
+many_mazes methods wall_follower {'arrived': 1000, 'median_length_ratio': 2.9}
+wrote approaches.json
