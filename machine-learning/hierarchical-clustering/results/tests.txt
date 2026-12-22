@@ -1,0 +1,16 @@
+test_circles_rows (test_hierarchical.TestBenchmark.test_circles_rows) ... ok
+test_cuts (test_hierarchical.TestBenchmark.test_cuts) ... ok
+test_moons_rows (test_hierarchical.TestBenchmark.test_moons_rows) ... ok
+test_protocol_and_sup03 (test_hierarchical.TestBenchmark.test_protocol_and_sup03) ... ok
+test_seed_ari (test_hierarchical.TestBenchmark.test_seed_ari) ... ok
+test_seed_cophenetic (test_hierarchical.TestBenchmark.test_seed_cophenetic) ... ok
+test_sklearn_agreement (test_hierarchical.TestBenchmark.test_sklearn_agreement) ... ok
+test_structure_and_tradeoff (test_hierarchical.TestBenchmark.test_structure_and_tradeoff) ... ok
+test_single_moons_fit (test_hierarchical.TestComputation.test_single_moons_fit) ... ok
+test_distances (test_hierarchical.TestHand.test_distances) ... ok
+test_merges_and_cuts (test_hierarchical.TestHand.test_merges_and_cuts) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.014s
+
+OK

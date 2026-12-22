@@ -1,0 +1,139 @@
+name: hierarchical-clustering
+
+on:
+  push:
+    paths: ['machine-learning/hierarchical-clustering/**', '.github/workflows/hierarchical-clustering.yml']
+  pull_request:
+    paths: ['machine-learning/hierarchical-clustering/**', '.github/workflows/hierarchical-clustering.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/hierarchical-clustering
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/hierarchical-clustering/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: |
+          set +e
+          python -m unittest discover -s tests -v > tests-output.log 2>&1
+          status=$?
+          cat tests-output.log
+          if [ $status -ne 0 ]; then
+            grep -E "^(FAIL|ERROR|AssertionError|Traceback|  File|    assert)" tests-output.log | tail -n 24 | while IFS= read -r line; do echo "::error title=unit-test::$line"; done
+          fi
+          exit $status
+      - name: Hand merges, SUP03 agreement, linkage rows, cuts and seeds are within bounds
+        run: |
+          set +e
+          python hand_check.py
+          python experiments.py
+          python - <<'PY' > bounds.log 2>&1
+          import json
+
+
+          def close(name, value, expected, tol):
+              assert abs(value - expected) <= tol, f"{name}: {value} vs {expected} (tol {tol})"
+
+
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          data = json.load(open("results/hier.json", encoding="utf-8"))
+          assert hand["points"] == [0.0, 1.0, 2.0, 4.0, 7.0]
+          assert hand["upper_distances"] == [1.0, 2.0, 4.0, 7.0, 1.0, 3.0, 6.0, 2.0, 5.0, 3.0]
+          rows = {row["method"]: row for row in hand["rows"]}
+          assert rows["single"]["merge_heights"] == [1.0, 1.0, 2.0, 3.0]
+          assert rows["single"]["clusters"] == [[0.0, 1.0, 2.0, 4.0], [7.0]]
+          assert (rows["single"]["cut"], rows["single"]["cut_cluster_count"]) == (2.5, 2)
+          assert rows["complete"]["merge_heights"] == [1.0, 2.0, 3.0, 7.0]
+          assert rows["complete"]["clusters"] == [[0.0, 1.0, 2.0], [4.0, 7.0]]
+          assert (rows["complete"]["cut"], rows["complete"]["cut_cluster_count"]) == (5.0, 2)
+          assert rows["average"]["merge_heights"] == [1.0, 1.5, 3.0, 5.25]
+          assert rows["average"]["clusters"] == [[0.0, 1.0, 2.0, 4.0], [7.0]]
+          assert rows["ward"]["merge_heights"] == [1.0, 1.7321, 3.0, 6.9714]
+          assert rows["ward"]["clusters"] == [[0.0, 1.0, 2.0], [4.0, 7.0]]
+
+          s = data["settings"]
+          assert (s["n"], s["noise"], s["factor"], s["k"], s["seed"]) == (300, 0.05, 0.5, 2, 0)
+          assert s["methods"] == ["single", "complete", "average", "ward"] and s["seeds"] == list(range(10))
+          assert data["sup03"]["moons"]["single_ari"] == 1.0
+          assert data["sup03"]["circles"]["single_ari"] == 1.0
+          close("sup03 moons silhouette", data["sup03"]["moons"]["single_silhouette"], 0.3285, 0.003)
+          close("sup03 circles silhouette", data["sup03"]["circles"]["single_silhouette"], 0.1092, 0.003)
+
+          expected = {
+              "moons": {
+                  "single": (1.0, 0.3285, 0.4736, [150, 150], 0.1406, 0.3159, 0.2283, 1.0),
+                  "complete": (0.297, 0.4379, 0.7083, [218, 82], 2.1701, 3.226, 2.698, 0.297),
+                  "average": (0.4252, 0.4451, 0.7143, [202, 98], 1.2513, 1.6926, 1.4719, 0.4252),
+                  "ward": (0.2409, 0.4756, 0.7075, [178, 122], 9.3108, 18.6537, 13.9823, 0.2409),
+              },
+              "circles": {
+                  "single": (1.0, 0.1092, 0.2786, [150, 150], 0.1583, 0.277, 0.2176, 1.0),
+                  "complete": (-0.0026, 0.3442, 0.6286, [160, 140], 2.1177, 2.2076, 2.1627, -0.0026),
+                  "average": (0.0097, 0.3259, 0.6443, [185, 115], 1.1399, 1.2333, 1.1866, 0.0097),
+                  "ward": (0.0082, 0.3327, 0.6179, [176, 124], 8.9764, 11.4398, 10.2081, 0.0082),
+              },
+          }
+          for shape in ("moons", "circles"):
+              for method, want in expected[shape].items():
+                  row = data["shapes"][shape]["rows"][method]
+                  ari, sil, coph, sizes, h2, root, cut, cut_ari = want
+                  assert row["ari"] == ari, f"{shape} {method} ARI: {row['ari']} vs {ari}"
+                  assert row["sizes"] == sizes and row["cut_sizes"] == sizes, f"{shape} {method} sizes: {row['sizes']}"
+                  assert row["cut_ari"] == cut_ari, f"{shape} {method} cut ARI: {row['cut_ari']} vs {cut_ari}"
+                  assert row["sklearn_ari"] == ari and row["labels_agree_sklearn"] is True
+                  close(f"{shape} {method} silhouette", row["silhouette"], sil, 0.003)
+                  close(f"{shape} {method} cophenetic", row["cophenetic"], coph, 0.004)
+                  close(f"{shape} {method} h2", row["h2"], h2, 0.004)
+                  close(f"{shape} {method} root", row["root"], root, 0.004)
+                  close(f"{shape} {method} cut", row["cut"], cut, 0.004)
+
+          close("kmeans moons ari", data["shapes"]["moons"]["kmeans"]["ari"], 0.2408, 0.003)
+          close("kmeans moons silhouette", data["shapes"]["moons"]["kmeans"]["silhouette"], 0.4887, 0.003)
+          close("kmeans circles ari", data["shapes"]["circles"]["kmeans"]["ari"], -0.003, 0.003)
+          close("kmeans circles silhouette", data["shapes"]["circles"]["kmeans"]["silhouette"], 0.3553, 0.003)
+
+          seed_ari = {
+              "moons": {"single": (1.0, 0.0, 1.0, 1.0), "complete": (0.3822, 0.1145, 0.2542, 0.5968), "average": (0.3297, 0.1145, 0.1416, 0.4699), "ward": (0.4427, 0.1484, 0.1175, 0.6282)},
+              "circles": {"single": (1.0, 0.0, 1.0, 1.0), "complete": (0.0005, 0.0033, -0.0029, 0.0083), "average": (0.0001, 0.0041, -0.0033, 0.0097), "ward": (0.0026, 0.0061, -0.0018, 0.0182)},
+          }
+          seed_coph = {
+              "moons": {"single": 0.4713, "complete": 0.7068, "average": 0.7144, "ward": 0.6907},
+              "circles": {"single": 0.2605, "complete": 0.6271, "average": 0.6441, "ward": 0.6237},
+          }
+          for shape in ("moons", "circles"):
+              for method in ("single", "complete", "average", "ward"):
+                  summary = data["shapes"][shape]["seeds"][method]["summary"]
+                  assert len(data["shapes"][shape]["seeds"][method]["rows"]) == 10
+                  for key, value in zip(("mean", "std", "min", "max"), seed_ari[shape][method]):
+                      close(f"{shape} {method} seed ARI {key}", summary["ari"][key], value, 0.005)
+                  close(f"{shape} {method} seed cophenetic", summary["cophenetic"]["mean"], seed_coph[shape][method], 0.01)
+
+          assert len(data["scatter"]["moons"]["x"]) == 300 and len(data["scatter"]["circles"]["x"]) == 300
+          assert [r["method"] for r in hand["rows"]] == ["single", "complete", "average", "ward"]
+          print("hier json ok", data["sup03"]["moons"]["single_ari"], data["shapes"]["moons"]["rows"]["single"]["cophenetic"], data["shapes"]["circles"]["rows"]["ward"]["ari"])
+          PY
+          status=$?
+          cat bounds.log
+          if [ $status -ne 0 ]; then
+            grep -E "AssertionError|Error|Traceback|File" bounds.log | tail -n 24 | while IFS= read -r line; do echo "::error title=bounds::$line"; done
+          fi
+          exit $status

@@ -1,0 +1,194 @@
+{
+  "points": [
+    0.0,
+    1.0,
+    2.0,
+    4.0,
+    7.0
+  ],
+  "distance_matrix": [
+    [
+      0.0,
+      1.0,
+      2.0,
+      4.0,
+      7.0
+    ],
+    [
+      1.0,
+      0.0,
+      1.0,
+      3.0,
+      6.0
+    ],
+    [
+      2.0,
+      1.0,
+      0.0,
+      2.0,
+      5.0
+    ],
+    [
+      4.0,
+      3.0,
+      2.0,
+      0.0,
+      3.0
+    ],
+    [
+      7.0,
+      6.0,
+      5.0,
+      3.0,
+      0.0
+    ]
+  ],
+  "upper_distances": [
+    1.0,
+    2.0,
+    4.0,
+    7.0,
+    1.0,
+    3.0,
+    6.0,
+    2.0,
+    5.0,
+    3.0
+  ],
+  "rows": [
+    {
+      "method": "single",
+      "merge_heights": [
+        1.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "clusters": [
+        [
+          0.0,
+          1.0,
+          2.0,
+          4.0
+        ],
+        [
+          7.0
+        ]
+      ],
+      "cut": 2.5,
+      "cut_clusters": [
+        [
+          0.0,
+          1.0,
+          2.0,
+          4.0
+        ],
+        [
+          7.0
+        ]
+      ],
+      "cut_cluster_count": 2
+    },
+    {
+      "method": "complete",
+      "merge_heights": [
+        1.0,
+        2.0,
+        3.0,
+        7.0
+      ],
+      "clusters": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          4.0,
+          7.0
+        ]
+      ],
+      "cut": 5.0,
+      "cut_clusters": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          4.0,
+          7.0
+        ]
+      ],
+      "cut_cluster_count": 2
+    },
+    {
+      "method": "average",
+      "merge_heights": [
+        1.0,
+        1.5,
+        3.0,
+        5.25
+      ],
+      "clusters": [
+        [
+          0.0,
+          1.0,
+          2.0,
+          4.0
+        ],
+        [
+          7.0
+        ]
+      ],
+      "cut": 4.125,
+      "cut_clusters": [
+        [
+          0.0,
+          1.0,
+          2.0,
+          4.0
+        ],
+        [
+          7.0
+        ]
+      ],
+      "cut_cluster_count": 2
+    },
+    {
+      "method": "ward",
+      "merge_heights": [
+        1.0,
+        1.7321,
+        3.0,
+        6.9714
+      ],
+      "clusters": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          4.0,
+          7.0
+        ]
+      ],
+      "cut": 4.9857,
+      "cut_clusters": [
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          4.0,
+          7.0
+        ]
+      ],
+      "cut_cluster_count": 2
+    }
+  ],
+  "rule": "single = minimum pairwise distance; complete = maximum; average = mean of all cross pairs; Ward = minimum increase in within-cluster sum of squares",
+  "dendrogram": "rows are merged from the five singleton leaves; the last row joins the two k = 2 clusters; any cut between row 4 and row 5 heights gives two clusters"
+}
