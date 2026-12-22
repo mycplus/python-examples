@@ -15,8 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import iso_lab as lab
 
 HERE = Path(__file__).resolve().parents[1]
-DATA = json.loads((HERE / "results" / "iso.json").read_text(encoding="utf-8"))
-HAND = json.loads((HERE / "results" / "hand.json").read_text(encoding="utf-8"))
+DATA = json.loads((HERE / "results" / "iso-windows.json").read_text(encoding="utf-8"))
+HAND = json.loads((HERE / "results" / "hand-windows.json").read_text(encoding="utf-8"))
 
 
 class TestHand(unittest.TestCase):
