@@ -1,0 +1,101 @@
+name: tsne
+
+on:
+  push:
+    paths: ['machine-learning/tsne/**', '.github/workflows/tsne.yml']
+  pull_request:
+    paths: ['machine-learning/tsne/**', '.github/workflows/tsne.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/tsne
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/tsne/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Hand perplexity, SUP04 agreement, perplexity rows, distances and areas are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          data = json.load(open("results/tsne.json", encoding="utf-8"))
+          assert hand["distances"] == [1.0, 1.0, 3.0] and hand["trust_hand"]["value"] == 0.75 and hand["perplexity_30"]["value"] == 30
+          rows = {row["sigma"]: row for row in hand["rows"]}
+          assert rows[0.5]["weights"] == [0.1353, 0.1353, 0.0] and rows[0.5]["p"] == [0.5, 0.5, 0.0]
+          assert (rows[0.5]["entropy_bits"], rows[0.5]["perplexity"]) == (1.0, 2.0)
+          assert rows[1.0]["weights"] == [0.6065, 0.6065, 0.0111] and rows[1.0]["p"] == [0.4955, 0.4955, 0.0091]
+          assert (rows[1.0]["entropy_bits"], rows[1.0]["perplexity"]) == (1.0655, 2.0929)
+          assert rows[2.0]["p"] == [0.4223, 0.4223, 0.1554] and (rows[2.0]["entropy_bits"], rows[2.0]["perplexity"]) == (1.4677, 2.7659)
+
+          s = data["settings"]
+          assert (s["rows"], s["features"], s["classes"], s["perplexity"], s["k_trust"], s["n_components"]) == (1797, 64, 10, 30, 10, 2)
+          assert (s["init"], s["learning_rate"], s["method"]) == ("pca", "auto", "barnes_hut")
+          assert data["digits"] == {"counts": [178, 182, 177, 183, 181, 182, 181, 179, 174, 180], "count_min": 174, "count_max": 183, "total": 1797}
+          assert data["sup04"] == {"trust": 0.9926, "continuity": 0.9875, "pca_trust": 0.83, "pca_continuity": 0.9505}
+          assert data["label_metrics"] == {
+              "tsne": {"trust": 0.9926, "continuity": 0.9875, "one_nn": 0.9878, "five_nn": 0.9889, "silhouette": 0.5546},
+              "pca2": {"trust": 0.83, "continuity": 0.9505, "one_nn": 0.5871, "five_nn": 0.6349, "silhouette": 0.1051},
+              "raw": {"one_nn": 0.9883, "five_nn": 0.9878, "silhouette": 0.1629}}
+
+          grid = data["perplexity"]["rows"]
+          assert [row["perplexity"] for row in grid] == [5, 10, 15, 20, 30, 40, 50]
+          got = [(row["perplexity"], row["summary"]["trust"]["mean"], row["summary"]["continuity"]["mean"], row["summary"]["kl"]["mean"], row["summary"]["one_nn"]["mean"], row["summary"]["five_nn"]["mean"]) for row in grid]
+          assert got == [
+              (5, 0.991, 0.9831, 0.9438, 0.9872, 0.9889),
+              (10, 0.9927, 0.9852, 0.9055, 0.9894, 0.99),
+              (15, 0.9923, 0.9862, 0.8555, 0.9905, 0.9911),
+              (20, 0.9929, 0.9871, 0.8188, 0.99, 0.9917),
+              (30, 0.9926, 0.9875, 0.7536, 0.9878, 0.9889),
+              (40, 0.9923, 0.9876, 0.709, 0.9866, 0.9878),
+              (50, 0.992, 0.9878, 0.6788, 0.9855, 0.9878)]
+          for row in grid:
+              assert row["summary"]["trust"]["std"] == 0.0 and row["summary"]["continuity"]["std"] == 0.0 and len(row["rows"]) == 3
+
+          assert data["seed_stability"]["init"] == "pca" and data["seed_stability"]["seeds"] == 10 and data["seed_stability"]["max_coordinate_diff"] == 0.0
+          assert all(row["trust"] == 0.9926 and row["continuity"] == 0.9875 for row in data["seed_stability"]["rows"])
+          assert data["random_init"]["rows"] == [
+              {"seed": 0, "trust": 0.9933, "continuity": 0.9871},
+              {"seed": 1, "trust": 0.9922, "continuity": 0.987},
+              {"seed": 2, "trust": 0.9933, "continuity": 0.9871}]
+
+          geom = data["geometry"]
+          assert (geom["area_ratio"], geom["count_ratio"], geom["area_vs_count_spearman"], geom["area_vs_spread64_spearman"], geom["spread_rank_spearman"]) == (10.58, 1.05, 0.6768, 0.2848, 0.6)
+          assert geom["rows"][0] == {"digit": 0, "count": 178, "spread64": 19.36, "spread2": 5.22, "area2": 179.6}
+          assert geom["rows"][1] == {"digit": 1, "count": 182, "spread64": 29.87, "spread2": 15.53, "area2": 543.9}
+          assert geom["rows"][9] == {"digit": 9, "count": 180, "spread64": 26.73, "spread2": 18.34, "area2": 1900.1}
+
+          d = data["distances"]
+          assert (d["global_spearman"], d["global_spearman_pca2"], d["centroid_spearman"], d["centroid_spearman_pca2"]) == (0.508, 0.5824, 0.8172, 0.8138)
+          assert len(d["pairs"]) == 45
+          assert d["largest64"] == {"a": 6, "b": 7, "d64": 43.51, "d2": 68.7, "d_pca2": 31.91, "rank64": 0, "rank2": 7}
+          assert d["farthest2"] == {"a": 0, "b": 7, "d64": 41.77, "d2": 96.92, "d_pca2": 37.0, "rank64": 4, "rank2": 0}
+
+          syn = data["synthetic"]["rows"]
+          assert [(r["cluster"], r["n"], r["orig_spread"], r["spread2"], r["area2"]) for r in syn] == [
+              (0, 300, 3.06, 8.97, 845.8), (1, 120, 3.08, 4.76, 157.8), (2, 50, 6.14, 5.54, 625.7)]
+          assert len(data["scatter"]["tsne"]) == 1797 and len(data["scatter"]["pca"]) == 1797 and len(data["scatter"]["labels"]) == 1797
+          print("tsne json ok", data["sup04"]["trust"], data["label_metrics"]["tsne"]["five_nn"], geom["area_ratio"])
+          PY

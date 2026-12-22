@@ -1,0 +1,15 @@
+test_distortion (test_tsne.TestBenchmark.test_distortion) ... ok
+test_geometry (test_tsne.TestBenchmark.test_geometry) ... ok
+test_label_metrics (test_tsne.TestBenchmark.test_label_metrics) ... ok
+test_perplexity_rows (test_tsne.TestBenchmark.test_perplexity_rows) ... ok
+test_protocol_and_sup04 (test_tsne.TestBenchmark.test_protocol_and_sup04) ... ok
+test_seed_stability (test_tsne.TestBenchmark.test_seed_stability) ... ok
+test_synthetic_sizes_and_scatter (test_tsne.TestBenchmark.test_synthetic_sizes_and_scatter) ... ok
+test_knn_uses_labels (test_tsne.TestComputation.test_knn_uses_labels) ... ok
+test_seed0_fit (test_tsne.TestComputation.test_seed0_fit) ... ok
+test_perplexity_rows (test_tsne.TestHand.test_perplexity_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.216s
+
+OK

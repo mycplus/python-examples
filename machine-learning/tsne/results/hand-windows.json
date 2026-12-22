@@ -1,0 +1,63 @@
+{
+  "distances": [
+    1.0,
+    1.0,
+    3.0
+  ],
+  "formula": "p_j = exp(-d_j^2 / (2 sigma^2)) / sum_k exp(-d_k^2 / (2 sigma^2)); perplexity = 2 ** (-sum p log2 p)",
+  "rows": [
+    {
+      "sigma": 0.5,
+      "weights": [
+        0.1353,
+        0.1353,
+        0.0
+      ],
+      "p": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "entropy_bits": 1.0,
+      "perplexity": 2.0
+    },
+    {
+      "sigma": 1.0,
+      "weights": [
+        0.6065,
+        0.6065,
+        0.0111
+      ],
+      "p": [
+        0.4955,
+        0.4955,
+        0.0091
+      ],
+      "entropy_bits": 1.0655,
+      "perplexity": 2.0929
+    },
+    {
+      "sigma": 2.0,
+      "weights": [
+        0.8825,
+        0.8825,
+        0.3247
+      ],
+      "p": [
+        0.4223,
+        0.4223,
+        0.1554
+      ],
+      "entropy_bits": 1.4677,
+      "perplexity": 2.7659
+    }
+  ],
+  "perplexity_30": {
+    "value": 30,
+    "note": "target in the digits experiment; a point needs an effective neighbourhood of 30, far larger than three points"
+  },
+  "trust_hand": {
+    "value": 0.75,
+    "source": "SUP04 six-point hand check: sum of excess ranks 6, denominator 48"
+  }
+}
