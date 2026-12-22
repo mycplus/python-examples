@@ -36,6 +36,7 @@ jobs:
         run: |
           python hand_check.py
           python experiments.py
+          python solvers.py
           python - <<'PY'
           import json
           data = json.load(open("results/linear_algebra.json", encoding="utf-8"))
@@ -77,5 +78,18 @@ jobs:
           assert abs(svd["reconstruction"]["10"] - 0.2201) < 2e-4
           assert abs(svd["pca5_explained"] - 0.8473) < 2e-4
           assert svd["matrix_bytes"] == 136560 and svd["rank5_bytes"] == 23960
+          report = json.load(open("results/solvers.json", encoding="utf-8"))
+          near = report["neighbours"]
+          assert near["raw"]["mean_pair_cosine"] > 0.99 and abs(near["standardised"]["mean_pair_cosine"]) < 0.05
+          assert near["raw"]["nearest_same_label"] + 0.02 < near["standardised"]["nearest_same_label"]
+          assert near["centred_cosine_minus_correlation"] < 1e-12
+          tiny, mild = report["solvers"]["1e-08"], report["solvers"]["0.01"]
+          assert abs(tiny["exact_seed0"] - 63781342.463) < 1
+          assert tiny["lstsq"]["max_relative_error"] < 1e-4 and tiny["lstsq"]["wrong_sign"] == 0
+          assert tiny["normal"]["median_relative_error"] > 0.05
+          assert mild["normal"]["max_relative_error"] < 1e-8
+          boot = report["bootstrap"]
+          assert boot["with the copy"]["coefficient_sd"] > 50 * boot["without the copy"]["coefficient_sd"]
+          assert boot["with the copy"]["sum_sd"] < 4 and boot["with the copy, ridge 1"]["coefficient_sd"] < 10
           print("linear algebra json ok", cosine["mean_raw"], ls["coef_diff"], svd["cumulative"][4])
           PY

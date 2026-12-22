@@ -11,8 +11,12 @@ test_explained_variance (test_linear_algebra.TestSVD.test_explained_variance) ..
 test_pca_and_eigenvalues_agree (test_linear_algebra.TestSVD.test_pca_and_eigenvalues_agree) ... ok
 test_reconstruction_error (test_linear_algebra.TestSVD.test_reconstruction_error) ... ok
 test_storage (test_linear_algebra.TestSVD.test_storage) ... ok
+test_exact_solver_matches_the_hand_fit (test_solvers.TestSolvers.test_exact_solver_matches_the_hand_fit) ... ok
+test_lstsq_keeps_digits_that_the_normal_equations_lose (test_solvers.TestSolvers.test_lstsq_keeps_digits_that_the_normal_equations_lose) ... ok
+test_ridge_zero_is_least_squares (test_solvers.TestSolvers.test_ridge_zero_is_least_squares) ... ok
+test_standardising_improves_cosine_neighbours (test_solvers.TestSolvers.test_standardising_improves_cosine_neighbours) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.055s
+Ran 17 tests in 0.238s
 
 OK

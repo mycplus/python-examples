@@ -1,0 +1,17 @@
+GitHub Actions, workflow linear-algebra, commit adba719, run of 2026-12-18 (before solvers.py was added)
+numpy 2.5.5 and scikit-learn 1.9.1 from requirements.txt
+Every job: ruff clean, 13 tests OK, JSON bounds check passed
+
+Coefficient of the first feature from the normal equations when its copy differs by noise 1e-06 and 1e-08,
+and the largest coefficient difference from scikit-learn on the plain design:
+
+job           os              python   noise 1e-06    noise 1e-08       plain difference
+155534577486  ubuntu-24.04    3.12.16  638314.7310    -24256399.1624    2.892e-12
+155534577334  ubuntu-24.04    3.13.18  638314.7310    -24256399.1624    2.892e-12
+155534577297  ubuntu-24.04    3.14.10  638314.7310    -24256399.1624    2.892e-12
+155534577445  windows-latest  3.12.10  637482.3301     48614400.3897    4.601e-13
+155534577446  windows-latest  3.13.17  636726.2646      6949082.5767    2.514e-13
+155534577024  windows-latest  3.14.11  638314.7310    -24256399.1624    2.899e-12
+
+Exact answers from solvers.py: 637812.8685 at 1e-06 and 63781342.4631 at 1e-08.
+Identical on every job: the hand check, the cosine table, the SVD table, the baseline and the noise 0.01 rows.

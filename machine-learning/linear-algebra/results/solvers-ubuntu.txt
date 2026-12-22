@@ -1,0 +1,14 @@
+neighbours raw {'mean_pair_cosine': 0.9945, 'min_pair_cosine': 0.9177, 'nearest_same_label': 0.9121, 'nearest_same_label_count': 519}
+neighbours standardised {'mean_pair_cosine': 0.0193, 'min_pair_cosine': -0.9634, 'nearest_same_label': 0.9508, 'nearest_same_label_count': 541}
+neighbours mean_top10_overlap 1.29
+neighbours majority_rate 0.6274
+neighbours squared_length_share_of_two_features {'features': [23, 3], 'share': 0.9839}
+neighbours centred_cosine_minus_correlation 1.9984014443252818e-15
+solvers 0.01 {'condition': 295.0, 'exact_seed0': 63.233406754733146, 'median_size': 157.09214354633468, 'normal': {'seed0': 63.23340675470932, 'median_relative_error': 5.178253596677316e-12, 'max_relative_error': 9.938974281689124e-12, 'wrong_sign': 0}, 'lstsq': {'seed0': 63.23340675472983, 'median_relative_error': 1.5143443267492236e-14, 'max_relative_error': 5.468908935634046e-14, 'wrong_sign': 0}}
+solvers 0.0001 {'condition': 29500.0, 'exact_seed0': 6377.586228656271, 'median_size': 15660.741967031552, 'normal': {'seed0': 6377.586840105971, 'median_relative_error': 7.231681355369428e-08, 'max_relative_error': 1.1243967135021516e-07, 'wrong_sign': 0}, 'lstsq': {'seed0': 6377.586228661779, 'median_relative_error': 8.926795356201425e-13, 'max_relative_error': 9.414910407488355e-12, 'wrong_sign': 0}}
+solvers 1e-06 {'condition': 2950000.0, 'exact_seed0': 637812.8685096691, 'median_size': 1566025.7242518894, 'normal': {'seed0': 638314.7310470578, 'median_relative_error': 0.0004130977256022948, 'max_relative_error': 0.0009840510444458263, 'wrong_sign': 0}, 'lstsq': {'seed0': 637812.868085559, 'median_relative_error': 1.857005195127847e-10, 'max_relative_error': 1.4050916264596781e-09, 'wrong_sign': 0}}
+solvers 1e-08 {'condition': 295000000.0, 'exact_seed0': 63781342.463056445, 'median_size': 156602523.9706428, 'normal': {'seed0': -24256399.16238762, 'median_relative_error': 1.182491517486873, 'max_relative_error': 1.7622344147608977, 'wrong_sign': 18}, 'lstsq': {'seed0': 63781344.89539271, 'median_relative_error': 1.1628048602113783e-08, 'max_relative_error': 1.619407483554854e-07, 'wrong_sign': 0}}
+bootstrap without the copy {'coefficient': -0.48, 'coefficient_sd': 2.76, 'median_prediction_sd': 7.68, 'rmse': 53.4761}
+bootstrap with the copy {'coefficient': 63.23, 'coefficient_sd': 255.91, 'median_prediction_sd': 8.13, 'rmse': 53.4724, 'copy': -63.78, 'sum': -0.55, 'sum_sd': 2.83}
+bootstrap with the copy, ridge 1 {'coefficient': 1.2, 'coefficient_sd': 5.24, 'median_prediction_sd': 7.59, 'rmse': 53.4852, 'copy': -1.64, 'sum': -0.44, 'sum_sd': 2.76}
+wrote solvers.json
