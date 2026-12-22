@@ -7,8 +7,15 @@ test_stochastic_value_identity (test_mdp.TestGridWorld.test_stochastic_value_ide
 test_transitions_and_rewards (test_mdp.TestGridWorld.test_transitions_and_rewards) ... ok
 test_policy_values (test_mdp.TestHand.test_policy_values) ... ok
 test_q_values_and_improvement (test_mdp.TestHand.test_q_values_and_improvement) ... ok
+test_chances_add_up (test_mdp_studies.TestOutcomes.test_chances_add_up) ... ok
+test_ignoring_slip_costs_reliability (test_mdp_studies.TestOutcomes.test_ignoring_slip_costs_reliability) ... ok
+test_low_discount_does_not_seek_the_traps (test_mdp_studies.TestOutcomes.test_low_discount_does_not_seek_the_traps) ... ok
+test_main_policy (test_mdp_studies.TestOutcomes.test_main_policy) ... ok
+test_reward_design_changes_the_goal (test_mdp_studies.TestOutcomes.test_reward_design_changes_the_goal) ... ok
+test_simulation_matches_the_exact_answer (test_mdp_studies.TestOutcomes.test_simulation_matches_the_exact_answer) ... ok
+test_sweeps_follow_gamma_only_when_the_task_never_ends (test_mdp_studies.TestOutcomes.test_sweeps_follow_gamma_only_when_the_task_never_ends) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.044s
+Ran 16 tests in 0.085s
 
 OK

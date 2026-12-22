@@ -1,0 +1,11 @@
+GitHub Actions, workflow markov-decision-processes, commit 9b18d1f, run of 2026-12-19 (before mdp_studies.py was added)
+numpy 2.5.5. Every job: ruff clean, 9 tests OK, JSON bounds check passed
+Compared: hand check, values, policies, routes, sweep and evaluation counts, tie counts (23 lines, rounding residuals left out)
+
+job           os              python   result
+155858951653  ubuntu-24.04    3.12.16  identical
+155858951704  ubuntu-24.04    3.13.18  identical
+155858951637  ubuntu-24.04    3.14.10  identical
+155858951629  windows-latest  3.12.10  identical
+155858951360  windows-latest  3.13.17  identical
+155858951708  windows-latest  3.14.11  identical

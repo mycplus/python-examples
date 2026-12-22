@@ -1,0 +1,27 @@
+slip 0.0 {'value': 0.2505, 'reaches_goal': 1.0, 'hits_trap': 0.0, 'expected_moves': 8.0, 'policy': ['>v>>v', '>vX>v', '>vX>v', '>>v>v', '>>>>G'], 'route_moves': 8}
+slip 0.1 {'value': 0.1869, 'reaches_goal': 0.9874, 'hits_trap': 0.0126, 'expected_moves': 8.78, 'policy': ['v>>>v', 'vvX>v', 'vvX>v', '>>vvv', '>>>>G'], 'route_moves': 8}
+slip 0.2 {'value': 0.102, 'reaches_goal': 0.9767, 'hits_trap': 0.0233, 'expected_moves': 10.12, 'policy': ['v>>>v', 'v<X>v', 'vvX>v', 'vvv>v', '>>>>G'], 'route_moves': 8}
+slip 0.3 {'value': 0.0138, 'reaches_goal': 1.0, 'hits_trap': 0.0, 'expected_moves': 12.97, 'policy': ['vv^>v', 'v<X>v', 'v<X>v', 'vvv>v', '>>>>G'], 'route_moves': 8}
+ignoring_slip plan_from_policy_iteration {'value': -0.0719, 'reaches_goal': 0.7926, 'hits_trap': 0.2074, 'expected_moves': 8.92}
+ignoring_slip plan_from_value_iteration {'value': -0.0085, 'reaches_goal': 0.8542, 'hits_trap': 0.1458, 'expected_moves': 9.11}
+ignoring_slip plan_with_slip {'value': 0.102, 'reaches_goal': 0.9767, 'hits_trap': 0.0233, 'expected_moves': 10.12}
+gamma 0.5 {'value': -0.077, 'reaches_goal': 1.0, 'hits_trap': 0.0, 'expected_moves': 11.07, 'policy': ['vv^vv', 'v<X>v', 'v<X>v', '>>vvv', '>>>>G'], 'route_moves': 8}
+gamma 0.9 {'value': 0.102, 'reaches_goal': 0.9767, 'hits_trap': 0.0233, 'expected_moves': 10.12, 'policy': ['v>>>v', 'v<X>v', 'vvX>v', 'vvv>v', '>>>>G'], 'route_moves': 8}
+gamma 0.99 {'value': 0.4943, 'reaches_goal': 0.9985, 'hits_trap': 0.0015, 'expected_moves': 10.78, 'policy': ['vv>>v', 'v<X>v', 'v<X>v', 'vvvvv', '>>>>G'], 'route_moves': 8}
+step_cost -2.0 {'value': -7.1714, 'reaches_goal': 0.0008, 'hits_trap': 0.9992, 'expected_moves': 3.75, 'policy': ['>>v<<', '>>X<<', '>>X<v', '>>^>v', '>>>>G'], 'route_moves': 3}
+step_cost -0.5 {'value': -2.339, 'reaches_goal': 0.0704, 'hits_trap': 0.9296, 'expected_moves': 3.97, 'policy': ['>>vvv', '>>Xvv', '>>Xvv', '>>>>v', '>>>>G'], 'route_moves': 3}
+step_cost -0.2 {'value': -0.9091, 'reaches_goal': 0.9487, 'hits_trap': 0.0513, 'expected_moves': 9.63, 'policy': ['v>>>v', 'vvX>v', 'vvX>v', '>>vvv', '>>>>G'], 'route_moves': 8}
+step_cost -0.04 {'value': 0.102, 'reaches_goal': 0.9767, 'hits_trap': 0.0233, 'expected_moves': 10.12, 'policy': ['v>>>v', 'v<X>v', 'vvX>v', 'vvv>v', '>>>>G'], 'route_moves': 8}
+step_cost 0.0 {'value': 0.3664, 'reaches_goal': 0.9985, 'hits_trap': 0.0015, 'expected_moves': 10.78, 'policy': ['vv>>v', 'v<X>v', 'v<X>v', 'vvv>v', '>>>>G'], 'route_moves': 8}
+step_cost 0.1 {'value': 1.0366, 'reaches_goal': 1.0, 'hits_trap': 0.0, 'expected_moves': 10.88, 'policy': ['vv^>v', 'v<X>v', 'v<X>v', 'vvv>v', '>>>>G'], 'route_moves': 8}
+step_cost 0.2 {'value': 2.0, 'reaches_goal': 0.0, 'hits_trap': 0.0, 'expected_moves': None, 'policy': ['^^^^^', '<<X>^', '<<X>^', '<<v>^', '<<<<G'], 'route_moves': 100}
+simulation episodes 1000000
+simulation average_return 0.1021
+simulation standard_error 0.0002
+simulation reaches_goal 0.9769
+simulation average_moves 10.13
+simulation return_middle_90_percent [-0.12, 0.2505]
+sweeps 0.5 {'grid': 33, 'two_state': 41}
+sweeps 0.9 {'grid': 49, 'two_state': 270}
+sweeps 0.99 {'grid': 59, 'two_state': 2821}
+wrote mdp_studies.json
