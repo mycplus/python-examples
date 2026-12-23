@@ -53,6 +53,16 @@ def mean_row(rows: list[dict]) -> dict:
     return {name: round(float(np.mean([r[name] for r in rows])), 4) for name in rows[0]}
 
 
+def houses() -> dict:
+    """Six houses on a road, and a map that swaps the third and the fourth. No two distances from a house are equal."""
+    road = np.array([[0.0], [1.0], [3.0], [7.0], [12.0], [18.0]])
+    drawn = np.array([[0.0], [1.0], [3.1], [2.3], [4.5], [6.0]])
+    return {"nearest_on_road": (nearest(road, 1)[:, 0] + 1).tolist(), "nearest_on_map": (nearest(drawn, 1)[:, 0] + 1).tolist(),
+            "trust": round(float(trustworthiness(road, drawn, n_neighbors=1)), 4),
+            "continuity": round(float(trustworthiness(drawn, road, n_neighbors=1)), 4),
+            "kept": round(float(neighbours_kept(road, drawn, 1).mean()), 4)}
+
+
 def compare_methods(X: np.ndarray, y: np.ndarray, maps: dict, draws: int = 5) -> dict:
     out = {name: scores(X, Z, y) for name, Z in maps.items()}
     rng = np.random.default_rng(0)
@@ -141,7 +151,7 @@ def main() -> None:
     RESULTS.mkdir(exist_ok=True)
     X, y = load_digits(return_X_y=True)
     maps = {"PCA": PCA(2, svd_solver="full").fit_transform(X), "Isomap": Isomap(n_neighbors=10).fit_transform(X), "t-SNE": tsne(X)}
-    out = {"methods": compare_methods(X, y, maps), "moved_islands": moved_islands(X, y, maps["t-SNE"]), "seeds": seeds(X, y),
+    out = {"houses": houses(), "methods": compare_methods(X, y, maps), "moved_islands": moved_islands(X, y, maps["t-SNE"]), "seeds": seeds(X, y),
            "perplexity": perplexities(X, y), "pure_noise": pure_noise(), "pca_dimensions": by_dimensions(X, y),
            "k": by_k(X, {"PCA": maps["PCA"], "t-SNE": maps["t-SNE"], "random scatter": np.random.default_rng(0).normal(size=(len(X), 2))}),
            "rows": by_rows(X), "tsne_by_digit": by_digit(X, y, maps["t-SNE"])}

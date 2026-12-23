@@ -11,6 +11,7 @@ test_identity_embedding (test_dimensionality.TestTrust.test_identity_embedding) 
 test_random_scatter_floor (test_dimensionality.TestTrust.test_random_scatter_floor) ... ok
 test_small_random_cross_check (test_dimensionality.TestTrust.test_small_random_cross_check) ... ok
 test_distance_agreement (test_judge_a_map.TestScores.test_distance_agreement) ... ok
+test_houses_by_hand (test_judge_a_map.TestScores.test_houses_by_hand) ... ok
 test_neighbours_kept_on_a_line (test_judge_a_map.TestScores.test_neighbours_kept_on_a_line) ... ok
 test_pca_scores_high_and_keeps_few (test_judge_a_map.TestScores.test_pca_scores_high_and_keeps_few) ... ok
 test_random_scatter_keeps_what_chance_predicts (test_judge_a_map.TestScores.test_random_scatter_keeps_what_chance_predicts) ... ok
@@ -20,6 +21,6 @@ test_pca_start_hardly_uses_the_seed (test_judge_a_map.TestTsne.test_pca_start_ha
 test_random_start_uses_the_seed (test_judge_a_map.TestTsne.test_random_start_uses_the_seed) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 58.502s
+Ran 21 tests in 60.292s
 
 OK

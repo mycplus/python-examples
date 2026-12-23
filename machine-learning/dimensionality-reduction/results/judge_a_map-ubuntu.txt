@@ -1,3 +1,9 @@
+== houses
+  nearest_on_road: [2, 1, 2, 3, 4, 5]
+  nearest_on_map: [2, 1, 4, 3, 3, 5]
+  trust: 0.8333
+  continuity: 0.8333
+  kept: 0.6667
 == methods
   PCA: {'trust': 0.83, 'continuity': 0.9505, 'kept': 0.1178, 'distances': 0.5824, 'label_accuracy': 0.6032}
   Isomap: {'trust': 0.8378, 'continuity': 0.9694, 'kept': 0.1814, 'distances': 0.504, 'label_accuracy': 0.7023}

@@ -23,6 +23,12 @@ class TestScores(unittest.TestCase):
         np.testing.assert_array_equal(judge.neighbours_kept(X, X, 1), np.ones(6))
         self.assertAlmostEqual(judge.neighbours_kept(X, Z, 1).mean(), 0.5)
 
+    def test_houses_by_hand(self) -> None:
+        h = judge.houses()
+        self.assertEqual(h["nearest_on_road"], [2, 1, 2, 3, 4, 5])
+        self.assertEqual(h["nearest_on_map"], [2, 1, 4, 3, 3, 5])
+        self.assertEqual((h["trust"], h["continuity"], h["kept"]), (0.8333, 0.8333, 0.6667))   # 1 - 2 * 4 / 48, and 4 of 6
+
     def test_distance_agreement(self) -> None:
         X = np.random.default_rng(0).normal(size=(50, 3))
         self.assertAlmostEqual(judge.distance_agreement(X, 5 * X + 2), 1.0)

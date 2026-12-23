@@ -1,4 +1,25 @@
 {
+ "houses": {
+  "nearest_on_road": [
+   2,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "nearest_on_map": [
+   2,
+   1,
+   4,
+   3,
+   3,
+   5
+  ],
+  "trust": 0.8333,
+  "continuity": 0.8333,
+  "kept": 0.6667
+ },
  "methods": {
   "PCA": {
    "trust": 0.83,
