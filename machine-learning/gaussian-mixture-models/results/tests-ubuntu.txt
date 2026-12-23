@@ -1,0 +1,15 @@
+test_bic_identity_and_scatter (test_gmm.TestBenchmark.test_bic_identity_and_scatter) ... ok
+test_components (test_gmm.TestBenchmark.test_components) ... ok
+test_perfect_assignments (test_gmm.TestBenchmark.test_perfect_assignments) ... ok
+test_protocol_and_sup03_bic (test_gmm.TestBenchmark.test_protocol_and_sup03_bic) ... ok
+test_seeds (test_gmm.TestBenchmark.test_seeds) ... ok
+test_variable_assignments (test_gmm.TestBenchmark.test_variable_assignments) ... ok
+test_variable_bic (test_gmm.TestBenchmark.test_variable_bic) ... ok
+test_variable_fit (test_gmm.TestComputation.test_variable_fit) ... ok
+test_densities (test_gmm.TestHand.test_densities) ... ok
+test_em_step (test_gmm.TestHand.test_em_step) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.077s
+
+OK

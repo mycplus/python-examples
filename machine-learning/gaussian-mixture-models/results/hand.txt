@@ -1,0 +1,83 @@
+{
+  "points": [
+    0.0,
+    1.0,
+    2.0,
+    5.0
+  ],
+  "initial": {
+    "weights": [
+      0.6,
+      0.4
+    ],
+    "means": [
+      0.5,
+      4.5
+    ],
+    "variances": [
+      1.0,
+      1.0
+    ]
+  },
+  "weighted_densities": [
+    [
+      0.211239,
+      6e-06
+    ],
+    [
+      0.211239,
+      0.000349
+    ],
+    [
+      0.077711,
+      0.007011
+    ],
+    [
+      1e-05,
+      0.140826
+    ]
+  ],
+  "responsibilities": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.9984,
+      0.0016
+    ],
+    [
+      0.9172,
+      0.0828
+    ],
+    [
+      0.0001,
+      0.9999
+    ]
+  ],
+  "nk": [
+    2.9156,
+    1.0844
+  ],
+  "updated": {
+    "weights": [
+      0.7289,
+      0.2711
+    ],
+    "means": [
+      0.9717,
+      4.7648
+    ],
+    "variances": [
+      0.6571,
+      0.6566
+    ]
+  },
+  "loglik_before": -7.5364,
+  "loglik_after": -6.6527,
+  "loglik_gain": 0.8836,
+  "formulas": {
+    "E": "r_ik = pi_k N(x_i | mu_k, var_k) / sum_l pi_l N(x_i | mu_l, var_l)",
+    "M": "pi_k = sum_i r_ik / n; mu_k = sum_i r_ik x_i / sum_i r_ik; var_k = sum_i r_ik (x_i - mu_k)^2 / sum_i r_ik"
+  }
+}

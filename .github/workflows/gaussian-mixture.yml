@@ -1,0 +1,147 @@
+name: gaussian-mixture
+
+on:
+  push:
+    paths: ['machine-learning/gaussian-mixture-models/**', '.github/workflows/gaussian-mixture.yml']
+  pull_request:
+    paths: ['machine-learning/gaussian-mixture-models/**', '.github/workflows/gaussian-mixture.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/gaussian-mixture-models
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/gaussian-mixture-models/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: |
+          set +e
+          python -m unittest discover -s tests -v > tests-output.log 2>&1
+          status=$?
+          cat tests-output.log
+          if [ $status -ne 0 ]; then
+            grep -E "^(FAIL|ERROR|AssertionError|Traceback|  File|    assert)" tests-output.log | tail -n 24 | while IFS= read -r line; do echo "::error title=unit-test::$line"; done
+          fi
+          exit $status
+      - name: Hand EM, BIC, soft/hard assignments, components and seeds are within bounds
+        run: |
+          set +e
+          python hand_check.py
+          python experiments.py
+          python - <<'PY' > bounds.log 2>&1
+          import json
+
+
+          def close(name, value, expected, tol):
+              assert abs(value - expected) <= tol, f"{name}: {value} vs {expected} (tol {tol})"
+
+
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          data = json.load(open("results/gmm.json", encoding="utf-8"))
+          assert hand["points"] == [0.0, 1.0, 2.0, 5.0]
+          assert hand["initial"] == {"weights": [0.6, 0.4], "means": [0.5, 4.5], "variances": [1.0, 1.0]}
+          assert hand["responsibilities"] == [[1.0, 0.0], [0.9984, 0.0016], [0.9172, 0.0828], [0.0001, 0.9999]]
+          assert hand["nk"] == [2.9156, 1.0844]
+          assert hand["updated"] == {"weights": [0.7289, 0.2711], "means": [0.9717, 4.7648], "variances": [0.6571, 0.6566]}
+          assert (hand["loglik_before"], hand["loglik_after"], hand["loglik_gain"]) == (-7.5364, -6.6527, 0.8836)
+
+          s = data["settings"]
+          assert (s["n"], s["d"], s["k_true"], s["covariance"], s["seed"], s["n_init"], s["kmeans_n_init"]) == (300, 2, 3, "full", 0, 5, 10)
+          assert (s["k_range"], s["uncertain_threshold"]) == ([1, 2, 3, 4, 5, 6], 0.9)
+          expected_bic = {
+              "sup03": [(1, 2548.6, 0.0), (2, 2406.6, 0.5698), (3, 2185.8, 1.0), (4, 2209.4, 0.8699), (5, 2239.3, 0.8363), (6, 2268.4, 0.6861)],
+              "variable": [(1, 2132.8, 0.0), (2, 1993.7, 0.5508), (3, 1895.8, 0.876), (4, 1926.8, 0.7734), (5, 1948.6, 0.6368), (6, 1980.6, 0.6632)],
+          }
+          for name in ("sup03", "variable"):
+              ds = data["datasets"][name]
+              assert ds["counts"] == [100, 100, 100]
+              assert [(r["k"], r["params"]) for r in ds["bic_table"]] == [(1, 5), (2, 11), (3, 17), (4, 23), (5, 29), (6, 35)]
+              for row, (k, bic, ari) in zip(ds["bic_table"], expected_bic[name]):
+                  assert row["k"] == k
+                  close(f"{name} k={k} BIC", row["bic"], bic, 1.0)
+                  close(f"{name} k={k} ARI", row["ari"], ari, 0.003)
+                  close(f"{name} k={k} BIC identity", row["bic_from_score"], bic, 0.2)
+              assert (ds["best_k"], ds["n_params_best"]) == (3, 17)
+              close(f"{name} best BIC", ds["bic_best"], 2185.8 if name == "sup03" else 1895.8, 1.0)
+              close(f"{name} GMM ARI", ds["gmm_ari"], 1.0 if name == "sup03" else 0.876, 0.003)
+              close(f"{name} k-means ARI", ds["kmeans_ari"], 1.0 if name == "sup03" else 0.8148, 0.01)
+
+          sup = data["datasets"]["sup03"]["assignment"]
+          assert (sup["hard_sizes"], sup["kmeans_sizes"], sup["soft_expected_sizes"]) == ([100, 100, 100], [100, 100, 100], [100.0, 100.0, 100.0])
+          assert sup["disagree_count"] == 0 and sup["hard_kmeans_agreement"] == 300 and sup["uncertain_090"] == 0
+          close("sup03 mean max prob", sup["mean_max_prob"], 1.0, 0.001)
+          close("sup03 min max prob", sup["min_max_prob"], 0.9997, 0.001)
+          for got, want in zip(data["datasets"]["sup03"]["weights"], [0.3333, 0.3333, 0.3333]):
+              close("sup03 weight", got, want, 0.002)
+
+          var = data["datasets"]["variable"]
+          a = var["assignment"]
+          for got, want in zip(a["hard_sizes"], [104, 107, 89]):
+              close("variable hard size", got, want, 3)
+          for got, want in zip(a["kmeans_sizes"], [109, 111, 80]):
+              close("variable kmeans size", got, want, 3)
+          for got, want in zip(a["soft_expected_sizes"], [102.89, 103.91, 93.2]):
+              close("variable soft size", got, want, 1.0)
+          close("agreement", a["hard_kmeans_agreement"], 291, 4)
+          close("disagree count", a["disagree_count"], 9, 3)
+          close("uncertain", a["uncertain_090"], 24, 2)
+          close("uncertain 095", a["uncertain_095"], 36, 3)
+          close("mean max prob", a["mean_max_prob"], 0.9731, 0.003)
+          close("min max prob", a["min_max_prob"], 0.5076, 0.003)
+          for got, want in zip(a["worst_responsibilities"], [0.0, 0.4924, 0.5076]):
+              close("worst responsibility", got, want, 0.01)
+          for got, want in zip(var["weights"], [0.3439, 0.348, 0.3081]):
+              close("variable weight", got, want, 0.005)
+          for got, want in zip(var["means"][0], [2.927, -0.055]):
+              close("variable mean 0", got, want, 0.05)
+          for got, want in zip(var["means"][1], [-2.974, 0.068]):
+              close("variable mean 1", got, want, 0.05)
+          for got, want in zip(var["means"][2], [-0.155, -0.141]):
+              close("variable mean 2", got, want, 0.05)
+          covs = var["covariance_rows"]
+          for got, want in zip(covs[2]["eigenvalues"], [0.9427, 1.3098]):
+              close("component 2 eigenvalue", got, want, 0.02)
+          for got, want in zip(covs[2]["covariance"][0], [0.9728, -0.1007]):
+              close("component 2 covariance row 0", got, want, 0.02)
+          for got, want in zip(covs[2]["covariance"][1], [-0.1007, 1.2797]):
+              close("component 2 covariance row 1", got, want, 0.02)
+          close("component 0 eigenvalue max", covs[0]["eigenvalues"][1], 0.2956, 0.02)
+
+          for name in ("sup03", "variable"):
+              sds = data["seeds"][name]
+              assert sds["best_k_values"] == [3] * 10
+              assert len(sds["rows"]) == 10
+              close(f"{name} seed GMM ARI mean", sds["summary"]["gmm_ari"]["mean"], 1.0 if name == "sup03" else 0.876, 0.003)
+              close(f"{name} seed GMM ARI std", sds["summary"]["gmm_ari"]["std"], 0.0, 0.003)
+              close(f"{name} seed kmeans mean", sds["summary"]["kmeans_ari"]["mean"], 1.0 if name == "sup03" else 0.8207, 0.005)
+              close(f"{name} seed kmeans std", sds["summary"]["kmeans_ari"]["std"], 0.0 if name == "sup03" else 0.0039, 0.003)
+              close(f"{name} seed uncertain", sds["summary"]["uncertain"]["mean"], 0.0 if name == "sup03" else 24.0, 1.0)
+          assert len(data["scatter"]["variable"]["x"]) == 300 and len(data["scatter"]["variable"]["proba"]) == 300
+          assert 20 <= len(data["scatter"]["variable"]["uncertain"]) <= 28
+          assert data["scatter"]["variable"]["uncertain"] == [i for i, row in enumerate(data["scatter"]["variable"]["proba"]) if max(row) < 0.9]
+          print("gmm json ok", data["datasets"]["variable"]["gmm_ari"], data["datasets"]["variable"]["assignment"]["uncertain_090"], data["seeds"]["variable"]["best_k_values"][0])
+          PY
+          status=$?
+          cat bounds.log
+          if [ $status -ne 0 ]; then
+            grep -E "AssertionError|Error|Traceback|File" bounds.log | tail -n 24 | while IFS= read -r line; do echo "::error title=bounds::$line"; done
+          fi
+          exit $status
