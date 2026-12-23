@@ -1,0 +1,12 @@
+Seconds, best of 3, moons with noise 0.05; DBSCAN eps 0.1 and min_samples 8
+  2000 k-means  0.01
+  2000 DBSCAN   0.01
+  2000 HDBSCAN  0.02
+  2000 OPTICS   1.32
+ 10000 k-means  0.01
+ 10000 DBSCAN   0.09
+ 10000 HDBSCAN  0.46
+ 10000 OPTICS   9.69
+ 40000 k-means  0.04
+ 40000 DBSCAN   0.81
+ 40000 HDBSCAN  7.83

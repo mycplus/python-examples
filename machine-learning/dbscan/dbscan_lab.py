@@ -55,7 +55,11 @@ def dbscan(X: np.ndarray, eps: float, min_samples: int) -> dict:
 
 
 def k_distance(X: np.ndarray, k: int) -> dict:
-    """Sorted distance to the k-th nearest other point; eps is the point farthest from the chord."""
+    """Sorted k-th neighbour distance, counting each point as its own first neighbour, as DBSCAN's min_samples does.
+
+    With k equal to min_samples, the value for a point is the smallest eps that makes it a core point.
+    The returned eps is the value farthest from the straight line between the ends of the sorted curve.
+    """
     distances, _ = NearestNeighbors(n_neighbors=k).fit(X).kneighbors(X)
     sorted_distances = np.sort(distances[:, -1])
     x = np.linspace(0.0, 1.0, len(sorted_distances))

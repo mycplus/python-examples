@@ -8,8 +8,19 @@ test_seed0_moons (test_dbscan.TestDatasets.test_seed0_moons) ... ok
 test_ten_seed_summary (test_dbscan.TestDatasets.test_ten_seed_summary) ... ok
 test_labels_and_counts (test_dbscan.TestHand.test_labels_and_counts) ... ok
 test_matches_sklearn (test_dbscan.TestHand.test_matches_sklearn) ... ok
+test_a_little_above_the_knee_is_safer (test_dbscan_in_use.TestInUse.test_a_little_above_the_knee_is_safer) ... ok
+test_extra_columns_hurt (test_dbscan_in_use.TestInUse.test_extra_columns_hurt) ... ok
+test_hdbscan_finds_groups_in_even_noise (test_dbscan_in_use.TestInUse.test_hdbscan_finds_groups_in_even_noise) ... ok
+test_k_distance_counts_the_point_itself (test_dbscan_in_use.TestInUse.test_k_distance_counts_the_point_itself) ... ok
+test_k_distance_is_the_core_threshold (test_dbscan_in_use.TestInUse.test_k_distance_is_the_core_threshold) ... ok
+test_new_points (test_dbscan_in_use.TestInUse.test_new_points) ... ok
+test_one_eps_cannot_place_three_uneven_groups (test_dbscan_in_use.TestInUse.test_one_eps_cannot_place_three_uneven_groups) ... ok
+test_placed_correctly (test_dbscan_in_use.TestInUse.test_placed_correctly) ... ok
+test_quick_start_knee_matches_the_lab (test_dbscan_in_use.TestInUse.test_quick_start_knee_matches_the_lab) ... ok
+test_row_order_moves_only_border_points (test_dbscan_in_use.TestInUse.test_row_order_moves_only_border_points) ... ok
+test_stray_points (test_dbscan_in_use.TestInUse.test_stray_points) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.601s
+Ran 21 tests in 3.919s
 
 OK

@@ -1,0 +1,8 @@
+eps 0.129  clusters 3  noise 1
+eps 0.142  clusters 2  noise 0
+eps 0.161  clusters 2  noise 0
+eps 0.193  clusters 2  noise 0
+eps 0.257  clusters 2  noise 0
+eps 0.386  clusters 2  noise 0
+HDBSCAN  clusters 2  noise 0
+[ 0  1 -1]
