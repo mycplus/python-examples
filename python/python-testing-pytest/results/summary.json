@@ -1,0 +1,52 @@
+{
+  "suffix": "windows",
+  "tests_collected": 54,
+  "test_functions": 24,
+  "cases_by_file": {
+    "tests/test_csv.py": 11,
+    "tests/test_fixtures.py": 8,
+    "tests/test_grades.py": 34,
+    "tests/test_session_other.py": 1
+  },
+  "functions_by_file": {
+    "test_csv.py": 7,
+    "test_fixtures.py": 8,
+    "test_grades.py": 8,
+    "test_session_other.py": 1
+  },
+  "baseline_passed": 53,
+  "baseline_deselected": 1,
+  "full_passed": 54,
+  "fixture_setups": {
+    "fresh_scores": 4,
+    "module_rows": 1,
+    "session_settings": 1,
+    "tmp_path": 0
+  },
+  "fixture_usage": {
+    "fresh_scores": 4,
+    "module_rows": 3,
+    "session_settings": 2,
+    "tmp_path": 11
+  },
+  "fixture_setups_total": 6,
+  "fixture_requests_total": 9,
+  "before": {
+    "covered_lines": 61,
+    "statements": 62,
+    "covered_branches": 23,
+    "branches": 24,
+    "line_percent": 98.39,
+    "branch_percent": 95.83,
+    "combined_percent": 97.67
+  },
+  "after": {
+    "covered_lines": 62,
+    "statements": 62,
+    "covered_branches": 24,
+    "branches": 24,
+    "line_percent": 100.0,
+    "branch_percent": 100.0,
+    "combined_percent": 100.0
+  }
+}

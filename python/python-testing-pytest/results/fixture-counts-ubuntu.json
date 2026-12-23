@@ -1,0 +1,16 @@
+{
+  "exitstatus": 0,
+  "tests_collected": 54,
+  "setups": {
+    "fresh_scores": 4,
+    "module_rows": 1,
+    "session_settings": 1,
+    "tmp_path": 0
+  },
+  "usage": {
+    "fresh_scores": 4,
+    "module_rows": 3,
+    "session_settings": 2,
+    "tmp_path": 11
+  }
+}

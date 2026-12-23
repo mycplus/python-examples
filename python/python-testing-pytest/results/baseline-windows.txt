@@ -1,0 +1,11 @@
+.....................................................                    [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.6-final-0 _______________
+
+Name           Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------
+gradebook.py      62      1     24      1    98%   71
+----------------------------------------------------------
+TOTAL             62      1     24      1    98%
+Coverage JSON written to file results/coverage-before.json
+53 passed, 1 deselected in 0.14s
