@@ -1,0 +1,12 @@
+GitHub Actions, workflow dimensionality-reduction, commit 97ca6f2, run of 2026-12-19 (before judge_a_map.py was added)
+numpy 2.5.5, scikit-learn 1.9.1. Every job: ruff clean, 12 tests OK, bounds check passed
+
+job           os              python   hand check, PCA and baselines  t-SNE seed 0     Isomap
+155840865873  ubuntu-24.04    3.12.16  identical (24 lines)           0.9926, 0.9875   0.8378, 0.9693
+155840865802  ubuntu-24.04    3.13.18  identical                      0.9926, 0.9875   0.8378, 0.9693
+155840865782  ubuntu-24.04    3.14.10  identical                      0.9926, 0.9875   0.8378, 0.9693
+155840865888  windows-latest  3.12.10  identical                      0.9926, 0.9875   0.8378, 0.9693
+155840865631  windows-latest  3.13.17  identical                      0.9926, 0.9875   0.8378, 0.9693
+155840865862  windows-latest  3.14.11  identical                      0.9926, 0.9875   0.8378, 0.9693
+
+The first capture on the author's machine gave Isomap 0.8369, 0.9692.

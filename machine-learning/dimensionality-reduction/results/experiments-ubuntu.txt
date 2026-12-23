@@ -19,14 +19,14 @@ pca {'dims': 40, 'evr': 0.9882, 'mse': 0.2215, 'trust': 1.0, 'continuity': 1.0}
 tsne {'seed': 0, 'trust': 0.9926, 'continuity': 0.9875}
 tsne {'seed': 1, 'trust': 0.9926, 'continuity': 0.9875}
 tsne {'seed': 2, 'trust': 0.9926, 'continuity': 0.9875}
-isomap {'method': 'Isomap 2D', 'trust': 0.8369, 'continuity': 0.9692}
+isomap {'method': 'Isomap 2D', 'trust': 0.8378, 'continuity': 0.9693}
 baseline {'method': 'Random projection 2D', 'trust': 0.655, 'continuity': 0.8484, 'seeds': 20}
 baseline {'method': 'Random scatter 2D', 'trust': 0.5008, 'continuity': 0.5018, 'seeds': 20}
-k row {'k': 1, 'pca_trust': 0.8333, 'pca_continuity': 0.9672, 'tsne_trust': 0.9979, 'tsne_continuity': 0.997}
-k row {'k': 2, 'pca_trust': 0.8296, 'pca_continuity': 0.9639, 'tsne_trust': 0.9971, 'tsne_continuity': 0.9958}
+k row {'k': 1, 'pca_trust': 0.8333, 'pca_continuity': 0.9672, 'tsne_trust': 0.9978, 'tsne_continuity': 0.997}
+k row {'k': 2, 'pca_trust': 0.8296, 'pca_continuity': 0.9639, 'tsne_trust': 0.9969, 'tsne_continuity': 0.9958}
 k row {'k': 5, 'pca_trust': 0.8304, 'pca_continuity': 0.9569, 'tsne_trust': 0.995, 'tsne_continuity': 0.992}
 k row {'k': 10, 'pca_trust': 0.83, 'pca_continuity': 0.9505, 'tsne_trust': 0.9926, 'tsne_continuity': 0.9875}
 k row {'k': 25, 'pca_trust': 0.8299, 'pca_continuity': 0.9391, 'tsne_trust': 0.987, 'tsne_continuity': 0.9785}
-k row {'k': 50, 'pca_trust': 0.833, 'pca_continuity': 0.9288, 'tsne_trust': 0.979, 'tsne_continuity': 0.9664}
-k row {'k': 100, 'pca_trust': 0.8354, 'pca_continuity': 0.9172, 'tsne_trust': 0.9634, 'tsne_continuity': 0.9439}
+k row {'k': 50, 'pca_trust': 0.833, 'pca_continuity': 0.9288, 'tsne_trust': 0.9791, 'tsne_continuity': 0.9664}
+k row {'k': 100, 'pca_trust': 0.8354, 'pca_continuity': 0.9172, 'tsne_trust': 0.9632, 'tsne_continuity': 0.9438}
 wrote dimensionality.json

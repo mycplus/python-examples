@@ -1,0 +1,41 @@
+== methods
+  PCA: {'trust': 0.83, 'continuity': 0.9505, 'kept': 0.1178, 'distances': 0.5824, 'label_accuracy': 0.6032}
+  Isomap: {'trust': 0.8378, 'continuity': 0.9694, 'kept': 0.1814, 'distances': 0.504, 'label_accuracy': 0.7023}
+  t-SNE: {'trust': 0.9926, 'continuity': 0.9875, 'kept': 0.5848, 'distances': 0.5041, 'label_accuracy': 0.9761}
+  random projection: {'trust': 0.6449, 'continuity': 0.8476, 'kept': 0.0492, 'distances': 0.2604, 'label_accuracy': 0.2736}
+  random scatter: {'trust': 0.5007, 'continuity': 0.501, 'kept': 0.0055, 'distances': 0.0009, 'label_accuracy': 0.1009}
+  all 64 pixels: {'label_accuracy': 0.9627}
+== moved_islands
+  islands: 9
+  original: {'trust': 0.9926, 'continuity': 0.9875, 'kept': 0.5848, 'distances': 0.5041, 'label_accuracy': 0.9761}
+  moved: {'trust': 0.9926, 'continuity': 0.9819, 'kept': 0.5843, 'distances': 0.2402, 'label_accuracy': 0.9789}
+== seeds
+  pca_start_seeds_identical: True
+  random_start: {'trust': [0.9921, 0.9932], 'continuity': [0.9867, 0.9872], 'kept': [0.5845, 0.5887], 'distances': [0.4201, 0.4508], 'label_accuracy': [0.97, 0.9766]}
+== perplexity
+  5: {'trust': 0.9913, 'continuity': 0.9832, 'kept': 0.5441, 'distances': 0.525, 'label_accuracy': 0.9761}
+  30: {'trust': 0.9926, 'continuity': 0.9875, 'kept': 0.5848, 'distances': 0.5041, 'label_accuracy': 0.9761}
+  100: {'trust': 0.9905, 'continuity': 0.9855, 'kept': 0.5411, 'distances': 0.4975, 'label_accuracy': 0.9644}
+  500: {'trust': 0.9809, 'continuity': 0.9825, 'kept': 0.4176, 'distances': 0.5828, 'label_accuracy': 0.9521}
+== pure_noise
+  PCA: {'trust': 0.5776, 'continuity': 0.6686, 'kept': 0.0124, 'distances': 0.2066}
+  t-SNE: {'trust': 0.7238, 'continuity': 0.7171, 'kept': 0.1752, 'distances': 0.202}
+  random scatter: {'trust': 0.4996, 'continuity': 0.5001, 'kept': 0.006, 'distances': 0.0176}
+== pca_dimensions
+  2: {'variance': 0.2851, 'trust': 0.83, 'continuity': 0.9505, 'kept': 0.1178, 'distances': 0.5824, 'label_accuracy': 0.6032}
+  3: {'variance': 0.403, 'trust': 0.9143, 'continuity': 0.9774, 'kept': 0.2406, 'distances': 0.7474, 'label_accuracy': 0.7273}
+  5: {'variance': 0.545, 'trust': 0.9743, 'continuity': 0.9914, 'kept': 0.4289, 'distances': 0.8665, 'label_accuracy': 0.8881}
+  10: {'variance': 0.7382, 'trust': 0.9966, 'continuity': 0.9982, 'kept': 0.6663, 'distances': 0.9463, 'label_accuracy': 0.9371}
+  20: {'variance': 0.8943, 'trust': 0.9995, 'continuity': 0.9996, 'kept': 0.8373, 'distances': 0.9901, 'label_accuracy': 0.9594}
+== k
+  PCA: {'1': {'trust': 0.8333, 'kept': 0.0245}, '5': {'trust': 0.8304, 'kept': 0.0784}, '10': {'trust': 0.83, 'kept': 0.1178}, '25': {'trust': 0.8299, 'kept': 0.2036}, '50': {'trust': 0.833, 'kept': 0.2942}, '100': {'trust': 0.8354, 'kept': 0.399}, '200': {'trust': 0.8332, 'kept': 0.492}}
+  t-SNE: {'1': {'trust': 0.9978, 'kept': 0.5381}, '5': {'trust': 0.995, 'kept': 0.5882}, '10': {'trust': 0.9926, 'kept': 0.5848}, '25': {'trust': 0.987, 'kept': 0.6134}, '50': {'trust': 0.9791, 'kept': 0.6413}, '100': {'trust': 0.9632, 'kept': 0.6686}, '200': {'trust': 0.9024, 'kept': 0.6337}}
+  random scatter: {'1': {'trust': 0.5063, 'kept': 0.0006}, '5': {'trust': 0.5022, 'kept': 0.0031}, '10': {'trust': 0.4998, 'kept': 0.0058}, '25': {'trust': 0.5047, 'kept': 0.014}, '50': {'trust': 0.5085, 'kept': 0.028}, '100': {'trust': 0.516, 'kept': 0.0555}, '200': {'trust': 0.5288, 'kept': 0.1124}}
+== rows
+  200: {'trust': 0.8184, 'kept': 0.387}
+  500: {'trust': 0.8384, 'kept': 0.2516}
+  1000: {'trust': 0.8277, 'kept': 0.1673}
+  1797: {'trust': 0.83, 'kept': 0.1176}
+== tsne_by_digit
+  by_digit: {'0': 0.4826, '1': 0.6797, '2': 0.6215, '3': 0.5519, '4': 0.647, '5': 0.5813, '6': 0.5724, '7': 0.6268, '8': 0.5115, '9': 0.5694}
+  points_that_keep_fewer_than_3_of_10: 73

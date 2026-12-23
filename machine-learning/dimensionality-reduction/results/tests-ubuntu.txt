@@ -10,8 +10,16 @@ test_tsne (test_dimensionality.TestOtherEmbeddings.test_tsne) ... ok
 test_identity_embedding (test_dimensionality.TestTrust.test_identity_embedding) ... ok
 test_random_scatter_floor (test_dimensionality.TestTrust.test_random_scatter_floor) ... ok
 test_small_random_cross_check (test_dimensionality.TestTrust.test_small_random_cross_check) ... ok
+test_distance_agreement (test_judge_a_map.TestScores.test_distance_agreement) ... ok
+test_neighbours_kept_on_a_line (test_judge_a_map.TestScores.test_neighbours_kept_on_a_line) ... ok
+test_pca_scores_high_and_keeps_few (test_judge_a_map.TestScores.test_pca_scores_high_and_keeps_few) ... ok
+test_random_scatter_keeps_what_chance_predicts (test_judge_a_map.TestScores.test_random_scatter_keeps_what_chance_predicts) ... ok
+test_moving_islands_keeps_trust_and_breaks_distances (test_judge_a_map.TestTsne.test_moving_islands_keeps_trust_and_breaks_distances) ... ok
+test_noise_scores_above_a_half (test_judge_a_map.TestTsne.test_noise_scores_above_a_half) ... ok
+test_pca_start_hardly_uses_the_seed (test_judge_a_map.TestTsne.test_pca_start_hardly_uses_the_seed) ... ok
+test_random_start_uses_the_seed (test_judge_a_map.TestTsne.test_random_start_uses_the_seed) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 44.506s
+Ran 20 tests in 58.502s
 
 OK
