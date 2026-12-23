@@ -1,0 +1,29 @@
+{
+  "smoke": false,
+  "settings": {
+    "repeat": 5,
+    "number": 1,
+    "tasks": 16,
+    "workers": 8,
+    "wait_delay": 0.02,
+    "cpu_inner": 1000000,
+    "cpu_count": 12,
+    "gil_enabled": true,
+    "timer": "timeit default timer, seconds, fastest of repeat runs"
+  },
+  "checksum": {
+    "serial": {
+      "wait": 1240,
+      "cpu": 767996930
+    },
+    "mismatches": 0
+  }
+}
+wait_serial           0.3263s workers=1 checksum=1240
+wait_threads          0.0429s workers=8 checksum=1240
+wait_processes        0.3600s workers=8 checksum=1240
+wait_asyncio          0.0233s workers=1 checksum=1240
+cpu_serial            1.0613s workers=1 checksum=767996930
+cpu_threads           1.0824s workers=8 checksum=767996930
+cpu_processes         0.5178s workers=8 checksum=767996930
+cpu_asyncio           1.0817s workers=1 checksum=767996930

@@ -1,0 +1,91 @@
+{
+  "checksum": {
+    "wait": 1240,
+    "cpu": 767996930,
+    "mismatches": 0
+  },
+  "worker_counts": {
+    "wait": {
+      "windows": {
+        "serial": 1,
+        "threads": 8,
+        "processes": 8,
+        "asyncio": 1
+      },
+      "ubuntu": {
+        "serial": 1,
+        "threads": 8,
+        "processes": 8,
+        "asyncio": 1
+      }
+    },
+    "cpu": {
+      "windows": {
+        "serial": 1,
+        "threads": 8,
+        "processes": 8,
+        "asyncio": 1
+      },
+      "ubuntu": {
+        "serial": 1,
+        "threads": 8,
+        "processes": 8,
+        "asyncio": 1
+      }
+    }
+  },
+  "speedup": {
+    "wait": {
+      "serial": {
+        "windows": 1.0,
+        "ubuntu": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "threads": {
+        "windows": 7.61,
+        "ubuntu": 7.63,
+        "min": 7.61,
+        "max": 7.63
+      },
+      "processes": {
+        "windows": 0.91,
+        "ubuntu": 6.09,
+        "min": 0.91,
+        "max": 6.09
+      },
+      "asyncio": {
+        "windows": 14.01,
+        "ubuntu": 15.63,
+        "min": 14.01,
+        "max": 15.63
+      }
+    },
+    "cpu": {
+      "serial": {
+        "windows": 1.0,
+        "ubuntu": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "threads": {
+        "windows": 0.98,
+        "ubuntu": 0.98,
+        "min": 0.98,
+        "max": 0.98
+      },
+      "processes": {
+        "windows": 2.05,
+        "ubuntu": 4.22,
+        "min": 2.05,
+        "max": 4.22
+      },
+      "asyncio": {
+        "windows": 0.98,
+        "ubuntu": 0.99,
+        "min": 0.98,
+        "max": 0.99
+      }
+    }
+  }
+}

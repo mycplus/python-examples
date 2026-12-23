@@ -1,0 +1,10 @@
+tests/test_concurrency.py::test_wait_modes_match_serial_and_use_two_workers
+tests/test_concurrency.py::test_cpu_modes_match_serial_and_use_two_workers
+tests/test_concurrency.py::test_serial_uses_one_worker
+tests/test_concurrency.py::test_asyncio_uses_one_worker
+tests/test_concurrency.py::test_unknown_mode_rejected
+tests/test_concurrency.py::test_unknown_workload_rejected
+tests/test_concurrency.py::test_benchmark_records_all_modes_and_matching_checksums
+tests/test_concurrency.py::test_hand_values_for_small_tasks
+
+8 tests collected in 0.03s

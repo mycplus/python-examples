@@ -1,0 +1,19 @@
+{
+  "wait": {
+    "tasks": 16,
+    "formula": "sum of index * index for index 0 to 15",
+    "checksum": 1240
+  },
+  "small_wait": {
+    "tasks": 4,
+    "delay": 0.0,
+    "checksum": 14
+  },
+  "small_cpu": {
+    "tasks": 2,
+    "inner": 5,
+    "checksum": 30
+  },
+  "tasks": 16,
+  "workers": 8
+}

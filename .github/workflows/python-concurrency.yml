@@ -1,0 +1,64 @@
+name: python-concurrency
+
+on:
+  push:
+    paths: ['python/python-concurrency/**', '.github/workflows/python-concurrency.yml']
+  pull_request:
+    paths: ['python/python-concurrency/**', '.github/workflows/python-concurrency.yml']
+
+defaults:
+  run:
+    working-directory: python/python-concurrency
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: python/python-concurrency/requirements-dev.txt
+      - name: Install test dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Collect tests
+        run: python -m pytest --collect-only -q > results/collect.txt
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Smoke benchmark returns matching checksums for all four runners
+        run: python concurrency_lab.py --smoke --out results/smoke.json
+      - name: Smoke checks, case count and environment are within bounds
+        run: |
+          python - <<'PY'
+          import json
+          import re
+
+          smoke = json.load(open("results/smoke.json", encoding="utf-8"))
+          collect = open("results/collect.txt", encoding="utf-8").read()
+          collected = int(re.search(r"(\d+) tests collected", collect).group(1))
+          assert collected == 8, collected
+          assert smoke["smoke"] is True
+          assert smoke["settings"]["tasks"] == 4 and smoke["settings"]["workers"] == 2
+          assert smoke["settings"]["repeat"] == 1 and smoke["settings"]["wait_delay"] == 0.001 and smoke["settings"]["cpu_inner"] == 1000
+          assert smoke["checksum"] == {"serial": {"wait": 14, "cpu": 190105}, "mismatches": 0}
+          assert set(smoke["results"]) == {f"{w}_{m}" for w in ("wait", "cpu") for m in ("serial", "threads", "processes", "asyncio")}
+          assert smoke["results"]["wait_serial"]["checksum"] == 14
+          assert smoke["results"]["cpu_serial"]["checksum"] == 190105
+          for workload in ("wait", "cpu"):
+              for mode in ("threads", "processes", "asyncio"):
+                  row = smoke["results"][f"{workload}_{mode}"]
+                  assert row["checksum"] == smoke["results"][f"{workload}_serial"]["checksum"], (workload, mode)
+                  assert 1 <= row["distinct_workers"] <= 2, (workload, mode, row)
+                  assert row["seconds"] >= 0.0
+          print("smoke ok", collected, smoke["checksum"], smoke["settings"]["cpu_count"])
+          PY

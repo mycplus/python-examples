@@ -1,0 +1,129 @@
+{
+  "settings": {
+    "repeat": 5,
+    "number": 1,
+    "tasks": 16,
+    "workers": 8,
+    "wait_delay": 0.02,
+    "cpu_inner": 1000000,
+    "cpu_count": 12,
+    "gil_enabled": null,
+    "timer": "timeit default timer, seconds, fastest of repeat runs"
+  },
+  "modes": [
+    "serial",
+    "threads",
+    "processes",
+    "asyncio"
+  ],
+  "workloads": [
+    "wait",
+    "cpu"
+  ],
+  "checksum": {
+    "serial": {
+      "wait": 1240,
+      "cpu": 767996930
+    },
+    "mismatches": 0
+  },
+  "results": {
+    "wait_serial": {
+      "seconds": 0.3234,
+      "times": [
+        0.3234,
+        0.324402,
+        0.324243,
+        0.324605,
+        0.324696
+      ],
+      "checksum": 1240,
+      "distinct_workers": 1
+    },
+    "wait_threads": {
+      "seconds": 0.042411,
+      "times": [
+        0.043277,
+        0.043974,
+        0.042477,
+        0.042411,
+        0.04303
+      ],
+      "checksum": 1240,
+      "distinct_workers": 8
+    },
+    "wait_processes": {
+      "seconds": 0.053088,
+      "times": [
+        0.054639,
+        0.056236,
+        0.055537,
+        0.053088,
+        0.059376
+      ],
+      "checksum": 1240,
+      "distinct_workers": 8
+    },
+    "wait_asyncio": {
+      "seconds": 0.020688,
+      "times": [
+        0.021369,
+        0.020755,
+        0.020688,
+        0.020907,
+        0.021054
+      ],
+      "checksum": 1240,
+      "distinct_workers": 1
+    },
+    "cpu_serial": {
+      "seconds": 1.0578,
+      "times": [
+        1.077382,
+        1.060593,
+        1.063618,
+        1.059481,
+        1.0578
+      ],
+      "checksum": 767996930,
+      "distinct_workers": 1
+    },
+    "cpu_threads": {
+      "seconds": 1.079799,
+      "times": [
+        1.139834,
+        1.079799,
+        1.083953,
+        1.080074,
+        1.087329
+      ],
+      "checksum": 767996930,
+      "distinct_workers": 8
+    },
+    "cpu_processes": {
+      "seconds": 0.250817,
+      "times": [
+        0.262165,
+        0.256883,
+        0.256921,
+        0.263789,
+        0.250817
+      ],
+      "checksum": 767996930,
+      "distinct_workers": 8
+    },
+    "cpu_asyncio": {
+      "seconds": 1.066878,
+      "times": [
+        1.084695,
+        1.080765,
+        1.10216,
+        1.066878,
+        1.068224
+      ],
+      "checksum": 767996930,
+      "distinct_workers": 1
+    }
+  },
+  "smoke": false
+}

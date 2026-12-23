@@ -1,0 +1,97 @@
+{
+  "settings": {
+    "repeat": 1,
+    "number": 1,
+    "tasks": 4,
+    "workers": 2,
+    "wait_delay": 0.001,
+    "cpu_inner": 1000,
+    "cpu_count": 12,
+    "gil_enabled": true,
+    "timer": "timeit default timer, seconds, fastest of repeat runs"
+  },
+  "modes": [
+    "serial",
+    "threads",
+    "processes",
+    "asyncio"
+  ],
+  "workloads": [
+    "wait",
+    "cpu"
+  ],
+  "checksum": {
+    "serial": {
+      "wait": 14,
+      "cpu": 190105
+    },
+    "mismatches": 0
+  },
+  "results": {
+    "wait_serial": {
+      "seconds": 0.006508,
+      "times": [
+        0.006508
+      ],
+      "checksum": 14,
+      "distinct_workers": 1
+    },
+    "wait_threads": {
+      "seconds": 0.004639,
+      "times": [
+        0.004639
+      ],
+      "checksum": 14,
+      "distinct_workers": 2
+    },
+    "wait_processes": {
+      "seconds": 0.226249,
+      "times": [
+        0.226249
+      ],
+      "checksum": 14,
+      "distinct_workers": 1
+    },
+    "wait_asyncio": {
+      "seconds": 0.01614,
+      "times": [
+        0.01614
+      ],
+      "checksum": 14,
+      "distinct_workers": 1
+    },
+    "cpu_serial": {
+      "seconds": 0.000262,
+      "times": [
+        0.000262
+      ],
+      "checksum": 190105,
+      "distinct_workers": 1
+    },
+    "cpu_threads": {
+      "seconds": 0.001005,
+      "times": [
+        0.001005
+      ],
+      "checksum": 190105,
+      "distinct_workers": 1
+    },
+    "cpu_processes": {
+      "seconds": 0.2101,
+      "times": [
+        0.2101
+      ],
+      "checksum": 190105,
+      "distinct_workers": 1
+    },
+    "cpu_asyncio": {
+      "seconds": 0.00157,
+      "times": [
+        0.00157
+      ],
+      "checksum": 190105,
+      "distinct_workers": 1
+    }
+  },
+  "smoke": true
+}
