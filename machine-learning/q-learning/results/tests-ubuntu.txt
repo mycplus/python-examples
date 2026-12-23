@@ -1,3 +1,9 @@
+test_a_learning_rate_of_one_is_worse (test_many_agents.TestManyAgents.test_a_learning_rate_of_one_is_worse) ... ok
+test_agents_learn_a_safe_but_slightly_worse_policy (test_many_agents.TestManyAgents.test_agents_learn_a_safe_but_slightly_worse_policy) ... ok
+test_next_states_match_the_transition_model (test_many_agents.TestManyAgents.test_next_states_match_the_transition_model) ... ok
+test_random_behaviour_still_teaches_a_good_policy (test_many_agents.TestManyAgents.test_random_behaviour_still_teaches_a_good_policy) ... ok
+test_scoring_the_exact_table (test_many_agents.TestManyAgents.test_scoring_the_exact_table) ... ok
+test_visits_count_every_move (test_many_agents.TestManyAgents.test_visits_count_every_move) ... ok
 test_epsilon_greedy (test_qlearning.TestEnvironment.test_epsilon_greedy) ... ok
 test_exact_reference (test_qlearning.TestEnvironment.test_exact_reference) ... ok
 test_transitions (test_qlearning.TestEnvironment.test_transitions) ... ok
@@ -10,6 +16,6 @@ test_training_tail (test_qlearning.TestSeed0.test_training_tail) ... ok
 test_visits_match_steps (test_qlearning.TestSeed0.test_visits_match_steps) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 1.344s
+Ran 16 tests in 6.047s
 
 OK

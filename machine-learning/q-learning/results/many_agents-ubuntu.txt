@@ -1,0 +1,37 @@
+agents  500
+exact value 0.102
+exact reaches_goal 0.9767
+exact median_moves 10.12
+exact worst_agent_reaches_goal 0.9767
+exact agents_above_95_percent 1.0
+exact best_actions 1.0
+exact believed_start_value 0.102
+progress 50 {'value': -0.3649, 'reaches_goal': 0.64, 'median_moves': 82.82, 'worst_agent_reaches_goal': -0.0, 'agents_above_95_percent': 0.174, 'best_actions': 0.4989, 'believed_start_value': -0.0875}
+progress 100 {'value': -0.1611, 'reaches_goal': 0.9051, 'median_moves': 24.16, 'worst_agent_reaches_goal': 0.0476, 'agents_above_95_percent': 0.562, 'best_actions': 0.6597, 'believed_start_value': -0.1331}
+progress 250 {'value': 0.0954, 'reaches_goal': 0.9907, 'median_moves': 10.86, 'worst_agent_reaches_goal': 0.8896, 'agents_above_95_percent': 0.986, 'best_actions': 0.8085, 'believed_start_value': -0.0531}
+progress 500 {'value': 0.0974, 'reaches_goal': 0.9971, 'median_moves': 10.88, 'worst_agent_reaches_goal': 0.9656, 'agents_above_95_percent': 1.0, 'best_actions': 0.8166, 'believed_start_value': 0.1009}
+progress 1000 {'value': 0.0975, 'reaches_goal': 0.9988, 'median_moves': 10.88, 'worst_agent_reaches_goal': 0.9742, 'agents_above_95_percent': 1.0, 'best_actions': 0.8238, 'believed_start_value': 0.1035}
+progress 2000 {'value': 0.0974, 'reaches_goal': 0.9994, 'median_moves': 10.88, 'worst_agent_reaches_goal': 0.975, 'agents_above_95_percent': 1.0, 'best_actions': 0.8231, 'believed_start_value': 0.1021}
+progress 5000 {'value': 0.097, 'reaches_goal': 0.9991, 'median_moves': 10.86, 'worst_agent_reaches_goal': 0.9744, 'agents_above_95_percent': 1.0, 'best_actions': 0.8257, 'believed_start_value': 0.1022}
+exploration no random moves {'value': 0.0842, 'reaches_goal': 0.9959, 'median_moves': 10.9, 'worst_agent_reaches_goal': 0.8912, 'agents_above_95_percent': 0.982, 'best_actions': 0.7362, 'believed_start_value': 0.09, 'goal_while_training': 0.9958}
+exploration 5 percent {'value': 0.0964, 'reaches_goal': 0.9989, 'median_moves': 10.88, 'worst_agent_reaches_goal': 0.9675, 'agents_above_95_percent': 1.0, 'best_actions': 0.7772, 'believed_start_value': 0.1028, 'goal_while_training': 0.9897}
+exploration 30 percent {'value': 0.0963, 'reaches_goal': 0.9959, 'median_moves': 10.86, 'worst_agent_reaches_goal': 0.8911, 'agents_above_95_percent': 0.994, 'best_actions': 0.8135, 'believed_start_value': 0.105, 'goal_while_training': 0.8911}
+exploration falling from 100 to 5 percent {'value': 0.0973, 'reaches_goal': 0.9992, 'median_moves': 10.88, 'worst_agent_reaches_goal': 0.9675, 'agents_above_95_percent': 1.0, 'best_actions': 0.8219, 'believed_start_value': 0.1027, 'goal_while_training': 0.9904}
+exploration always random {'value': 0.0902, 'reaches_goal': 0.9723, 'median_moves': 10.39, 'worst_agent_reaches_goal': 0.8633, 'agents_above_95_percent': 0.87, 'best_actions': 0.8363, 'believed_start_value': 0.1135, 'goal_while_training': 0.0764}
+moves_in_2000_episodes  25387
+learning_rate 0.01 {'value': 0.0973, 'reaches_goal': 0.9967, 'median_moves': 10.86, 'worst_agent_reaches_goal': 0.975, 'agents_above_95_percent': 1.0, 'best_actions': 0.8145, 'believed_start_value': 0.0373}
+learning_rate 0.1 {'value': 0.0973, 'reaches_goal': 0.9992, 'median_moves': 10.88, 'worst_agent_reaches_goal': 0.9675, 'agents_above_95_percent': 1.0, 'best_actions': 0.8219, 'believed_start_value': 0.1027}
+learning_rate 0.5 {'value': 0.0807, 'reaches_goal': 0.9967, 'median_moves': 10.87, 'worst_agent_reaches_goal': 0.8896, 'agents_above_95_percent': 0.99, 'best_actions': 0.8159, 'believed_start_value': 0.1195}
+learning_rate 1.0 {'value': -0.1021, 'reaches_goal': 0.9476, 'median_moves': 16.77, 'worst_agent_reaches_goal': 0.1102, 'agents_above_95_percent': 0.762, 'best_actions': 0.7194, 'believed_start_value': 0.0766}
+learning_rate decay {'value': 0.0957, 'reaches_goal': 0.9871, 'median_moves': 10.59, 'worst_agent_reaches_goal': 0.8905, 'agents_above_95_percent': 0.96, 'best_actions': 0.8274, 'believed_start_value': 0.0946}
+table_error_after_20000_random_episodes 0.1 {'mean_absolute': 0.0354, 'mean_signed': 0.0108, 'value': 0.0819, 'reaches_goal': 0.9693, 'median_moves': 10.44, 'worst_agent_reaches_goal': 0.855, 'agents_above_95_percent': 0.815, 'best_actions': 0.8461, 'believed_start_value': 0.1208}
+table_error_after_20000_random_episodes decay {'mean_absolute': 0.0079, 'mean_signed': 0.001, 'value': 0.1009, 'reaches_goal': 0.9775, 'median_moves': 10.12, 'worst_agent_reaches_goal': 0.9656, 'agents_above_95_percent': 1.0, 'best_actions': 0.9525, 'believed_start_value': 0.1037}
+error_by_visits 0 to 9 {'entries': 2102, 'mean_error': 0.4317}
+error_by_visits 10 to 29 {'entries': 10557, 'mean_error': 0.3584}
+error_by_visits 30 to 99 {'entries': 15903, 'mean_error': 0.1048}
+error_by_visits 100 or more {'entries': 15438, 'mean_error': 0.0307}
+second_square_picks up 0.0
+second_square_picks right 0.004
+second_square_picks down 0.528
+second_square_picks left 0.468
+wrote many_agents.json

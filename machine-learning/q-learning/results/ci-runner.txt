@@ -1,0 +1,11 @@
+GitHub Actions, workflow q-learning, commit 38f1589, run of 2026-12-19 (before many_agents.py was added)
+numpy 2.5.5. Every job: ruff clean, 10 tests OK, JSON bounds check passed
+Compared: hand updates, exact reference, 20-seed summary, checkpoints, all three setting tables (16 lines)
+
+job           os              python   result
+155902996992  ubuntu-24.04    3.12.16  identical
+155902996835  ubuntu-24.04    3.13.18  identical
+155902996837  ubuntu-24.04    3.14.10  identical
+155902996664  windows-latest  3.12.10  identical
+155902997007  windows-latest  3.13.17  identical
+155902996864  windows-latest  3.14.11  identical
