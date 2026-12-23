@@ -83,7 +83,7 @@ def digits_analysis() -> dict:
         z = pca.transform(X)[:, :k]
         Xhat = pca.inverse_transform(np.hstack([z, np.zeros((n, p - k))])) if k < p else pca.inverse_transform(pca.transform(X))
         mse = float(np.mean((X - Xhat) ** 2))
-        eig_basis = pca.components_[:k].T
+        eig_basis = eigvecs[:, :k]  # from the covariance route, not from scikit-learn
         Xhat_cov = mean + (Xc @ eig_basis) @ eig_basis.T
         reconstruction_diffs.append(float(np.max(np.abs(Xhat - Xhat_cov))))
         k_stats.append({

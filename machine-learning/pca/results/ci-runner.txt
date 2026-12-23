@@ -1,0 +1,10 @@
+GitHub Actions, workflow pca, commit ad6304b, run of 2026-12-21 (before pca_in_use.py and quick_start.py were added)
+numpy 2.5.5, scikit-learn 1.9.1. Every job: ruff clean, 11 tests OK, JSON bounds check passed
+
+job           os              python   hand check and digits results (21 lines)
+157132729548  ubuntu-24.04    3.12.16  identical
+157132729862  ubuntu-24.04    3.13.18  identical
+157132730297  ubuntu-24.04    3.14.10  identical
+157132730098  windows-latest  3.12.10  identical
+157132730102  windows-latest  3.13.17  identical
+157132730058  windows-latest  3.14.11  identical

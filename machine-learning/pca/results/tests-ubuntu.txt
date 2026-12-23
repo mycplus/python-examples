@@ -9,8 +9,16 @@ test_thresholds (test_pca.TestDigits.test_thresholds) ... ok
 test_covariance_and_eigenvalues (test_pca.TestHand.test_covariance_and_eigenvalues) ... ok
 test_hand_mse (test_pca.TestHand.test_hand_mse) ... ok
 test_svd_matches_eigen (test_pca.TestHand.test_svd_matches_eigen) ... ok
+test_denoising_has_a_best_size (test_pca_in_use.TestInUse.test_denoising_has_a_best_size) ... ok
+test_few_components_cost_accuracy (test_pca_in_use.TestInUse.test_few_components_cost_accuracy) ... ok
+test_first_component_is_not_ink (test_pca_in_use.TestInUse.test_first_component_is_not_ink) ... ok
+test_new_rows_are_harder_than_fitted_rows (test_pca_in_use.TestInUse.test_new_rows_are_harder_than_fitted_rows) ... ok
+test_one_bad_pixel_takes_over (test_pca_in_use.TestInUse.test_one_bad_pixel_takes_over) ... ok
+test_shuffled_columns (test_pca_in_use.TestInUse.test_shuffled_columns) ... ok
+test_tilted_example_by_hand (test_pca_in_use.TestInUse.test_tilted_example_by_hand) ... ok
+test_unscaled_wine_is_one_column (test_pca_in_use.TestInUse.test_unscaled_wine_is_one_column) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.261s
+Ran 19 tests in 1.167s
 
 OK
