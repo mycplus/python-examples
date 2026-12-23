@@ -1,0 +1,88 @@
+name: python-classes
+
+on:
+  push:
+    paths: ['python/python-classes/**', '.github/workflows/python-classes.yml']
+  pull_request:
+    paths: ['python/python-classes/**', '.github/workflows/python-classes.yml']
+
+defaults:
+  run:
+    working-directory: python/python-classes
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: python/python-classes/requirements-dev.txt
+      - name: Install lint tool
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Hand summary, equality, memory ordering, validation and tracker are within bounds
+        run: |
+          python hand_check.py
+          python experiments.py
+          python - <<'PY'
+          import json
+
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          data = json.load(open("results/classes.json", encoding="utf-8"))
+          assert hand["scores"] == [0.72, 0.74, 0.76]
+          assert (hand["mean"], hand["stdev"]) == (0.74, 0.02)
+          assert hand["arithmetic"] == {"sum": 2.22, "squared_deviations": [0.0004, 0.0, 0.0004], "sum_squared": 0.0008, "variance": 0.0004}
+          assert hand["tracker_summary"] == {"linear": {"n": 3, "mean": 0.74, "stdev": 0.02}} and hand["tracker_best"] == "linear"
+          assert hand["equal_run"] is True and hand["equal_plain"] is False
+          assert hand["run_repr"] == "Run(model='tree', seed=0, score=0.8, metrics={'accuracy': 0.8}, tags=['baseline'])"
+          assert hand["plain_repr_is_default"] is True and hand["run_hash"] == "unhashable"
+          assert hand["config_frozen"] is True and hand["config_hash_equal"] is True and hand["config_dict_lookup"] == "value"
+          assert hand["factory_tags"] == [["added"], []] and hand["metrics_distinct"] is True
+          assert len(hand["rejected"]) == 4 and hand["valid"].startswith("Run(model='tree', seed=0, score=0.5")
+          assert hand["slots_no_dict"] is True
+
+          memory = data["memory"]
+          for shape in ("lean", "run_empty", "run_metrics", "run_full"):
+              assert memory[shape]["plain"] == memory[shape]["dataclass"], (shape, memory[shape])
+              assert memory[shape]["slots"] < memory[shape]["plain"], (shape, memory[shape])
+          assert memory["lean"]["slots"] == 56.0
+          assert 80.0 <= memory["lean"]["plain"] <= 100.0
+          assert memory["run_empty"]["slots"] < memory["run_empty"]["plain"]
+          assert memory["run_full"]["slots"] < memory["run_full"]["plain"]
+
+          e = data["equality"]
+          assert e["dataclass_equal"] is True and e["dataclass_same_object"] is False and e["plain_equal"] is False
+          assert e["run_hash"] == "unhashable" and e["plain_repr_is_default"] is True
+          assert e["dataclass_repr"] == "Run(model='tree', seed=0, score=0.8, metrics={'accuracy': 0.8}, tags=['baseline'])"
+          c = data["config"]
+          assert c["frozen"] is True and c["frozen_error"] == "FrozenInstanceError" and c["hash_equal"] is True and c["dict_lookup"] == "value" and c["default_seeds"] == [0, 1, 2]
+          f = data["factory"]
+          assert (f["r1_tags"], f["r2_tags"]) == (["added"], []) and f["metrics_distinct"] is True
+          assert "mutable default <class 'list'>" in f["mutable_default_error"] and "use default_factory" in f["mutable_default_error"]
+          assert len(data["validation"]["rejected"]) == 4 and data["validation"]["accepted"] == 1
+          d = data["details"]
+          assert d["fields"] == ["model", "seed", "score", "metrics", "tags"] and d["slots_has_dict"] is False and d["slots_extra"] == "AttributeError"
+          assert d["asdict_roundtrip"] is True and d["shared_class_tags_after_append"] == ["run-1"] and d["shared_class_is_same_list"] is True
+
+          t = data["tracker"]
+          assert (t["name"], t["run_count"]) == ("small benchmark", 9)
+          assert t["scores"] == {"linear": [0.72, 0.74, 0.76], "tree": [0.8, 0.82, 0.84], "forest": [0.86, 0.88, 0.9]}
+          assert t["summary"] == {"forest": {"n": 3, "mean": 0.88, "stdev": 0.02}, "linear": {"n": 3, "mean": 0.74, "stdev": 0.02}, "tree": {"n": 3, "mean": 0.82, "stdev": 0.02}}
+          assert t["best"] == {"model": "forest", "seed": 2, "score": 0.9}
+          assert (t["filter_threshold"], t["filter_085"], t["filter_models"]) == (0.85, 3, ["forest"])
+          assert t["roundtrip_equal"] is True and t["restored_run_count"] == 9
+          print("classes json ok", memory["lean"], t["summary"]["forest"]["mean"], t["run_count"])
+          PY

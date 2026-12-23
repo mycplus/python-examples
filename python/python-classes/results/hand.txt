@@ -1,0 +1,80 @@
+{
+  "scores": [
+    0.72,
+    0.74,
+    0.76
+  ],
+  "mean": 0.74,
+  "stdev": 0.02,
+  "arithmetic": {
+    "sum": 2.22,
+    "squared_deviations": [
+      0.0004,
+      0.0,
+      0.0004
+    ],
+    "sum_squared": 0.0008,
+    "variance": 0.0004
+  },
+  "tracker_summary": {
+    "linear": {
+      "n": 3,
+      "mean": 0.74,
+      "stdev": 0.02
+    }
+  },
+  "tracker_best": "linear",
+  "equal_run": true,
+  "equal_plain": false,
+  "run_repr": "Run(model='tree', seed=0, score=0.8, metrics={'accuracy': 0.8}, tags=['baseline'])",
+  "plain_repr_is_default": true,
+  "run_hash": "unhashable",
+  "config_frozen": true,
+  "config_hash_equal": true,
+  "config_dict_lookup": "value",
+  "factory_tags": [
+    [
+      "added"
+    ],
+    []
+  ],
+  "metrics_distinct": true,
+  "rejected": [
+    {
+      "args": [
+        "",
+        "0",
+        "0.5"
+      ],
+      "message": "model must not be empty"
+    },
+    {
+      "args": [
+        "tree",
+        "-1",
+        "0.5"
+      ],
+      "message": "seed must be non-negative"
+    },
+    {
+      "args": [
+        "tree",
+        "0",
+        "1.2"
+      ],
+      "message": "score must be between 0 and 1"
+    },
+    {
+      "args": [
+        "tree",
+        "0",
+        "0.5",
+        "{'accuracy': 1.5}"
+      ],
+      "message": "metric values must be between 0 and 1"
+    }
+  ],
+  "valid": "Run(model='tree', seed=0, score=0.5, metrics={'accuracy': 0.5}, tags=[])",
+  "signature": "(model: 'str', seed: 'int', score: 'float', metrics: 'dict[str, float]' = <factory>, tags: 'list[str]' = <factory>) -> None",
+  "slots_no_dict": true
+}

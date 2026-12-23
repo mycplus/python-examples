@@ -1,0 +1,8 @@
+lean {'plain': 88.0, 'dataclass': 88.0, 'slots': 56.0}
+run_empty {'plain': 224.0, 'dataclass': 224.0, 'slots': 192.0}
+run_metrics {'plain': 344.0, 'dataclass': 344.0, 'slots': 312.0}
+run_full {'plain': 360.0, 'dataclass': 360.0, 'slots': 328.0}
+equality {'dataclass_equal': True, 'dataclass_same_object': False, 'plain_equal': False, 'dataclass_repr': "Run(model='tree', seed=0, score=0.8, metrics={'accuracy': 0.8}, tags=['baseline'])", 'plain_repr': '<tracker_lab.PlainRun object at 0x7fd8e80ad880>', 'plain_repr_is_default': True, 'run_hash': 'unhashable'}
+details {'signature': "(model: 'str', seed: 'int', score: 'float', metrics: 'dict[str, float]' = <factory>, tags: 'list[str]' = <factory>) -> None", 'fields': ['model', 'seed', 'score', 'metrics', 'tags'], 'slots_has_dict': False, 'slots_extra': 'AttributeError', 'asdict_roundtrip': True, 'shared_class_tags_after_append': ['run-1'], 'shared_class_is_same_list': True}
+validation 4 ['model must not be empty', 'seed must be non-negative', 'score must be between 0 and 1', 'metric values must be between 0 and 1']
+tracker {'name': 'small benchmark', 'run_count': 9, 'scores': {'linear': [0.72, 0.74, 0.76], 'tree': [0.8, 0.82, 0.84], 'forest': [0.86, 0.88, 0.9]}, 'summary': {'forest': {'n': 3, 'mean': 0.88, 'stdev': 0.02}, 'linear': {'n': 3, 'mean': 0.74, 'stdev': 0.02}, 'tree': {'n': 3, 'mean': 0.82, 'stdev': 0.02}}, 'best': {'model': 'forest', 'seed': 2, 'score': 0.9}, 'filter_threshold': 0.85, 'filter_085': 3, 'filter_models': ['forest'], 'roundtrip_equal': True, 'json_chars': 927, 'restored_run_count': 9}

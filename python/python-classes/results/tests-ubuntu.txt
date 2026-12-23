@@ -1,0 +1,15 @@
+test_live_tracker (test_classes.TestComputation.test_live_tracker) ... ok
+test_equality_and_metadata (test_classes.TestHand.test_equality_and_metadata) ... ok
+test_mean_stdev_and_summary (test_classes.TestHand.test_mean_stdev_and_summary) ... ok
+test_validation (test_classes.TestHand.test_validation) ... ok
+test_details (test_classes.TestMeasurements.test_details) ... ok
+test_equality_repr_and_config (test_classes.TestMeasurements.test_equality_repr_and_config) ... ok
+test_factory_and_validation (test_classes.TestMeasurements.test_factory_and_validation) ... ok
+test_hand_constants (test_classes.TestMeasurements.test_hand_constants) ... ok
+test_memory (test_classes.TestMeasurements.test_memory) ... ok
+test_tracker (test_classes.TestMeasurements.test_tracker) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.004s
+
+OK
