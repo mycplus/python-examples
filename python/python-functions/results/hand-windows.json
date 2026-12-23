@@ -1,0 +1,82 @@
+{
+  "adder": {
+    "argument": 5,
+    "outer": 10,
+    "result": 15,
+    "cell": 10
+  },
+  "late_binding_three": {
+    "bad": [
+      20,
+      20,
+      20
+    ],
+    "good": [
+      0,
+      10,
+      20
+    ],
+    "bad_unique": 1,
+    "good_unique": 3
+  },
+  "mutable_default": {
+    "bad_calls": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "good_calls": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "order": {
+    "double_outside": 8,
+    "add_outside": 7
+  },
+  "trace": {
+    "result": "pong",
+    "log": [
+      "enter outer",
+      "enter inner",
+      "body",
+      "exit inner",
+      "exit outer"
+    ]
+  },
+  "wraps": {
+    "plain": {
+      "name": "wrapper",
+      "doc": "Wrapper doc.",
+      "signature": "(*args, **kwargs)",
+      "has_wrapped": false,
+      "unwraps_to_add": false
+    },
+    "wrapped": {
+      "name": "add",
+      "doc": "Add two numbers.",
+      "signature": "(a, b)",
+      "has_wrapped": true,
+      "unwraps_to_add": true
+    }
+  }
+}

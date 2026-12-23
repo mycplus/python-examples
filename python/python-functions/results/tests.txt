@@ -1,0 +1,15 @@
+test_live_closures_and_fib_small (test_functions.TestComputation.test_live_closures_and_fib_small) ... ok
+test_closure_and_binding (test_functions.TestHand.test_closure_and_binding) ... ok
+test_defaults_and_order (test_functions.TestHand.test_defaults_and_order) ... ok
+test_wraps (test_functions.TestHand.test_wraps) ... ok
+test_closure_loop (test_functions.TestMeasurements.test_closure_loop) ... ok
+test_fibonacci_counts (test_functions.TestMeasurements.test_fibonacci_counts) ... ok
+test_hits_and_timing (test_functions.TestMeasurements.test_hits_and_timing) ... ok
+test_mutable_defaults_and_counter (test_functions.TestMeasurements.test_mutable_defaults_and_counter) ... ok
+test_order_and_trace (test_functions.TestMeasurements.test_order_and_trace) ... ok
+test_repeat_and_counter_decorator (test_functions.TestMeasurements.test_repeat_and_counter_decorator) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK

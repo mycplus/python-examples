@@ -1,0 +1,20 @@
+{
+  "machines": {
+    "windows": "Windows 11, Python 3.14.6",
+    "ubuntu": "Ubuntu 24.04.5, Python 3.12.3"
+  },
+  "fib_ratio": {
+    "min": 30927.7,
+    "max": 32627.5,
+    "windows": 30927.7,
+    "ubuntu": 32627.5
+  },
+  "overhead_ratio": {
+    "min": 4.09,
+    "max": 4.44,
+    "windows": 4.09,
+    "ubuntu": 4.44
+  },
+  "method": "timeit.repeat, fastest of five batches; naive fib(30) one call per batch; cold cached fib(30) 200 calls per batch then divided; plain and counted add 200,000 calls per batch",
+  "note": "Ratios are machine-specific and reported as a range across the two captures. Call counts are portable."
+}

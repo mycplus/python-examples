@@ -1,0 +1,2 @@
+﻿Microsoft Windows 11 Education
+Python 3.14.6
