@@ -1,0 +1,36 @@
+{
+  "first_three_seed_training_returns": [
+    -25.82,
+    -23.995,
+    -23.125
+  ],
+  "first_three_mean": -24.3133,
+  "first_three_stdev": 1.3754,
+  "deviations": [
+    -1.5067,
+    0.3183,
+    1.1883
+  ],
+  "squared_deviations": [
+    2.2701,
+    0.1013,
+    1.4121
+  ],
+  "sum_squared_deviations": 3.7835,
+  "sample_variance": 1.8917,
+  "full_fifty_mean": -26.5276,
+  "full_fifty_sd": 3.6951,
+  "greedy_return_counts": {
+    "-100.0": 4,
+    "-19.0": 4,
+    "-17.0": 42
+  },
+  "greedy_goal_seeds": 46,
+  "greedy_fail_seeds": 4,
+  "training_return_min": -36.645,
+  "training_return_max": -21.3,
+  "best_greedy_return": -17.0,
+  "worst_greedy_return": -100.0,
+  "floor_step_cost": -0.04,
+  "floor_slip": 0.2
+}

@@ -1,0 +1,2226 @@
+{
+  "settings": {
+    "seeds": 50,
+    "seed_first": 0,
+    "seed_last": 49,
+    "cliff_episodes": 500,
+    "cliff_alpha": 0.5,
+    "cliff_gamma": 1.0,
+    "cliff_epsilon": [
+      0.1,
+      0.1,
+      0
+    ],
+    "floor_episodes": 2000,
+    "floor_alpha": 0.1,
+    "floor_gamma": 0.9,
+    "floor_epsilon": [
+      1.0,
+      0.05,
+      500
+    ],
+    "max_steps": 100,
+    "bootstrap_draws": 5000,
+    "subset_draws": 2000,
+    "bootstrap_seed": 20261224,
+    "agents_per_seed": 1,
+    "exact_floor_value": 0.102
+  },
+  "cliff": {
+    "sarsa": [
+      {
+        "seed": 0,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.05,
+        "training_cliff_falls_per_episode": 0.055,
+        "training_mean_steps": 20.375,
+        "training_return": -25.82
+      },
+      {
+        "seed": 1,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.03,
+        "training_cliff_falls_per_episode": 0.035,
+        "training_mean_steps": 20.53,
+        "training_return": -23.995
+      },
+      {
+        "seed": 2,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.025,
+        "training_cliff_falls_per_episode": 0.03,
+        "training_mean_steps": 20.155,
+        "training_return": -23.125
+      },
+      {
+        "seed": 3,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.04,
+        "training_cliff_falls_per_episode": 0.045,
+        "training_mean_steps": 20.13,
+        "training_return": -24.585
+      },
+      {
+        "seed": 4,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.035,
+        "training_cliff_falls_per_episode": 0.035,
+        "training_mean_steps": 20.175,
+        "training_return": -23.64
+      },
+      {
+        "seed": 5,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.035,
+        "training_cliff_falls_per_episode": 0.035,
+        "training_mean_steps": 20.13,
+        "training_return": -23.595
+      },
+      {
+        "seed": 6,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.055,
+        "training_cliff_falls_per_episode": 0.06,
+        "training_mean_steps": 20.895,
+        "training_return": -26.835
+      },
+      {
+        "seed": 7,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.055,
+        "training_cliff_falls_per_episode": 0.055,
+        "training_mean_steps": 20.225,
+        "training_return": -25.67
+      },
+      {
+        "seed": 8,
+        "greedy_goal": 1,
+        "greedy_moves": 19,
+        "greedy_return": -19.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.97,
+        "training_cliff_episode_rate": 0.075,
+        "training_cliff_falls_per_episode": 0.09,
+        "training_mean_steps": 25.985,
+        "training_return": -34.895
+      },
+      {
+        "seed": 9,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.03,
+        "training_cliff_falls_per_episode": 0.035,
+        "training_mean_steps": 20.25,
+        "training_return": -23.715
+      },
+      {
+        "seed": 10,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.02,
+        "training_cliff_falls_per_episode": 0.02,
+        "training_mean_steps": 19.32,
+        "training_return": -21.3
+      },
+      {
+        "seed": 11,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.05,
+        "training_cliff_falls_per_episode": 0.05,
+        "training_mean_steps": 21.345,
+        "training_return": -26.295
+      },
+      {
+        "seed": 12,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.045,
+        "training_cliff_falls_per_episode": 0.06,
+        "training_mean_steps": 20.05,
+        "training_return": -25.99
+      },
+      {
+        "seed": 13,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.025,
+        "training_cliff_falls_per_episode": 0.03,
+        "training_mean_steps": 20.325,
+        "training_return": -23.295
+      },
+      {
+        "seed": 14,
+        "greedy_goal": 0,
+        "greedy_moves": 100,
+        "greedy_return": -100.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.985,
+        "training_cliff_episode_rate": 0.06,
+        "training_cliff_falls_per_episode": 0.06,
+        "training_mean_steps": 26.22,
+        "training_return": -32.16
+      },
+      {
+        "seed": 15,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.06,
+        "training_cliff_falls_per_episode": 0.06,
+        "training_mean_steps": 20.19,
+        "training_return": -26.13
+      },
+      {
+        "seed": 16,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.05,
+        "training_cliff_falls_per_episode": 0.055,
+        "training_mean_steps": 20.175,
+        "training_return": -25.62
+      },
+      {
+        "seed": 17,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.03,
+        "training_cliff_falls_per_episode": 0.03,
+        "training_mean_steps": 20.955,
+        "training_return": -23.925
+      },
+      {
+        "seed": 18,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.04,
+        "training_cliff_falls_per_episode": 0.04,
+        "training_mean_steps": 20.14,
+        "training_return": -24.1
+      },
+      {
+        "seed": 19,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.04,
+        "training_cliff_falls_per_episode": 0.04,
+        "training_mean_steps": 19.88,
+        "training_return": -23.84
+      },
+      {
+        "seed": 20,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.025,
+        "training_cliff_falls_per_episode": 0.025,
+        "training_mean_steps": 20.495,
+        "training_return": -22.97
+      },
+      {
+        "seed": 21,
+        "greedy_goal": 0,
+        "greedy_moves": 100,
+        "greedy_return": -100.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.04,
+        "training_cliff_falls_per_episode": 0.04,
+        "training_mean_steps": 20.525,
+        "training_return": -24.485
+      },
+      {
+        "seed": 22,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.025,
+        "training_cliff_falls_per_episode": 0.025,
+        "training_mean_steps": 21.18,
+        "training_return": -23.655
+      },
+      {
+        "seed": 23,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.995,
+        "training_cliff_episode_rate": 0.055,
+        "training_cliff_falls_per_episode": 0.055,
+        "training_mean_steps": 21.815,
+        "training_return": -27.26
+      },
+      {
+        "seed": 24,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.99,
+        "training_cliff_episode_rate": 0.05,
+        "training_cliff_falls_per_episode": 0.055,
+        "training_mean_steps": 22.705,
+        "training_return": -28.15
+      },
+      {
+        "seed": 25,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.025,
+        "training_cliff_falls_per_episode": 0.025,
+        "training_mean_steps": 20.235,
+        "training_return": -22.71
+      },
+      {
+        "seed": 26,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.045,
+        "training_cliff_falls_per_episode": 0.045,
+        "training_mean_steps": 21.38,
+        "training_return": -25.835
+      },
+      {
+        "seed": 27,
+        "greedy_goal": 0,
+        "greedy_moves": 100,
+        "greedy_return": -100.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.035,
+        "training_cliff_falls_per_episode": 0.035,
+        "training_mean_steps": 19.43,
+        "training_return": -22.895
+      },
+      {
+        "seed": 28,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.99,
+        "training_cliff_episode_rate": 0.055,
+        "training_cliff_falls_per_episode": 0.07,
+        "training_mean_steps": 21.765,
+        "training_return": -28.695
+      },
+      {
+        "seed": 29,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.035,
+        "training_cliff_falls_per_episode": 0.035,
+        "training_mean_steps": 20.8,
+        "training_return": -24.265
+      },
+      {
+        "seed": 30,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.97,
+        "training_cliff_episode_rate": 0.05,
+        "training_cliff_falls_per_episode": 0.055,
+        "training_mean_steps": 25.265,
+        "training_return": -30.71
+      },
+      {
+        "seed": 31,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.05,
+        "training_cliff_falls_per_episode": 0.05,
+        "training_mean_steps": 20.27,
+        "training_return": -25.22
+      },
+      {
+        "seed": 32,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.995,
+        "training_cliff_episode_rate": 0.045,
+        "training_cliff_falls_per_episode": 0.055,
+        "training_mean_steps": 23.925,
+        "training_return": -29.37
+      },
+      {
+        "seed": 33,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.03,
+        "training_cliff_falls_per_episode": 0.035,
+        "training_mean_steps": 20.62,
+        "training_return": -24.085
+      },
+      {
+        "seed": 34,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.965,
+        "training_cliff_episode_rate": 0.035,
+        "training_cliff_falls_per_episode": 0.04,
+        "training_mean_steps": 25.22,
+        "training_return": -29.18
+      },
+      {
+        "seed": 35,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.035,
+        "training_cliff_falls_per_episode": 0.035,
+        "training_mean_steps": 20.32,
+        "training_return": -23.785
+      },
+      {
+        "seed": 36,
+        "greedy_goal": 1,
+        "greedy_moves": 19,
+        "greedy_return": -19.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.05,
+        "training_cliff_falls_per_episode": 0.055,
+        "training_mean_steps": 19.77,
+        "training_return": -25.215
+      },
+      {
+        "seed": 37,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.99,
+        "training_cliff_episode_rate": 0.04,
+        "training_cliff_falls_per_episode": 0.04,
+        "training_mean_steps": 21.445,
+        "training_return": -25.405
+      },
+      {
+        "seed": 38,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.025,
+        "training_cliff_falls_per_episode": 0.03,
+        "training_mean_steps": 19.885,
+        "training_return": -22.855
+      },
+      {
+        "seed": 39,
+        "greedy_goal": 1,
+        "greedy_moves": 19,
+        "greedy_return": -19.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.99,
+        "training_cliff_episode_rate": 0.075,
+        "training_cliff_falls_per_episode": 0.08,
+        "training_mean_steps": 24.185,
+        "training_return": -32.105
+      },
+      {
+        "seed": 40,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.95,
+        "training_cliff_episode_rate": 0.07,
+        "training_cliff_falls_per_episode": 0.075,
+        "training_mean_steps": 28.92,
+        "training_return": -36.345
+      },
+      {
+        "seed": 41,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.965,
+        "training_cliff_episode_rate": 0.085,
+        "training_cliff_falls_per_episode": 0.085,
+        "training_mean_steps": 25.95,
+        "training_return": -34.365
+      },
+      {
+        "seed": 42,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.04,
+        "training_cliff_falls_per_episode": 0.045,
+        "training_mean_steps": 20.525,
+        "training_return": -24.98
+      },
+      {
+        "seed": 43,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.98,
+        "training_cliff_episode_rate": 0.04,
+        "training_cliff_falls_per_episode": 0.045,
+        "training_mean_steps": 23.93,
+        "training_return": -28.385
+      },
+      {
+        "seed": 44,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.985,
+        "training_cliff_episode_rate": 0.065,
+        "training_cliff_falls_per_episode": 0.075,
+        "training_mean_steps": 23.265,
+        "training_return": -30.69
+      },
+      {
+        "seed": 45,
+        "greedy_goal": 0,
+        "greedy_moves": 100,
+        "greedy_return": -100.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.955,
+        "training_cliff_episode_rate": 0.09,
+        "training_cliff_falls_per_episode": 0.105,
+        "training_mean_steps": 26.25,
+        "training_return": -36.645
+      },
+      {
+        "seed": 46,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 0.985,
+        "training_cliff_episode_rate": 0.04,
+        "training_cliff_falls_per_episode": 0.045,
+        "training_mean_steps": 23.715,
+        "training_return": -28.17
+      },
+      {
+        "seed": 47,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.03,
+        "training_cliff_falls_per_episode": 0.04,
+        "training_mean_steps": 21.635,
+        "training_return": -25.595
+      },
+      {
+        "seed": 48,
+        "greedy_goal": 1,
+        "greedy_moves": 17,
+        "greedy_return": -17.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.045,
+        "training_cliff_falls_per_episode": 0.045,
+        "training_mean_steps": 20.065,
+        "training_return": -24.52
+      },
+      {
+        "seed": 49,
+        "greedy_goal": 1,
+        "greedy_moves": 19,
+        "greedy_return": -19.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.065,
+        "training_cliff_falls_per_episode": 0.065,
+        "training_mean_steps": 22.87,
+        "training_return": -29.305
+      }
+    ],
+    "q_learning": [
+      {
+        "seed": 0,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.265,
+        "training_cliff_falls_per_episode": 0.365,
+        "training_mean_steps": 17.39,
+        "training_return": -53.525
+      },
+      {
+        "seed": 1,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.2,
+        "training_cliff_falls_per_episode": 0.265,
+        "training_mean_steps": 16.525,
+        "training_return": -42.76
+      },
+      {
+        "seed": 2,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.245,
+        "training_cliff_falls_per_episode": 0.355,
+        "training_mean_steps": 17.235,
+        "training_return": -52.38
+      },
+      {
+        "seed": 3,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.19,
+        "training_cliff_falls_per_episode": 0.255,
+        "training_mean_steps": 16.22,
+        "training_return": -41.465
+      },
+      {
+        "seed": 4,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.26,
+        "training_cliff_falls_per_episode": 0.325,
+        "training_mean_steps": 16.685,
+        "training_return": -48.86
+      },
+      {
+        "seed": 5,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.205,
+        "training_cliff_falls_per_episode": 0.295,
+        "training_mean_steps": 16.51,
+        "training_return": -45.715
+      },
+      {
+        "seed": 6,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.29,
+        "training_cliff_falls_per_episode": 0.36,
+        "training_mean_steps": 17.245,
+        "training_return": -52.885
+      },
+      {
+        "seed": 7,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.295,
+        "training_cliff_falls_per_episode": 0.34,
+        "training_mean_steps": 17.04,
+        "training_return": -50.7
+      },
+      {
+        "seed": 8,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.23,
+        "training_cliff_falls_per_episode": 0.315,
+        "training_mean_steps": 16.605,
+        "training_return": -47.79
+      },
+      {
+        "seed": 9,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.21,
+        "training_cliff_falls_per_episode": 0.26,
+        "training_mean_steps": 16.47,
+        "training_return": -42.21
+      },
+      {
+        "seed": 10,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.245,
+        "training_cliff_falls_per_episode": 0.295,
+        "training_mean_steps": 16.575,
+        "training_return": -45.78
+      },
+      {
+        "seed": 11,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.25,
+        "training_cliff_falls_per_episode": 0.3,
+        "training_mean_steps": 16.99,
+        "training_return": -46.69
+      },
+      {
+        "seed": 12,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.19,
+        "training_cliff_falls_per_episode": 0.285,
+        "training_mean_steps": 16.575,
+        "training_return": -44.79
+      },
+      {
+        "seed": 13,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.215,
+        "training_cliff_falls_per_episode": 0.335,
+        "training_mean_steps": 16.915,
+        "training_return": -50.08
+      },
+      {
+        "seed": 14,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.2,
+        "training_cliff_falls_per_episode": 0.295,
+        "training_mean_steps": 16.82,
+        "training_return": -46.025
+      },
+      {
+        "seed": 15,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.245,
+        "training_cliff_falls_per_episode": 0.325,
+        "training_mean_steps": 16.925,
+        "training_return": -49.1
+      },
+      {
+        "seed": 16,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.2,
+        "training_cliff_falls_per_episode": 0.24,
+        "training_mean_steps": 16.4,
+        "training_return": -40.16
+      },
+      {
+        "seed": 17,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.24,
+        "training_cliff_falls_per_episode": 0.305,
+        "training_mean_steps": 17.08,
+        "training_return": -47.275
+      },
+      {
+        "seed": 18,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.24,
+        "training_cliff_falls_per_episode": 0.355,
+        "training_mean_steps": 17.19,
+        "training_return": -52.335
+      },
+      {
+        "seed": 19,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.205,
+        "training_cliff_falls_per_episode": 0.265,
+        "training_mean_steps": 16.51,
+        "training_return": -42.745
+      },
+      {
+        "seed": 20,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.225,
+        "training_cliff_falls_per_episode": 0.285,
+        "training_mean_steps": 16.68,
+        "training_return": -44.895
+      },
+      {
+        "seed": 21,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.255,
+        "training_cliff_falls_per_episode": 0.345,
+        "training_mean_steps": 17.165,
+        "training_return": -51.32
+      },
+      {
+        "seed": 22,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.25,
+        "training_cliff_falls_per_episode": 0.29,
+        "training_mean_steps": 16.595,
+        "training_return": -45.305
+      },
+      {
+        "seed": 23,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.235,
+        "training_cliff_falls_per_episode": 0.34,
+        "training_mean_steps": 16.94,
+        "training_return": -50.6
+      },
+      {
+        "seed": 24,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.255,
+        "training_cliff_falls_per_episode": 0.395,
+        "training_mean_steps": 17.395,
+        "training_return": -56.5
+      },
+      {
+        "seed": 25,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.28,
+        "training_cliff_falls_per_episode": 0.37,
+        "training_mean_steps": 17.155,
+        "training_return": -53.785
+      },
+      {
+        "seed": 26,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.195,
+        "training_cliff_falls_per_episode": 0.265,
+        "training_mean_steps": 16.415,
+        "training_return": -42.65
+      },
+      {
+        "seed": 27,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.255,
+        "training_cliff_falls_per_episode": 0.365,
+        "training_mean_steps": 16.865,
+        "training_return": -53.0
+      },
+      {
+        "seed": 28,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.23,
+        "training_cliff_falls_per_episode": 0.285,
+        "training_mean_steps": 16.54,
+        "training_return": -44.755
+      },
+      {
+        "seed": 29,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.23,
+        "training_cliff_falls_per_episode": 0.335,
+        "training_mean_steps": 16.94,
+        "training_return": -50.105
+      },
+      {
+        "seed": 30,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.28,
+        "training_cliff_falls_per_episode": 0.36,
+        "training_mean_steps": 16.905,
+        "training_return": -52.545
+      },
+      {
+        "seed": 31,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.27,
+        "training_cliff_falls_per_episode": 0.365,
+        "training_mean_steps": 16.97,
+        "training_return": -53.105
+      },
+      {
+        "seed": 32,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.285,
+        "training_cliff_falls_per_episode": 0.375,
+        "training_mean_steps": 17.415,
+        "training_return": -54.54
+      },
+      {
+        "seed": 33,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.27,
+        "training_cliff_falls_per_episode": 0.34,
+        "training_mean_steps": 16.99,
+        "training_return": -50.65
+      },
+      {
+        "seed": 34,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.29,
+        "training_cliff_falls_per_episode": 0.38,
+        "training_mean_steps": 17.72,
+        "training_return": -55.34
+      },
+      {
+        "seed": 35,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.275,
+        "training_cliff_falls_per_episode": 0.345,
+        "training_mean_steps": 16.81,
+        "training_return": -50.965
+      },
+      {
+        "seed": 36,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.265,
+        "training_cliff_falls_per_episode": 0.385,
+        "training_mean_steps": 17.025,
+        "training_return": -55.14
+      },
+      {
+        "seed": 37,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.24,
+        "training_cliff_falls_per_episode": 0.33,
+        "training_mean_steps": 16.88,
+        "training_return": -49.55
+      },
+      {
+        "seed": 38,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.315,
+        "training_cliff_falls_per_episode": 0.42,
+        "training_mean_steps": 17.605,
+        "training_return": -59.185
+      },
+      {
+        "seed": 39,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.265,
+        "training_cliff_falls_per_episode": 0.415,
+        "training_mean_steps": 17.455,
+        "training_return": -58.54
+      },
+      {
+        "seed": 40,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.255,
+        "training_cliff_falls_per_episode": 0.335,
+        "training_mean_steps": 16.845,
+        "training_return": -50.01
+      },
+      {
+        "seed": 41,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.23,
+        "training_cliff_falls_per_episode": 0.335,
+        "training_mean_steps": 16.85,
+        "training_return": -50.015
+      },
+      {
+        "seed": 42,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.255,
+        "training_cliff_falls_per_episode": 0.36,
+        "training_mean_steps": 16.86,
+        "training_return": -52.5
+      },
+      {
+        "seed": 43,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.25,
+        "training_cliff_falls_per_episode": 0.325,
+        "training_mean_steps": 16.87,
+        "training_return": -49.045
+      },
+      {
+        "seed": 44,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.3,
+        "training_cliff_falls_per_episode": 0.445,
+        "training_mean_steps": 17.87,
+        "training_return": -61.925
+      },
+      {
+        "seed": 45,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.235,
+        "training_cliff_falls_per_episode": 0.305,
+        "training_mean_steps": 16.605,
+        "training_return": -46.8
+      },
+      {
+        "seed": 46,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.23,
+        "training_cliff_falls_per_episode": 0.295,
+        "training_mean_steps": 16.715,
+        "training_return": -45.92
+      },
+      {
+        "seed": 47,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.275,
+        "training_cliff_falls_per_episode": 0.315,
+        "training_mean_steps": 16.98,
+        "training_return": -48.165
+      },
+      {
+        "seed": 48,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.225,
+        "training_cliff_falls_per_episode": 0.285,
+        "training_mean_steps": 16.8,
+        "training_return": -45.015
+      },
+      {
+        "seed": 49,
+        "greedy_goal": 1,
+        "greedy_moves": 13,
+        "greedy_return": -13.0,
+        "greedy_cliff_falls": 0,
+        "training_goal": 1.0,
+        "training_cliff_episode_rate": 0.22,
+        "training_cliff_falls_per_episode": 0.29,
+        "training_mean_steps": 16.775,
+        "training_return": -45.485
+      }
+    ]
+  },
+  "floor_q": [
+    {
+      "seed": 0,
+      "value": 0.0969,
+      "reaches_goal": 1.0,
+      "median_moves": 10.9,
+      "best_actions": 0.7273,
+      "believed_start_value": 0.0875,
+      "training_goal": 0.985,
+      "training_trap": 0.015,
+      "training_return": 0.5236
+    },
+    {
+      "seed": 1,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1122,
+      "training_goal": 0.985,
+      "training_trap": 0.015,
+      "training_return": 0.5216
+    },
+    {
+      "seed": 2,
+      "value": 0.0968,
+      "reaches_goal": 0.9999,
+      "median_moves": 10.92,
+      "best_actions": 0.7273,
+      "believed_start_value": 0.0972,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5382
+    },
+    {
+      "seed": 3,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1195,
+      "training_goal": 1.0,
+      "training_trap": 0.0,
+      "training_return": 0.545
+    },
+    {
+      "seed": 4,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.9091,
+      "believed_start_value": 0.1384,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5348
+    },
+    {
+      "seed": 5,
+      "value": 0.097,
+      "reaches_goal": 0.9985,
+      "median_moves": 10.85,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1243,
+      "training_goal": 0.98,
+      "training_trap": 0.02,
+      "training_return": 0.501
+    },
+    {
+      "seed": 6,
+      "value": 0.0992,
+      "reaches_goal": 0.9985,
+      "median_moves": 10.78,
+      "best_actions": 0.9091,
+      "believed_start_value": 0.1143,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5488
+    },
+    {
+      "seed": 7,
+      "value": 0.0976,
+      "reaches_goal": 0.9999,
+      "median_moves": 10.88,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1188,
+      "training_goal": 0.985,
+      "training_trap": 0.015,
+      "training_return": 0.5094
+    },
+    {
+      "seed": 8,
+      "value": 0.0977,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1101,
+      "training_goal": 0.97,
+      "training_trap": 0.03,
+      "training_return": 0.4932
+    },
+    {
+      "seed": 9,
+      "value": 0.097,
+      "reaches_goal": 0.9984,
+      "median_moves": 10.87,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1012,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5086
+    },
+    {
+      "seed": 10,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.0906,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.516
+    },
+    {
+      "seed": 11,
+      "value": 0.0977,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1024,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5112
+    },
+    {
+      "seed": 12,
+      "value": 0.0958,
+      "reaches_goal": 0.9983,
+      "median_moves": 10.88,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.0844,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5252
+    },
+    {
+      "seed": 13,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1087,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5402
+    },
+    {
+      "seed": 14,
+      "value": 0.097,
+      "reaches_goal": 1.0,
+      "median_moves": 10.92,
+      "best_actions": 0.7727,
+      "believed_start_value": 0.0881,
+      "training_goal": 0.98,
+      "training_trap": 0.02,
+      "training_return": 0.4996
+    },
+    {
+      "seed": 15,
+      "value": 0.0976,
+      "reaches_goal": 0.9999,
+      "median_moves": 10.88,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1014,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5206
+    },
+    {
+      "seed": 16,
+      "value": 0.0977,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.106,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5166
+    },
+    {
+      "seed": 17,
+      "value": 0.0963,
+      "reaches_goal": 0.9982,
+      "median_moves": 10.91,
+      "best_actions": 0.7273,
+      "believed_start_value": 0.1323,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5368
+    },
+    {
+      "seed": 18,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.0723,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5064
+    },
+    {
+      "seed": 19,
+      "value": 0.0971,
+      "reaches_goal": 1.0,
+      "median_moves": 10.91,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1115,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5276
+    },
+    {
+      "seed": 20,
+      "value": 0.0977,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.0984,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5504
+    },
+    {
+      "seed": 21,
+      "value": 0.0977,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1134,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.514
+    },
+    {
+      "seed": 22,
+      "value": 0.0977,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1161,
+      "training_goal": 0.975,
+      "training_trap": 0.025,
+      "training_return": 0.5002
+    },
+    {
+      "seed": 23,
+      "value": 0.0977,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.0987,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5292
+    },
+    {
+      "seed": 24,
+      "value": 0.0971,
+      "reaches_goal": 1.0,
+      "median_moves": 10.91,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.0885,
+      "training_goal": 1.0,
+      "training_trap": 0.0,
+      "training_return": 0.541
+    },
+    {
+      "seed": 25,
+      "value": 0.0965,
+      "reaches_goal": 0.9983,
+      "median_moves": 10.84,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1018,
+      "training_goal": 0.98,
+      "training_trap": 0.02,
+      "training_return": 0.4854
+    },
+    {
+      "seed": 26,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.7727,
+      "believed_start_value": 0.1157,
+      "training_goal": 1.0,
+      "training_trap": 0.0,
+      "training_return": 0.5482
+    },
+    {
+      "seed": 27,
+      "value": 0.097,
+      "reaches_goal": 1.0,
+      "median_moves": 10.9,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1146,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.537
+    },
+    {
+      "seed": 28,
+      "value": 0.0971,
+      "reaches_goal": 1.0,
+      "median_moves": 10.91,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.0958,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5322
+    },
+    {
+      "seed": 29,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.098,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5276
+    },
+    {
+      "seed": 30,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1069,
+      "training_goal": 0.97,
+      "training_trap": 0.03,
+      "training_return": 0.4878
+    },
+    {
+      "seed": 31,
+      "value": 0.097,
+      "reaches_goal": 1.0,
+      "median_moves": 10.91,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1282,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5348
+    },
+    {
+      "seed": 32,
+      "value": 0.097,
+      "reaches_goal": 1.0,
+      "median_moves": 10.91,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.0955,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.526
+    },
+    {
+      "seed": 33,
+      "value": 0.0971,
+      "reaches_goal": 0.9999,
+      "median_moves": 10.91,
+      "best_actions": 0.7727,
+      "believed_start_value": 0.1069,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5086
+    },
+    {
+      "seed": 34,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.9091,
+      "believed_start_value": 0.1233,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5332
+    },
+    {
+      "seed": 35,
+      "value": 0.0969,
+      "reaches_goal": 1.0,
+      "median_moves": 10.9,
+      "best_actions": 0.7727,
+      "believed_start_value": 0.1083,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5434
+    },
+    {
+      "seed": 36,
+      "value": 0.0992,
+      "reaches_goal": 0.9985,
+      "median_moves": 10.78,
+      "best_actions": 0.9091,
+      "believed_start_value": 0.0955,
+      "training_goal": 0.98,
+      "training_trap": 0.02,
+      "training_return": 0.508
+    },
+    {
+      "seed": 37,
+      "value": 0.0975,
+      "reaches_goal": 0.9999,
+      "median_moves": 10.88,
+      "best_actions": 0.7727,
+      "believed_start_value": 0.1252,
+      "training_goal": 0.985,
+      "training_trap": 0.015,
+      "training_return": 0.5206
+    },
+    {
+      "seed": 38,
+      "value": 0.0965,
+      "reaches_goal": 0.9983,
+      "median_moves": 10.84,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.0751,
+      "training_goal": 0.985,
+      "training_trap": 0.015,
+      "training_return": 0.5066
+    },
+    {
+      "seed": 39,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.0987,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5268
+    },
+    {
+      "seed": 40,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1156,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5228
+    },
+    {
+      "seed": 41,
+      "value": 0.0977,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1081,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.54
+    },
+    {
+      "seed": 42,
+      "value": 0.0992,
+      "reaches_goal": 0.9985,
+      "median_moves": 10.78,
+      "best_actions": 0.9091,
+      "believed_start_value": 0.0829,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5258
+    },
+    {
+      "seed": 43,
+      "value": 0.0989,
+      "reaches_goal": 0.9981,
+      "median_moves": 10.77,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1076,
+      "training_goal": 1.0,
+      "training_trap": 0.0,
+      "training_return": 0.5414
+    },
+    {
+      "seed": 44,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.88,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1077,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5362
+    },
+    {
+      "seed": 45,
+      "value": 0.0994,
+      "reaches_goal": 0.9867,
+      "median_moves": 10.49,
+      "best_actions": 0.9091,
+      "believed_start_value": 0.0897,
+      "training_goal": 1.0,
+      "training_trap": 0.0,
+      "training_return": 0.539
+    },
+    {
+      "seed": 46,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.9091,
+      "believed_start_value": 0.1138,
+      "training_goal": 1.0,
+      "training_trap": 0.0,
+      "training_return": 0.5552
+    },
+    {
+      "seed": 47,
+      "value": 0.0959,
+      "reaches_goal": 0.9983,
+      "median_moves": 10.88,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1065,
+      "training_goal": 0.995,
+      "training_trap": 0.005,
+      "training_return": 0.5264
+    },
+    {
+      "seed": 48,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1145,
+      "training_goal": 0.975,
+      "training_trap": 0.025,
+      "training_return": 0.5088
+    },
+    {
+      "seed": 49,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.7273,
+      "believed_start_value": 0.1143,
+      "training_goal": 0.99,
+      "training_trap": 0.01,
+      "training_return": 0.5224
+    }
+  ],
+  "summary": {
+    "cliff": {
+      "sarsa": {
+        "greedy_goal": {
+          "count": 46,
+          "of": 50,
+          "proportion": 0.92,
+          "ci": {
+            "low": 0.84,
+            "high": 0.98,
+            "draws": 5000
+          }
+        },
+        "greedy_return": {
+          "mean": -23.8,
+          "sd": 22.7048,
+          "median": -17.0,
+          "min": -100.0,
+          "max": -17.0,
+          "ci": {
+            "low": -30.44,
+            "high": -18.74,
+            "draws": 5000
+          }
+        },
+        "greedy_moves": {
+          "mean": 23.8,
+          "sd": 22.7048,
+          "median": 17.0,
+          "min": 17.0,
+          "max": 100.0,
+          "ci": {
+            "low": 18.74,
+            "high": 30.44,
+            "draws": 5000
+          }
+        },
+        "training_return": {
+          "mean": -26.5276,
+          "sd": 3.6951,
+          "median": -25.5,
+          "min": -36.645,
+          "max": -21.3,
+          "ci": {
+            "low": -27.5643,
+            "high": -25.5523,
+            "draws": 5000
+          }
+        },
+        "training_cliff_falls_per_episode": {
+          "mean": 0.0486,
+          "sd": 0.0181,
+          "median": 0.045,
+          "min": 0.02,
+          "max": 0.105,
+          "ci": {
+            "low": 0.0439,
+            "high": 0.0536,
+            "draws": 5000
+          }
+        },
+        "training_goal": {
+          "mean": 0.9932,
+          "sd": 0.0128,
+          "median": 1.0,
+          "min": 0.95,
+          "max": 1.0,
+          "ci": {
+            "low": 0.9895,
+            "high": 0.9964,
+            "draws": 5000
+          }
+        }
+      },
+      "q_learning": {
+        "greedy_goal": {
+          "count": 50,
+          "of": 50,
+          "proportion": 1.0,
+          "ci": {
+            "low": 1.0,
+            "high": 1.0,
+            "draws": 5000
+          }
+        },
+        "greedy_return": {
+          "mean": -13.0,
+          "sd": 0.0,
+          "median": -13.0,
+          "min": -13.0,
+          "max": -13.0,
+          "ci": {
+            "low": -13.0,
+            "high": -13.0,
+            "draws": 5000
+          }
+        },
+        "greedy_moves": {
+          "mean": 13.0,
+          "sd": 0.0,
+          "median": 13.0,
+          "min": 13.0,
+          "max": 13.0,
+          "ci": {
+            "low": 13.0,
+            "high": 13.0,
+            "draws": 5000
+          }
+        },
+        "training_return": {
+          "mean": -49.4125,
+          "sd": 4.7973,
+          "median": -49.78,
+          "min": -61.925,
+          "max": -40.16,
+          "ci": {
+            "low": -50.7397,
+            "high": -48.0934,
+            "draws": 5000
+          }
+        },
+        "training_cliff_falls_per_episode": {
+          "mean": 0.3283,
+          "sd": 0.0453,
+          "median": 0.3325,
+          "min": 0.24,
+          "max": 0.445,
+          "ci": {
+            "low": 0.3158,
+            "high": 0.3409,
+            "draws": 5000
+          }
+        },
+        "training_goal": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "ci": {
+            "low": 1.0,
+            "high": 1.0,
+            "draws": 5000
+          }
+        }
+      }
+    },
+    "floor_q": {
+      "value": {
+        "mean": 0.0975,
+        "sd": 0.0007,
+        "median": 0.0976,
+        "min": 0.0958,
+        "max": 0.0994,
+        "ci": {
+          "low": 0.0973,
+          "high": 0.0977,
+          "draws": 5000
+        }
+      },
+      "reaches_goal": {
+        "mean": 0.9994,
+        "sd": 0.002,
+        "median": 1.0,
+        "min": 0.9867,
+        "max": 1.0,
+        "ci": {
+          "low": 0.9987,
+          "high": 0.9998,
+          "draws": 5000
+        }
+      },
+      "best_actions": {
+        "mean": 0.8336,
+        "sd": 0.05,
+        "median": 0.8182,
+        "min": 0.7273,
+        "max": 0.9091,
+        "ci": {
+          "low": 0.82,
+          "high": 0.8473,
+          "draws": 5000
+        }
+      },
+      "median_moves": {
+        "mean": 10.8634,
+        "sd": 0.064,
+        "median": 10.88,
+        "min": 10.49,
+        "max": 10.92
+      }
+    }
+  },
+  "paired_seeds": {
+    "greedy_return": {
+      "mean_diff": -10.8,
+      "sd_diff": 22.7048,
+      "left_wins": 0,
+      "right_wins": 50,
+      "ties": 0
+    },
+    "greedy_goal": {
+      "mean_diff": -0.08,
+      "sd_diff": 0.274,
+      "left_wins": 0,
+      "right_wins": 4,
+      "ties": 46
+    },
+    "greedy_moves": {
+      "mean_diff": 10.8,
+      "sd_diff": 22.7048,
+      "left_wins": 50,
+      "right_wins": 0,
+      "ties": 0
+    },
+    "training_return": {
+      "mean_diff": 22.8849,
+      "sd_diff": 5.6127,
+      "left_wins": 50,
+      "right_wins": 0,
+      "ties": 0
+    },
+    "training_cliff_episode_rate": {
+      "mean_diff": -0.2003,
+      "sd_diff": 0.035,
+      "left_wins": 0,
+      "right_wins": 50,
+      "ties": 0
+    },
+    "training_cliff_falls_per_episode": {
+      "mean_diff": -0.2797,
+      "sd_diff": 0.0465,
+      "left_wins": 0,
+      "right_wins": 50,
+      "ties": 0
+    }
+  },
+  "seed_budget": {
+    "cliff_sarsa_training_return": {
+      "full_mean": -26.5276,
+      "error_by_seed_count": [
+        {
+          "n": 3,
+          "draws": 2000,
+          "mean_abs_error": 1.7054,
+          "p90_abs_error": 3.2499,
+          "max_abs_error": 7.7441
+        },
+        {
+          "n": 5,
+          "draws": 2000,
+          "mean_abs_error": 1.2417,
+          "p90_abs_error": 2.4487,
+          "max_abs_error": 5.4204
+        },
+        {
+          "n": 10,
+          "draws": 2000,
+          "mean_abs_error": 0.8606,
+          "p90_abs_error": 1.7374,
+          "max_abs_error": 3.4574
+        },
+        {
+          "n": 20,
+          "draws": 2000,
+          "mean_abs_error": 0.5075,
+          "p90_abs_error": 1.0352,
+          "max_abs_error": 2.2744
+        },
+        {
+          "n": 50,
+          "draws": 1,
+          "mean_abs_error": 0.0,
+          "p90_abs_error": 0.0,
+          "max_abs_error": 0.0
+        }
+      ]
+    },
+    "cliff_sarsa_greedy_return": {
+      "full_mean": -23.8,
+      "error_by_seed_count": [
+        {
+          "n": 3,
+          "draws": 2000,
+          "mean_abs_error": 10.2485,
+          "p90_abs_error": 20.8667,
+          "max_abs_error": 49.2
+        },
+        {
+          "n": 5,
+          "draws": 2000,
+          "mean_abs_error": 8.6049,
+          "p90_abs_error": 10.2,
+          "max_abs_error": 43.4
+        },
+        {
+          "n": 10,
+          "draws": 2000,
+          "mean_abs_error": 5.262,
+          "p90_abs_error": 10.0,
+          "max_abs_error": 26.6
+        },
+        {
+          "n": 20,
+          "draws": 2000,
+          "mean_abs_error": 3.3425,
+          "p90_abs_error": 6.6,
+          "max_abs_error": 10.2
+        },
+        {
+          "n": 50,
+          "draws": 1,
+          "mean_abs_error": 0.0,
+          "p90_abs_error": 0.0,
+          "max_abs_error": 0.0
+        }
+      ]
+    },
+    "cliff_sarsa_greedy_goal": {
+      "full_mean": 0.92,
+      "error_by_seed_count": [
+        {
+          "n": 3,
+          "draws": 2000,
+          "mean_abs_error": 0.1238,
+          "p90_abs_error": 0.2533,
+          "max_abs_error": 0.5867
+        },
+        {
+          "n": 5,
+          "draws": 2000,
+          "mean_abs_error": 0.1039,
+          "p90_abs_error": 0.12,
+          "max_abs_error": 0.52
+        },
+        {
+          "n": 10,
+          "draws": 2000,
+          "mean_abs_error": 0.0635,
+          "p90_abs_error": 0.12,
+          "max_abs_error": 0.32
+        },
+        {
+          "n": 20,
+          "draws": 2000,
+          "mean_abs_error": 0.0403,
+          "p90_abs_error": 0.08,
+          "max_abs_error": 0.12
+        },
+        {
+          "n": 50,
+          "draws": 1,
+          "mean_abs_error": 0.0,
+          "p90_abs_error": 0.0,
+          "max_abs_error": 0.0
+        }
+      ]
+    },
+    "floor_q_value": {
+      "full_mean": 0.0975,
+      "error_by_seed_count": [
+        {
+          "n": 3,
+          "draws": 2000,
+          "mean_abs_error": 0.0003,
+          "p90_abs_error": 0.0007,
+          "max_abs_error": 0.0014
+        },
+        {
+          "n": 5,
+          "draws": 2000,
+          "mean_abs_error": 0.0002,
+          "p90_abs_error": 0.0005,
+          "max_abs_error": 0.0011
+        },
+        {
+          "n": 10,
+          "draws": 2000,
+          "mean_abs_error": 0.0002,
+          "p90_abs_error": 0.0004,
+          "max_abs_error": 0.0008
+        },
+        {
+          "n": 20,
+          "draws": 2000,
+          "mean_abs_error": 0.0001,
+          "p90_abs_error": 0.0002,
+          "max_abs_error": 0.0004
+        },
+        {
+          "n": 50,
+          "draws": 1,
+          "mean_abs_error": 0.0,
+          "p90_abs_error": 0.0,
+          "max_abs_error": 0.0
+        }
+      ]
+    },
+    "floor_q_best_actions": {
+      "full_mean": 0.8336,
+      "error_by_seed_count": [
+        {
+          "n": 3,
+          "draws": 2000,
+          "mean_abs_error": 0.0221,
+          "p90_abs_error": 0.0457,
+          "max_abs_error": 0.1063
+        },
+        {
+          "n": 5,
+          "draws": 2000,
+          "mean_abs_error": 0.0174,
+          "p90_abs_error": 0.0336,
+          "max_abs_error": 0.07
+        },
+        {
+          "n": 10,
+          "draws": 2000,
+          "mean_abs_error": 0.0115,
+          "p90_abs_error": 0.0245,
+          "max_abs_error": 0.0473
+        },
+        {
+          "n": 20,
+          "draws": 2000,
+          "mean_abs_error": 0.0069,
+          "p90_abs_error": 0.0141,
+          "max_abs_error": 0.0345
+        },
+        {
+          "n": 50,
+          "draws": 1,
+          "mean_abs_error": 0.0,
+          "p90_abs_error": 0.0,
+          "max_abs_error": 0.0
+        }
+      ]
+    }
+  }
+}

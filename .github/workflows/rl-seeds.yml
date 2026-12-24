@@ -1,0 +1,95 @@
+name: rl-seeds
+
+on:
+  push:
+    paths: ['machine-learning/rl-seeds/**', '.github/workflows/rl-seeds.yml']
+  pull_request:
+    paths: ['machine-learning/rl-seeds/**', '.github/workflows/rl-seeds.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/rl-seeds
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/rl-seeds/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Run the 50-seed experiment
+        run: python seeds_lab.py --out results/seeds.json
+      - name: Hand check
+        run: python hand_check.py
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Seed distributions, intervals, subset error, pairing and hand values are within bounds
+        run: |
+          python - <<'PY'
+          import json
+
+          data = json.load(open("results/seeds.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert data["settings"]["seeds"] == 50 and data["settings"]["agents_per_seed"] == 1
+          assert data["settings"]["seed_first"] == 0 and data["settings"]["seed_last"] == 49
+          assert data["settings"]["cliff_episodes"] == 500 and data["settings"]["floor_episodes"] == 2000
+          assert data["settings"]["exact_floor_value"] == 0.102
+          assert len(data["cliff"]["sarsa"]) == 50 and len(data["cliff"]["q_learning"]) == 50 and len(data["floor_q"]) == 50
+
+          s = data["summary"]["cliff"]["sarsa"]
+          q = data["summary"]["cliff"]["q_learning"]
+          assert (s["greedy_goal"]["count"], s["greedy_goal"]["of"], s["greedy_goal"]["proportion"]) == (46, 50, 0.92)
+          assert (s["greedy_goal"]["ci"]["low"], s["greedy_goal"]["ci"]["high"]) == (0.84, 0.98)
+          assert abs(s["greedy_return"]["mean"] + 23.8) <= 0.01 and abs(s["greedy_return"]["sd"] - 22.7048) <= 0.01
+          assert (s["greedy_return"]["min"], s["greedy_return"]["max"]) == (-100.0, -17.0)
+          assert abs(s["training_return"]["mean"] + 26.5276) <= 0.01 and abs(s["training_return"]["sd"] - 3.6951) <= 0.01
+          assert abs(s["training_cliff_falls_per_episode"]["mean"] - 0.0486) <= 0.005
+          assert (q["greedy_goal"]["count"], q["greedy_goal"]["proportion"]) == (50, 1.0)
+          assert (q["greedy_return"]["mean"], q["greedy_return"]["sd"]) == (-13.0, 0.0)
+          assert abs(q["training_return"]["mean"] + 49.4125) <= 0.01 and abs(q["training_return"]["sd"] - 4.7973) <= 0.01
+          assert abs(q["training_cliff_falls_per_episode"]["mean"] - 0.3283) <= 0.005
+
+          floor = data["summary"]["floor_q"]
+          assert abs(floor["value"]["mean"] - 0.0975) <= 0.002 and abs(floor["value"]["sd"] - 0.0007) <= 0.001
+          assert abs(floor["best_actions"]["mean"] - 0.8336) <= 0.01 and abs(floor["best_actions"]["sd"] - 0.05) <= 0.01
+          assert abs(floor["reaches_goal"]["mean"] - 0.9994) <= 0.002
+
+          paired = data["paired_seeds"]
+          assert (paired["training_return"]["left_wins"], paired["training_return"]["right_wins"], paired["training_return"]["ties"]) == (50, 0, 0)
+          assert abs(paired["training_return"]["mean_diff"] - 22.8849) <= 0.01
+          assert (paired["greedy_return"]["left_wins"], paired["greedy_return"]["right_wins"], paired["greedy_return"]["ties"]) == (0, 50, 0)
+          assert abs(paired["greedy_return"]["mean_diff"] + 10.8) <= 0.01
+          assert (paired["greedy_goal"]["right_wins"], paired["greedy_goal"]["ties"]) == (4, 46)
+          assert (paired["training_cliff_falls_per_episode"]["left_wins"], paired["training_cliff_falls_per_episode"]["right_wins"]) == (0, 50)
+
+          budget = data["seed_budget"]
+          train_err = {row["n"]: row for row in budget["cliff_sarsa_training_return"]["error_by_seed_count"]}
+          greedy_err = {row["n"]: row for row in budget["cliff_sarsa_greedy_return"]["error_by_seed_count"]}
+          goal_err = {row["n"]: row for row in budget["cliff_sarsa_greedy_goal"]["error_by_seed_count"]}
+          value_err = {row["n"]: row for row in budget["floor_q_value"]["error_by_seed_count"]}
+          assert abs(train_err[3]["mean_abs_error"] - 1.7054) <= 0.01 and abs(train_err[20]["mean_abs_error"] - 0.5075) <= 0.01
+          assert abs(greedy_err[3]["mean_abs_error"] - 10.2485) <= 0.05 and abs(greedy_err[3]["max_abs_error"] - 49.2) <= 0.1
+          assert abs(goal_err[3]["mean_abs_error"] - 0.1238) <= 0.005 and abs(goal_err[3]["max_abs_error"] - 0.5867) <= 0.005
+          assert abs(value_err[3]["mean_abs_error"] - 0.0003) <= 0.0002 and abs(value_err[3]["max_abs_error"] - 0.0014) <= 0.0002
+
+          assert hand["first_three_seed_training_returns"] == [-25.82, -23.995, -23.125]
+          assert (hand["first_three_mean"], hand["first_three_stdev"]) == (-24.3133, 1.3754)
+          assert hand["greedy_return_counts"] == {"-100.0": 4, "-19.0": 4, "-17.0": 42}
+          assert (hand["greedy_goal_seeds"], hand["greedy_fail_seeds"]) == (46, 4)
+          assert hand["floor_step_cost"] == -0.04 and hand["floor_slip"] == 0.2
+          print("seeds ok", s["greedy_goal"]["count"], q["greedy_goal"]["count"], floor["value"]["mean"])
+          PY

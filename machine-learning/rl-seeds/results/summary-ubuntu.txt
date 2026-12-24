@@ -1,0 +1,3 @@
+identical: True
+cliff sarsa goal 46 of 50
+floor value {'mean': 0.0975, 'sd': 0.0007, 'median': 0.0976, 'min': 0.0958, 'max': 0.0994, 'ci': {'low': 0.0973, 'high': 0.0977, 'draws': 5000}}
