@@ -7,7 +7,9 @@ Companion code for [Evaluating Anomaly Detection Models with Imbalanced Data](ht
 | `anomaly_lab.py` | Data generator with shifted, gap and cluster anomalies; five detectors; confusion, F1 and precision/recall at k |
 | `hand_check.py` | Majority, top-30 budget and 99th-percentile threshold arithmetic on 30 anomalies and 3,000 normal rows |
 | `experiments.py` | Rankings and top-k metrics, per-type recall, threshold table, prevalence table, ROC/PR curves and scatter points |
-| `tests/` | 9 tests for the hand arithmetic, helpers, rankings, types, top-100 gap recall, thresholds and prevalence |
+| `trust_the_number.py` | Precision at other anomaly shares, two detectors that ROC-AUC and average precision rank differently, sample size, thresholds from training rows, partial labels, point adjustment in time series (about 40 seconds) |
+| `quick_start.py` | The report function from the article, on tumour data |
+| `tests/` | 17 tests for the hand arithmetic, helpers, rankings, types, top-100 gap recall, thresholds and prevalence |
 | `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
 
 ## Data
@@ -20,14 +22,16 @@ The benchmark is synthetic and generated in NumPy: two normal Gaussian clusters 
 python -m pip install -r requirements.txt
 python hand_check.py
 python experiments.py
+python trust_the_number.py
+python quick_start.py
 python -m unittest discover -s tests -v
 ```
 
-The test suite runs in about a second.
+The test suite runs in a few seconds.
 
 ## What the build checks
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows, with NumPy 2.5.5 and scikit-learn 1.9.1.
 - `ruff check` is clean.
-- The 9 tests pass.
+- The 17 tests pass.
 - The JSON is checked against bounds: hand counts, benchmark shape, ranking rows, per-type top-30 counts, zero gap recall at the top 100, the threshold table and the prevalence table.

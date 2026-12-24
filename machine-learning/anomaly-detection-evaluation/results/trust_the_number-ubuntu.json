@@ -1,0 +1,183 @@
+{
+ "prevalence": {
+  "0.001": {
+   "0.5": 0.9988,
+   "0.1": 0.9889,
+   "0.01": 0.8899,
+   "0.001": 0.4447
+  },
+  "0.01": {
+   "0.5": 0.9877,
+   "0.1": 0.8989,
+   "0.01": 0.4469,
+   "0.001": 0.0741
+  },
+  "0.02": {
+   "0.5": 0.9756,
+   "0.1": 0.8163,
+   "0.01": 0.2878,
+   "0.001": 0.0385
+  },
+  "simulated, rate 0.02, share 0.01": 0.2884
+ },
+ "ranking": {
+  "steady": {
+   "roc_auc": 0.9207,
+   "average_precision": 0.2778,
+   "found": {
+    "50": 22.3,
+    "100": 32.6,
+    "200": 44.3,
+    "500": 61.8,
+    "1000": 75.3,
+    "2000": 87.1,
+    "3000": 92.5,
+    "5000": 97.4
+   }
+  },
+  "sharp": {
+   "roc_auc": 0.7982,
+   "average_precision": 0.6026,
+   "found": {
+    "50": 49.5,
+    "100": 59.3,
+    "200": 60.1,
+    "500": 61.5,
+    "1000": 63.4,
+    "2000": 67.6,
+    "3000": 71.6,
+    "5000": 79.5
+   }
+  },
+  "draws_where_roc_auc_prefers_steady": "200 of 200"
+ },
+ "sample_size": {
+  "10": {
+   "low": 0.3,
+   "high": 0.9,
+   "better_one_not_ahead": 0.4065
+  },
+  "30": {
+   "low": 0.4333,
+   "high": 0.7667,
+   "better_one_not_ahead": 0.2665
+  },
+  "100": {
+   "low": 0.5,
+   "high": 0.7,
+   "better_one_not_ahead": 0.0785
+  },
+  "300": {
+   "low": 0.5433,
+   "high": 0.6567,
+   "better_one_not_ahead": 0.006
+  },
+  "1000": {
+   "low": 0.571,
+   "high": 0.632,
+   "better_one_not_ahead": 0.0
+  }
+ },
+ "threshold": {
+  "500": {
+   "Isolation forest": {
+    "cut_from_training": 0.0104,
+    "cut_from_fresh_rows": 0.012
+   },
+   "One-class SVM": {
+    "cut_from_training": 0.025,
+    "cut_from_fresh_rows": 0.0113
+   },
+   "LOF": {
+    "cut_from_training": 0.0152,
+    "cut_from_fresh_rows": 0.014
+   },
+   "kNN distance": {
+    "cut_from_training": 0.016,
+    "cut_from_fresh_rows": 0.0134
+   },
+   "Mahalanobis": {
+    "cut_from_training": 0.0119,
+    "cut_from_fresh_rows": 0.0121
+   },
+   "kNN distance, row not its own neighbour": {
+    "cut_from_training": 0.0119,
+    "cut_from_fresh_rows": 0.0119
+   }
+  },
+  "5000": {
+   "Isolation forest": {
+    "cut_from_training": 0.0102,
+    "cut_from_fresh_rows": 0.0098
+   },
+   "One-class SVM": {
+    "cut_from_training": 0.0115,
+    "cut_from_fresh_rows": 0.0104
+   },
+   "LOF": {
+    "cut_from_training": 0.0118,
+    "cut_from_fresh_rows": 0.0103
+   },
+   "kNN distance": {
+    "cut_from_training": 0.0122,
+    "cut_from_fresh_rows": 0.0102
+   },
+   "Mahalanobis": {
+    "cut_from_training": 0.0104,
+    "cut_from_fresh_rows": 0.0103
+   },
+   "kNN distance, row not its own neighbour": {
+    "cut_from_training": 0.0098,
+    "cut_from_fresh_rows": 0.0098
+   }
+  }
+ },
+ "partial_labels": {
+  "recall_measured": 0.9917,
+  "recall_true": 0.5623,
+  "precision_measured": 0.4958,
+  "precision_true": 0.5623,
+  "recall_of_subtle": 0.133
+ },
+ "point_adjustment": {
+  "0.005": {
+   "f1": 0.0093,
+   "f1_adjusted": 0.502
+  },
+  "0.01": {
+   "f1": 0.0165,
+   "f1_adjusted": 0.6815
+  },
+  "0.02": {
+   "f1": 0.0284,
+   "f1_adjusted": 0.7699
+  },
+  "0.05": {
+   "f1": 0.0494,
+   "f1_adjusted": 0.6747
+  }
+ },
+ "ranking_of_five": {
+  "Isolation forest": {
+   "ap_all_types": 0.4948,
+   "ap_without_gap": 0.7298
+  },
+  "One-class SVM": {
+   "ap_all_types": 0.7178,
+   "ap_without_gap": 0.9984
+  },
+  "LOF": {
+   "ap_all_types": 0.6762,
+   "ap_without_gap": 0.997
+  },
+  "kNN distance": {
+   "ap_all_types": 0.6942,
+   "ap_without_gap": 0.9998
+  },
+  "Mahalanobis": {
+   "ap_all_types": 0.6695,
+   "ap_without_gap": 1.0
+  },
+  "normal_rows_in_thinner_places_than_the_gap_centre": 0.0818
+ }
+}

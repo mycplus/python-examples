@@ -7,8 +7,16 @@ test_types_at_top_30 (test_anomaly_evaluation.TestBenchmark.test_types_at_top_30
 test_alert_policies (test_anomaly_evaluation.TestHand.test_alert_policies) ... ok
 test_confusion_and_f1 (test_anomaly_evaluation.TestHelpers.test_confusion_and_f1) ... ok
 test_precision_recall_at_k (test_anomaly_evaluation.TestHelpers.test_precision_recall_at_k) ... ok
+test_cut_from_training_rows_is_too_low (test_trust_the_number.TestTrust.test_cut_from_training_rows_is_too_low) ... ok
+test_f1 (test_trust_the_number.TestTrust.test_f1) ... ok
+test_few_anomalies_give_wide_ranges (test_trust_the_number.TestTrust.test_few_anomalies_give_wide_ranges) ... ok
+test_formula_agrees_with_counting (test_trust_the_number.TestTrust.test_formula_agrees_with_counting) ... ok
+test_partial_labels_flatter_recall (test_trust_the_number.TestTrust.test_partial_labels_flatter_recall) ... ok
+test_point_adjustment_rewards_random_alarms (test_trust_the_number.TestTrust.test_point_adjustment_rewards_random_alarms) ... ok
+test_precision_by_hand (test_trust_the_number.TestTrust.test_precision_by_hand) ... ok
+test_roc_auc_and_average_precision_disagree (test_trust_the_number.TestTrust.test_roc_auc_and_average_precision_disagree) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.591s
+Ran 17 tests in 2.516s
 
 OK

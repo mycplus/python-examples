@@ -1,0 +1,7 @@
+anomalies in the test set   66%
+ROC-AUC                     0.96
+average precision           0.97  (random: 0.66)
+recall                      86%  (range 82% to 91%)
+false alarm rate            8.4%
+precision in the test set   95%
+precision at 1% anomalies  9%

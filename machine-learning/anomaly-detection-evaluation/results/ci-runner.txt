@@ -1,0 +1,12 @@
+GitHub Actions, workflow anomaly-detection-evaluation, run 50509316531, commit 4617717, 2026-12-19 (before trust_the_number.py was added)
+numpy 2.5.5, scikit-learn 1.9.1. Every job: ruff clean, 9 tests OK, bounds check passed
+
+job           os              python   hand check and experiments
+155849839763  ubuntu-24.04    3.12.16  identical
+155849839801  ubuntu-24.04    3.13.18  identical
+155849839777  ubuntu-24.04    3.14.10  identical
+155849839834  windows-latest  3.12.10  identical
+155849839435  windows-latest  3.13.17  identical
+155849839859  windows-latest  3.14.11  identical
+
+The author's Windows 11 capture is also identical.
