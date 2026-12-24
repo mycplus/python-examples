@@ -8,11 +8,21 @@ test_label_permutation_invariance (test_clustering_metrics.TestProperties.test_l
 test_matches_sklearn_on_random_partitions (test_clustering_metrics.TestProperties.test_matches_sklearn_on_random_partitions) ... ok
 test_singleton_silhouette_is_zero (test_clustering_metrics.TestProperties.test_singleton_silhouette_is_zero) ... ok
 test_circles (test_clustering_metrics.TestShapes.test_circles) ... ok
-test_moons (test_clustering_metrics.TestShapes.test_moons) ... /root/venv/lib/python3.12/site-packages/sklearn/manifold/_spectral_embedding.py:325: UserWarning: Graph is not fully connected, spectral embedding may not work as expected.
+test_moons (test_clustering_metrics.TestShapes.test_moons) ... /home/claude/tv/lib/python3.13/site-packages/sklearn/manifold/_spectral_embedding.py:325: UserWarning: Graph is not fully connected, spectral embedding may not work as expected.
   warnings.warn(
 ok
+test_baseline_separates_groups_from_none (test_metrics_in_use.TestInUse.test_baseline_separates_groups_from_none) ... ok
+test_kinds_of_error (test_metrics_in_use.TestInUse.test_kinds_of_error) ... ok
+test_moons_reward_the_wrong_split (test_metrics_in_use.TestInUse.test_moons_reward_the_wrong_split) ... ok
+test_noise_label_lowers_the_score (test_metrics_in_use.TestInUse.test_noise_label_lowers_the_score) ... ok
+test_only_adjusted_scores_stay_at_zero (test_metrics_in_use.TestInUse.test_only_adjusted_scores_stay_at_zero) ... ok
+test_plain_box_is_fooled_by_correlated_columns (test_metrics_in_use.TestInUse.test_plain_box_is_fooled_by_correlated_columns) ... ok
+test_quick_start_baseline (test_metrics_in_use.TestInUse.test_quick_start_baseline) ... ok
+test_scaling_reverses_the_ranking (test_metrics_in_use.TestInUse.test_scaling_reverses_the_ranking) ... ok
+test_silhouette_always_picks_something (test_metrics_in_use.TestInUse.test_silhouette_always_picks_something) ... ok
+test_true_uneven_groups_do_not_win (test_metrics_in_use.TestInUse.test_true_uneven_groups_do_not_win) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.655s
+Ran 21 tests in 2.955s
 
 OK

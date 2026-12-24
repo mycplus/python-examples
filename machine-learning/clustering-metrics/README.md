@@ -7,7 +7,9 @@ Companion code for [Clustering Metrics: Silhouette Score, Davies-Bouldin Index, 
 | `cluster_metrics.py` | Silhouette, Davies-Bouldin, adjusted Rand index and arithmetic-normalised NMI, plus the contingency table and pairwise distances |
 | `hand_check.py` | Four points, three partitions and all four metrics, with a scikit-learn cross-check |
 | `experiments.py` | The three-blob k sweep, moons and circles with KMeans, spectral and single-linkage clustering, the digits k sweep and the random-label chance table |
-| `tests/` | 11 tests for the hand table, identities, permutation invariance, singleton handling, blobs, moons, circles, a digits row and chance |
+| `metrics_in_use.py` | Where the scores mislead: choosing k, data without groups and a baseline for it, uneven sizes, moons, scaling, DBSCAN noise labels, chance, kinds of error, sampling (about 75 seconds) |
+| `quick_start.py` | The snippet from the article: k-means on the wine data, next to the baseline without groups |
+| `tests/` | 21 tests for the hand table, identities, permutation invariance, singleton handling, blobs, moons, circles, a digits row and chance |
 | `results/` | Captured output and JSON from Windows 11 and Ubuntu 24.04.5 |
 
 ## Data
@@ -20,6 +22,8 @@ Synthetic three-blob, two-moon and two-circle data, the scikit-learn digits set 
 python -m pip install -r requirements.txt
 python hand_check.py
 python experiments.py
+python metrics_in_use.py
+python quick_start.py
 python -m unittest discover -s tests -v
 ```
 
@@ -27,5 +31,5 @@ python -m unittest discover -s tests -v
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows, with NumPy 2.5.5 and scikit-learn 1.9.1.
 - `ruff check` is clean.
-- The 11 tests pass.
+- The 21 tests pass.
 - The JSON is checked against bounds: the hand table, the blobs k = 2 to 6 rows, the moons and circles rows, the digits best k per metric, the random-label means and the moon scatter data.

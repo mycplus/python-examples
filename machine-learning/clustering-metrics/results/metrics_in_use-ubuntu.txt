@@ -1,0 +1,57 @@
+timing (varies): full 3.89 s, sample 0.011 s
+== choosing_k
+  5 clear groups: {'silhouette_picks': {'5': 20}, 'davies_bouldin_picks': {'5': 20}, 'best_silhouette_mean': 0.7145, 'mean_silhouette_by_k': {'2': 0.4764, '3': 0.5086, '4': 0.5862, '5': 0.7145, '6': 0.6377, '7': 0.5601, '8': 0.4838}}
+  5 overlapping groups: {'silhouette_picks': {'5': 20}, 'davies_bouldin_picks': {'5': 20}, 'best_silhouette_mean': 0.4887, 'mean_silhouette_by_k': {'2': 0.4177, '3': 0.4132, '4': 0.4322, '5': 0.4887, '6': 0.4499, '7': 0.4122, '8': 0.3843}}
+  1 large and 2 small groups: {'silhouette_picks': {'2': 20}, 'davies_bouldin_picks': {'2': 20}, 'best_silhouette_mean': 0.6662, 'mean_silhouette_by_k': {'2': 0.6662, '3': 0.3848, '4': 0.4, '5': 0.4031, '6': 0.3956, '7': 0.3919, '8': 0.401}}
+  2 moons: {'silhouette_picks': {'7': 1, '8': 19}, 'davies_bouldin_picks': {'8': 20}, 'best_silhouette_mean': 0.5295, 'mean_silhouette_by_k': {'2': 0.4894, '3': 0.426, '4': 0.4567, '5': 0.4837, '6': 0.5105, '7': 0.5175, '8': 0.5295}}
+  no groups, even square: {'silhouette_picks': {'3': 2, '4': 17, '8': 1}, 'davies_bouldin_picks': {'4': 14, '6': 2, '7': 1, '8': 3}, 'best_silhouette_mean': 0.4117, 'mean_silhouette_by_k': {'2': 0.3627, '3': 0.3915, '4': 0.4105, '5': 0.3934, '6': 0.3831, '7': 0.3823, '8': 0.3821}}
+  no groups, round cloud: {'silhouette_picks': {'3': 11, '4': 1, '6': 5, '7': 1, '8': 2}, 'davies_bouldin_picks': {'6': 11, '7': 3, '8': 6}, 'best_silhouette_mean': 0.3453, 'mean_silhouette_by_k': {'2': 0.3204, '3': 0.3404, '4': 0.3248, '5': 0.3251, '6': 0.3364, '7': 0.3317, '8': 0.333}}
+== against_baseline
+  5 clear groups: {'k': 5, 'silhouette': 0.7092, 'baseline': 0.4057, 'above_baseline': '20 of 20', 'plain_box_baseline': 0.411, 'above_plain_box': '20 of 20'}
+  5 overlapping groups: {'k': 5, 'silhouette': 0.4812, 'baseline': 0.4082, 'above_baseline': '20 of 20', 'plain_box_baseline': 0.4122, 'above_plain_box': '20 of 20'}
+  no groups, even square: {'k': 4, 'silhouette': 0.4098, 'baseline': 0.4283, 'above_baseline': '1 of 20', 'plain_box_baseline': 0.4284, 'above_plain_box': '1 of 20'}
+  no groups, round cloud: {'k': 3, 'silhouette': 0.3422, 'baseline': 0.4084, 'above_baseline': '0 of 20', 'plain_box_baseline': 0.4068, 'above_plain_box': '0 of 20'}
+  no groups, correlated columns: {'k': 3, 'silhouette': 0.3062, 'baseline': 0.3804, 'above_baseline': '0 of 20', 'plain_box_baseline': 0.1706, 'above_plain_box': '20 of 20'}
+== moons
+  kmeans: {'silhouette': 0.4887, 'davies_bouldin': 0.78, 'ari': 0.2408}
+  dbscan: {'clusters': 2, 'silhouette': 0.3285, 'davies_bouldin': 1.1651, 'ari': 1.0, 'negative_points': 50, 'points': 300}
+== wine_scaling
+  raw: {'2': {'silhouette': 0.6569, 'davies_bouldin': 0.4788, 'ari': 0.3694}, '3': {'silhouette': 0.5711, 'davies_bouldin': 0.5342, 'ari': 0.3711}, '4': {'silhouette': 0.562, 'davies_bouldin': 0.5443, 'ari': 0.3034}}
+  standardised: {'2': {'silhouette': 0.2683, 'davies_bouldin': 1.4482, 'ari': 0.3887}, '3': {'silhouette': 0.2849, 'davies_bouldin': 1.3892, 'ari': 0.8975}, '4': {'silhouette': 0.2457, 'davies_bouldin': 1.7653, 'ari': 0.707}}
+== iris
+  2: {'silhouette': 0.681, 'ari': 0.5399}
+  3: {'silhouette': 0.5528, 'ari': 0.7302}
+  4: {'silhouette': 0.4981, 'ari': 0.6498}
+  true species: {'silhouette': 0.5035, 'ari': 1.0}
+== digits
+  picks: {'silhouette': {'9': 9, '17': 1}, 'davies_bouldin': {'9': 10}, 'ari': {'11': 5, '12': 4, '13': 1}, 'nmi': {'14': 3, '15': 3, '16': 2, '17': 2}, 'ami': {'14': 3, '15': 3, '16': 2, '17': 2}}
+  silhouette_of_true_digits: 0.1629
+== noise_label
+  clusters: 3.05
+  noise_points: 38.55
+  silhouette_with_noise_as_cluster: 0.61
+  silhouette_without_noise: 0.7645
+== chance
+  2: {'rand': 0.5, 'ari': 0.0, 'nmi': 0.007, 'ami': 0.0}
+  5: {'rand': 0.503, 'ari': 0.0, 'nmi': 0.018, 'ami': 0.0}
+  10: {'rand': 0.504, 'ari': 0.0, 'nmi': 0.033, 'ami': 0.0}
+  20: {'rand': 0.504, 'ari': 0.0, 'nmi': 0.063, 'ami': 0.0}
+  50: {'rand': 0.505, 'ari': 0.0, 'nmi': 0.132, 'ami': 0.0}
+== kinds_of_error
+  a small group merged into the large one: {'ari': 0.6324, 'ami': 0.6684, 'purity': 0.95}
+  the large group cut in half: {'ari': 0.2722, 'ami': 0.5564, 'purity': 1.0}
+  everything in one cluster: {'ari': 0.0, 'ami': 0.0, 'purity': 0.9}
+== uneven_groups
+  silhouette_of_true_groups: 0.5892
+  silhouette_kmeans_2: 0.6662
+  silhouette_kmeans_3: 0.3848
+  ari_kmeans_3: 0.3451
+== per_point
+  mean: 0.3866
+  clusters: [{'size': 166, 'silhouette': 0.3137, 'negative': 1}, {'size': 134, 'silhouette': 0.3434, 'negative': 0}, {'size': 60, 'silhouette': 0.6849, 'negative': 0}]
+== sampling
+  rows: 20000
+  sample: 1000
+  full: 0.7155
+  lowest_of_50: 0.7076
+  highest_of_50: 0.728

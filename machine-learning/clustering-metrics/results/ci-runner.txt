@@ -1,0 +1,12 @@
+GitHub Actions, workflow clustering-metrics, run 50502955413, commit 3ef68c4, 2026-12-19 (before metrics_in_use.py was added)
+numpy 2.5.5, scikit-learn 1.9.1. Every job: ruff clean, 11 tests OK, bounds check passed
+
+job           os              python   hand check and experiments
+155830138727  ubuntu-24.04    3.12.16  identical (30 lines)
+155830138555  ubuntu-24.04    3.13.18  identical
+155830138610  ubuntu-24.04    3.14.10  identical
+155830138500  windows-latest  3.12.10  identical
+155830138344  windows-latest  3.13.17  identical
+155830138550  windows-latest  3.14.11  identical
+
+The author's Windows 11 capture is also identical.

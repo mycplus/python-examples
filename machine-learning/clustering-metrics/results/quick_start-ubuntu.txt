@@ -1,0 +1,4 @@
+k 2  silhouette 0.268  no groups 0.188  Davies-Bouldin 1.45  sizes [113  65]
+k 3  silhouette 0.285  no groups 0.163  Davies-Bouldin 1.39  sizes [65 51 62]
+k 4  silhouette 0.246  no groups 0.157  Davies-Bouldin 1.77  sizes [51 37 58 32]
+k 5  silhouette 0.203  no groups 0.158  Davies-Bouldin 1.82  sizes [27 59 33 29 30]
