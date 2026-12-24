@@ -1,0 +1,25 @@
+{
+  "seed": 0,
+  "test_rows": 36,
+  "majority_class": 1,
+  "majority_correct": 15,
+  "majority_accuracy": 0.4167,
+  "majority_class_f1_numerator": 30,
+  "majority_class_f1_denominator": 51,
+  "majority_class_f1": 0.5882,
+  "majority_macro_f1": 0.1961,
+  "logistic_correct": 34,
+  "knn_correct": 32,
+  "tree_correct": 23,
+  "logistic_accuracy": 0.9444,
+  "knn_accuracy": 0.8889,
+  "tree_accuracy": 0.6389,
+  "logistic_validation": 1.0,
+  "knn_validation": 1.0,
+  "tree_validation": 0.9722,
+  "classes": [
+    "class_0",
+    "class_1",
+    "class_2"
+  ]
+}

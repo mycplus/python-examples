@@ -1,0 +1,93 @@
+name: fair-benchmarking
+
+on:
+  push:
+    paths: ['machine-learning/fair-benchmarking/**', '.github/workflows/fair-benchmarking.yml']
+  pull_request:
+    paths: ['machine-learning/fair-benchmarking/**', '.github/workflows/fair-benchmarking.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/fair-benchmarking
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/fair-benchmarking/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Run benchmark
+        run: python benchmark_lab.py --out results/benchmark.json
+      - name: Hand check
+        run: python hand_check.py
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Dataset, paired splits, budgets, spreads, wins and timing are within bounds
+        run: |
+          python - <<'PY'
+          import json
+
+          data = json.load(open("results/benchmark.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert data["dataset"] == {"name": "wine", "rows": 178, "features": 13, "classes": ["class_0", "class_1", "class_2"], "counts": [59, 71, 48], "majority_overall": 0.3989}
+          assert data["split_sizes"] == {"train": 106, "validation": 36, "test": 36}
+          budget = data["budget"]
+          assert (budget["splits"], budget["candidates_per_model"], budget["test_rows_per_split"]) == (20, 12, 36)
+          assert (budget["candidate_fit_per_model"], budget["refits_per_model"], budget["fits_per_model"], budget["total_fits"]) == (240, 20, 260, 780)
+          assert budget["candidate_grid_sizes"] == {"logistic": 12, "knn": 12, "tree": 12}
+          assert len(data["per_split"]) == 20 and [row["seed"] for row in data["per_split"]] == list(range(20))
+
+          summary = data["summary"]
+          models = summary["models"]
+          assert abs(models["logistic"]["accuracy"]["mean"] - 0.9667) <= 0.005
+          assert abs(models["knn"]["accuracy"]["mean"] - 0.9389) <= 0.005
+          assert abs(models["tree"]["accuracy"]["mean"] - 0.8917) <= 0.005
+          assert abs(models["logistic"]["accuracy"]["sd"] - 0.0356) <= 0.005
+          assert abs(models["tree"]["accuracy"]["sd"] - 0.0854) <= 0.01
+          assert abs(models["logistic"]["macro_f1"]["mean"] - 0.9682) <= 0.005
+          assert abs(models["knn"]["macro_f1"]["mean"] - 0.9407) <= 0.005
+          assert abs(models["tree"]["macro_f1"]["mean"] - 0.8903) <= 0.005
+          assert abs(summary["majority"]["accuracy"]["mean"] - 0.4014) <= 0.005
+          assert abs(summary["majority"]["macro_f1"]["mean"] - 0.1909) <= 0.005
+          pairs = {f"{pair['left']}-{pair['right']}": pair for pair in summary["pairs"]}
+          assert abs(pairs["logistic-knn"]["mean_accuracy_diff"] - 0.0278) <= 0.005
+          assert (pairs["logistic-knn"]["left_wins"], pairs["logistic-knn"]["right_wins"], pairs["logistic-knn"]["ties"]) == (14, 2, 4)
+          assert abs(pairs["logistic-tree"]["mean_accuracy_diff"] - 0.075) <= 0.005
+          assert (pairs["logistic-tree"]["left_wins"], pairs["logistic-tree"]["right_wins"], pairs["logistic-tree"]["ties"]) == (15, 0, 5)
+          assert abs(pairs["knn-tree"]["mean_accuracy_diff"] - 0.0472) <= 0.005
+          assert (pairs["knn-tree"]["left_wins"], pairs["knn-tree"]["right_wins"], pairs["knn-tree"]["ties"]) == (12, 6, 2)
+          for pair in summary["pairs"]:
+              assert pair["left_wins"] + pair["right_wins"] + pair["ties"] == 20
+
+          assert hand["test_rows"] == 36 and hand["majority_class"] == 1 and hand["majority_correct"] == 15
+          assert hand["majority_accuracy"] == 0.4167 and hand["majority_class_f1"] == 0.5882 and hand["majority_macro_f1"] == 0.1961
+          assert (hand["logistic_correct"], hand["knn_correct"], hand["tree_correct"]) == (34, 32, 23)
+          assert (hand["logistic_accuracy"], hand["knn_accuracy"], hand["tree_accuracy"]) == (0.9444, 0.8889, 0.6389)
+
+          first = data["per_split"][0]
+          assert first["majority_correct"] == 15 and first["models"]["logistic"]["candidate"] == 4
+          assert first["models"]["logistic"]["params"] == {"C": 0.01, "class_weight": "balanced"}
+          assert first["models"]["knn"]["params"] == {"n_neighbors": 1, "weights": "uniform"}
+          assert first["models"]["tree"]["params"] == {"max_depth": 3, "min_samples_leaf": 5}
+
+          timing = {name: data["timing"]["by_model"][name]["seconds"] for name in ("logistic", "knn", "tree")}
+          assert all(value >= 0.0 for value in timing.values())
+          assert timing["logistic"] > timing["tree"] * 1.3, timing
+          assert len(data["timing"]["by_model"]["logistic"]["times"]) == data["timing"]["repeat"] == 7
+          print("benchmark ok", data["dataset"]["rows"], models["logistic"]["accuracy"]["mean"], hand["majority_correct"], timing)
+          PY

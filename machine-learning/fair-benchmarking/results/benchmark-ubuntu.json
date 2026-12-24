@@ -1,0 +1,1230 @@
+{
+  "dataset": {
+    "name": "wine",
+    "rows": 178,
+    "features": 13,
+    "classes": [
+      "class_0",
+      "class_1",
+      "class_2"
+    ],
+    "counts": [
+      59,
+      71,
+      48
+    ],
+    "majority_overall": 0.3989
+  },
+  "budget": {
+    "splits": 20,
+    "candidates_per_model": 12,
+    "candidate_fit_per_model": 240,
+    "refits_per_model": 20,
+    "fits_per_model": 260,
+    "total_fits": 780,
+    "test_rows_per_split": 36,
+    "train_rows_per_split": 106,
+    "validation_rows_per_split": 36,
+    "selection": "accuracy on validation",
+    "tie_break": "first candidate in grid order",
+    "candidate_grid_sizes": {
+      "logistic": 12,
+      "knn": 12,
+      "tree": 12
+    },
+    "grids": {
+      "logistic": [
+        {
+          "model__C": 0.001,
+          "model__class_weight": null
+        },
+        {
+          "model__C": 0.001,
+          "model__class_weight": "balanced"
+        },
+        {
+          "model__C": 0.01,
+          "model__class_weight": null
+        },
+        {
+          "model__C": 0.01,
+          "model__class_weight": "balanced"
+        },
+        {
+          "model__C": 0.1,
+          "model__class_weight": null
+        },
+        {
+          "model__C": 0.1,
+          "model__class_weight": "balanced"
+        },
+        {
+          "model__C": 1.0,
+          "model__class_weight": null
+        },
+        {
+          "model__C": 1.0,
+          "model__class_weight": "balanced"
+        },
+        {
+          "model__C": 10.0,
+          "model__class_weight": null
+        },
+        {
+          "model__C": 10.0,
+          "model__class_weight": "balanced"
+        },
+        {
+          "model__C": 100.0,
+          "model__class_weight": null
+        },
+        {
+          "model__C": 100.0,
+          "model__class_weight": "balanced"
+        }
+      ],
+      "knn": [
+        {
+          "model__n_neighbors": 1,
+          "model__weights": "uniform"
+        },
+        {
+          "model__n_neighbors": 1,
+          "model__weights": "distance"
+        },
+        {
+          "model__n_neighbors": 3,
+          "model__weights": "uniform"
+        },
+        {
+          "model__n_neighbors": 3,
+          "model__weights": "distance"
+        },
+        {
+          "model__n_neighbors": 5,
+          "model__weights": "uniform"
+        },
+        {
+          "model__n_neighbors": 5,
+          "model__weights": "distance"
+        },
+        {
+          "model__n_neighbors": 7,
+          "model__weights": "uniform"
+        },
+        {
+          "model__n_neighbors": 7,
+          "model__weights": "distance"
+        },
+        {
+          "model__n_neighbors": 9,
+          "model__weights": "uniform"
+        },
+        {
+          "model__n_neighbors": 9,
+          "model__weights": "distance"
+        },
+        {
+          "model__n_neighbors": 11,
+          "model__weights": "uniform"
+        },
+        {
+          "model__n_neighbors": 11,
+          "model__weights": "distance"
+        }
+      ],
+      "tree": [
+        {
+          "model__max_depth": 2,
+          "model__min_samples_leaf": 1
+        },
+        {
+          "model__max_depth": 2,
+          "model__min_samples_leaf": 5
+        },
+        {
+          "model__max_depth": 3,
+          "model__min_samples_leaf": 1
+        },
+        {
+          "model__max_depth": 3,
+          "model__min_samples_leaf": 5
+        },
+        {
+          "model__max_depth": 4,
+          "model__min_samples_leaf": 1
+        },
+        {
+          "model__max_depth": 4,
+          "model__min_samples_leaf": 5
+        },
+        {
+          "model__max_depth": 5,
+          "model__min_samples_leaf": 1
+        },
+        {
+          "model__max_depth": 5,
+          "model__min_samples_leaf": 5
+        },
+        {
+          "model__max_depth": 6,
+          "model__min_samples_leaf": 1
+        },
+        {
+          "model__max_depth": 6,
+          "model__min_samples_leaf": 5
+        },
+        {
+          "model__max_depth": null,
+          "model__min_samples_leaf": 1
+        },
+        {
+          "model__max_depth": null,
+          "model__min_samples_leaf": 5
+        }
+      ]
+    }
+  },
+  "split_sizes": {
+    "train": 106,
+    "validation": 36,
+    "test": 36
+  },
+  "per_split": [
+    {
+      "seed": 0,
+      "majority_class": 1,
+      "majority_correct": 15,
+      "majority_accuracy": 0.4167,
+      "majority_macro_f1": 0.1961,
+      "models": {
+        "logistic": {
+          "candidate": 4,
+          "params": {
+            "C": 0.01,
+            "class_weight": "balanced"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9505
+        },
+        "knn": {
+          "candidate": 1,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 32,
+          "test_rows": 36,
+          "test_accuracy": 0.8889,
+          "test_macro_f1": 0.9011
+        },
+        "tree": {
+          "candidate": 4,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 5
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 23,
+          "test_rows": 36,
+          "test_accuracy": 0.6389,
+          "test_macro_f1": 0.6095
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 7,
+          "params": {
+            "C": 1.0,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9718
+        },
+        "knn": {
+          "candidate": 1,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9452
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9167,
+          "test_correct": 32,
+          "test_rows": 36,
+          "test_accuracy": 0.8889,
+          "test_macro_f1": 0.8948
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "majority_class": 1,
+      "majority_correct": 15,
+      "majority_accuracy": 0.4167,
+      "majority_macro_f1": 0.1961,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        },
+        "knn": {
+          "candidate": 3,
+          "params": {
+            "n_neighbors": 3,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9453
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9167,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9748
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "majority_class": 1,
+      "majority_correct": 15,
+      "majority_accuracy": 0.4167,
+      "majority_macro_f1": 0.1961,
+      "models": {
+        "logistic": {
+          "candidate": 5,
+          "params": {
+            "C": 0.1,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        },
+        "knn": {
+          "candidate": 9,
+          "params": {
+            "n_neighbors": 9,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9453
+        },
+        "tree": {
+          "candidate": 5,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.8056,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9696
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "majority_class": 1,
+      "majority_correct": 15,
+      "majority_accuracy": 0.4167,
+      "majority_macro_f1": 0.1961,
+      "models": {
+        "logistic": {
+          "candidate": 9,
+          "params": {
+            "C": 10.0,
+            "class_weight": null
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        },
+        "knn": {
+          "candidate": 6,
+          "params": {
+            "n_neighbors": 5,
+            "weights": "distance"
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9198
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 4,
+          "params": {
+            "C": 0.01,
+            "class_weight": "balanced"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9185
+        },
+        "knn": {
+          "candidate": 5,
+          "params": {
+            "n_neighbors": 5,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9452
+        },
+        "tree": {
+          "candidate": 1,
+          "params": {
+            "max_depth": 2,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9167,
+          "test_correct": 29,
+          "test_rows": 36,
+          "test_accuracy": 0.8056,
+          "test_macro_f1": 0.8004
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "majority_class": 1,
+      "majority_correct": 15,
+      "majority_accuracy": 0.4167,
+      "majority_macro_f1": 0.1961,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9453
+        },
+        "knn": {
+          "candidate": 7,
+          "params": {
+            "n_neighbors": 7,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9198
+        },
+        "tree": {
+          "candidate": 5,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9167,
+          "test_correct": 32,
+          "test_rows": 36,
+          "test_accuracy": 0.8889,
+          "test_macro_f1": 0.8941
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        },
+        "knn": {
+          "candidate": 1,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9718
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9718
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 5,
+          "params": {
+            "C": 0.1,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9441
+        },
+        "knn": {
+          "candidate": 1,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9164
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9441
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "majority_class": 1,
+      "majority_correct": 15,
+      "majority_accuracy": 0.4167,
+      "majority_macro_f1": 0.1961,
+      "models": {
+        "logistic": {
+          "candidate": 4,
+          "params": {
+            "C": 0.01,
+            "class_weight": "balanced"
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9505
+        },
+        "knn": {
+          "candidate": 1,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9198
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.8889,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9453
+        }
+      }
+    },
+    {
+      "seed": 10,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        },
+        "knn": {
+          "candidate": 5,
+          "params": {
+            "n_neighbors": 5,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9487
+        },
+        "tree": {
+          "candidate": 1,
+          "params": {
+            "max_depth": 2,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.8611,
+          "test_correct": 28,
+          "test_rows": 36,
+          "test_accuracy": 0.7778,
+          "test_macro_f1": 0.7597
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.974
+        },
+        "knn": {
+          "candidate": 1,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9718
+        },
+        "tree": {
+          "candidate": 1,
+          "params": {
+            "max_depth": 2,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 31,
+          "test_rows": 36,
+          "test_accuracy": 0.8611,
+          "test_macro_f1": 0.8548
+        }
+      }
+    },
+    {
+      "seed": 12,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9743
+        },
+        "knn": {
+          "candidate": 5,
+          "params": {
+            "n_neighbors": 5,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9743
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 32,
+          "test_rows": 36,
+          "test_accuracy": 0.8889,
+          "test_macro_f1": 0.8924
+        }
+      }
+    },
+    {
+      "seed": 13,
+      "majority_class": 1,
+      "majority_correct": 15,
+      "majority_accuracy": 0.4167,
+      "majority_macro_f1": 0.1961,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9752
+        },
+        "knn": {
+          "candidate": 3,
+          "params": {
+            "n_neighbors": 3,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9163
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9444,
+          "test_correct": 32,
+          "test_rows": 36,
+          "test_accuracy": 0.8889,
+          "test_macro_f1": 0.891
+        }
+      }
+    },
+    {
+      "seed": 14,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9484
+        },
+        "knn": {
+          "candidate": 5,
+          "params": {
+            "n_neighbors": 5,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9164
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.8889,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9201
+        }
+      }
+    },
+    {
+      "seed": 15,
+      "majority_class": 1,
+      "majority_correct": 15,
+      "majority_accuracy": 0.4167,
+      "majority_macro_f1": 0.1961,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        },
+        "knn": {
+          "candidate": 5,
+          "params": {
+            "n_neighbors": 5,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9129
+        }
+      }
+    },
+    {
+      "seed": 16,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 5,
+          "params": {
+            "C": 0.1,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        },
+        "knn": {
+          "candidate": 1,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9452
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.8889,
+          "test_correct": 36,
+          "test_rows": 36,
+          "test_accuracy": 1.0,
+          "test_macro_f1": 1.0
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 2,
+          "params": {
+            "C": 0.001,
+            "class_weight": "balanced"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 31,
+          "test_rows": 36,
+          "test_accuracy": 0.8611,
+          "test_macro_f1": 0.864
+        },
+        "knn": {
+          "candidate": 3,
+          "params": {
+            "n_neighbors": 3,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 33,
+          "test_rows": 36,
+          "test_accuracy": 0.9167,
+          "test_macro_f1": 0.9185
+        },
+        "tree": {
+          "candidate": 1,
+          "params": {
+            "max_depth": 2,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9167,
+          "test_correct": 31,
+          "test_rows": 36,
+          "test_accuracy": 0.8611,
+          "test_macro_f1": 0.8602
+        }
+      }
+    },
+    {
+      "seed": 18,
+      "majority_class": 1,
+      "majority_correct": 15,
+      "majority_accuracy": 0.4167,
+      "majority_macro_f1": 0.1961,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 0.9167,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9752
+        },
+        "knn": {
+          "candidate": 3,
+          "params": {
+            "n_neighbors": 3,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 0.8889,
+          "test_correct": 34,
+          "test_rows": 36,
+          "test_accuracy": 0.9444,
+          "test_macro_f1": 0.9505
+        },
+        "tree": {
+          "candidate": 3,
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9167,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9752
+        }
+      }
+    },
+    {
+      "seed": 19,
+      "majority_class": 1,
+      "majority_correct": 14,
+      "majority_accuracy": 0.3889,
+      "majority_macro_f1": 0.1867,
+      "models": {
+        "logistic": {
+          "candidate": 3,
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 35,
+          "test_rows": 36,
+          "test_accuracy": 0.9722,
+          "test_macro_f1": 0.9718
+        },
+        "knn": {
+          "candidate": 1,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "uniform"
+          },
+          "validation_accuracy": 1.0,
+          "test_correct": 31,
+          "test_rows": 36,
+          "test_accuracy": 0.8611,
+          "test_macro_f1": 0.863
+        },
+        "tree": {
+          "candidate": 1,
+          "params": {
+            "max_depth": 2,
+            "min_samples_leaf": 1
+          },
+          "validation_accuracy": 0.9722,
+          "test_correct": 29,
+          "test_rows": 36,
+          "test_accuracy": 0.8056,
+          "test_macro_f1": 0.8152
+        }
+      }
+    }
+  ],
+  "summary": {
+    "models": {
+      "logistic": {
+        "accuracy": {
+          "mean": 0.9667,
+          "sd": 0.0356,
+          "min": 0.8611,
+          "max": 1.0
+        },
+        "macro_f1": {
+          "mean": 0.9682,
+          "sd": 0.0346,
+          "min": 0.864,
+          "max": 1.0
+        }
+      },
+      "knn": {
+        "accuracy": {
+          "mean": 0.9389,
+          "sd": 0.0344,
+          "min": 0.8611,
+          "max": 1.0
+        },
+        "macro_f1": {
+          "mean": 0.9407,
+          "sd": 0.0333,
+          "min": 0.863,
+          "max": 1.0
+        }
+      },
+      "tree": {
+        "accuracy": {
+          "mean": 0.8917,
+          "sd": 0.0854,
+          "min": 0.6389,
+          "max": 1.0
+        },
+        "macro_f1": {
+          "mean": 0.8903,
+          "sd": 0.0916,
+          "min": 0.6095,
+          "max": 1.0
+        }
+      }
+    },
+    "pairs": [
+      {
+        "left": "logistic",
+        "right": "knn",
+        "mean_accuracy_diff": 0.0278,
+        "sd_accuracy_diff": 0.036,
+        "left_wins": 14,
+        "right_wins": 2,
+        "ties": 4,
+        "mean_macro_f1_diff": 0.0274
+      },
+      {
+        "left": "logistic",
+        "right": "tree",
+        "mean_accuracy_diff": 0.075,
+        "sd_accuracy_diff": 0.0806,
+        "left_wins": 15,
+        "right_wins": 0,
+        "ties": 5,
+        "mean_macro_f1_diff": 0.0779
+      },
+      {
+        "left": "knn",
+        "right": "tree",
+        "mean_accuracy_diff": 0.0472,
+        "sd_accuracy_diff": 0.0781,
+        "left_wins": 12,
+        "right_wins": 6,
+        "ties": 2,
+        "mean_macro_f1_diff": 0.0504
+      }
+    ],
+    "majority": {
+      "accuracy": {
+        "mean": 0.4014,
+        "sd": 0.0142,
+        "min": 0.3889,
+        "max": 0.4167
+      },
+      "macro_f1": {
+        "mean": 0.1909,
+        "sd": 0.0048,
+        "min": 0.1867,
+        "max": 0.1961
+      }
+    }
+  },
+  "timing": {
+    "repeat": 7,
+    "number": 1,
+    "timer": "timeit default timer, fastest of repeat runs of the complete 20-split tuning batch per model",
+    "by_model": {
+      "logistic": {
+        "seconds": 1.856752,
+        "times": [
+          2.168366,
+          1.980054,
+          1.875084,
+          1.986657,
+          1.885415,
+          2.075314,
+          1.856752
+        ]
+      },
+      "knn": {
+        "seconds": 0.786121,
+        "times": [
+          0.803195,
+          0.786121,
+          0.798596,
+          0.787113,
+          0.793683,
+          0.793378,
+          0.787773
+        ]
+      },
+      "tree": {
+        "seconds": 0.683461,
+        "times": [
+          0.702579,
+          0.713028,
+          0.683461,
+          0.688242,
+          0.683891,
+          0.684669,
+          0.684674
+        ]
+      }
+    }
+  }
+}

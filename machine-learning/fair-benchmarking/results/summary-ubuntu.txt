@@ -1,0 +1,6 @@
+results identical: True differences: []
+timing ratios: {'logistic': {'windows': 2.57, 'ubuntu': 2.72, 'min': 2.57, 'max': 2.72}, 'knn': {'windows': 1.13, 'ubuntu': 1.15, 'min': 1.13, 'max': 1.15}, 'tree': {'windows': 1.0, 'ubuntu': 1.0, 'min': 1.0, 'max': 1.0}}
+timing seconds: {'windows': {'logistic': 1.894027, 'knn': 0.830063, 'tree': 0.736539}, 'ubuntu': {'logistic': 1.856752, 'knn': 0.786121, 'tree': 0.683461}}
+{'left': 'logistic', 'right': 'knn', 'mean_accuracy_diff': 0.0278, 'sd_accuracy_diff': 0.036, 'left_wins': 14, 'right_wins': 2, 'ties': 4, 'mean_macro_f1_diff': 0.0274}
+{'left': 'logistic', 'right': 'tree', 'mean_accuracy_diff': 0.075, 'sd_accuracy_diff': 0.0806, 'left_wins': 15, 'right_wins': 0, 'ties': 5, 'mean_macro_f1_diff': 0.0779}
+{'left': 'knn', 'right': 'tree', 'mean_accuracy_diff': 0.0472, 'sd_accuracy_diff': 0.0781, 'left_wins': 12, 'right_wins': 6, 'ties': 2, 'mean_macro_f1_diff': 0.0504}
