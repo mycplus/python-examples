@@ -1,0 +1,33 @@
+{
+  "alpha": 0.5,
+  "gamma": 0.9,
+  "current": 0.0,
+  "reward": -1.0,
+  "next_values": {
+    "up": 1.0,
+    "down": 2.0
+  },
+  "sarsa_up": {
+    "target": -0.1,
+    "new_q": -0.05
+  },
+  "sarsa_down": {
+    "target": 0.8,
+    "new_q": 0.4
+  },
+  "q_learning_max": {
+    "target": 0.8,
+    "new_q": 0.4
+  },
+  "terminal": {
+    "reward": 1.0,
+    "target": 1.0,
+    "new_q": 0.5
+  },
+  "first_floor_step": {
+    "current": 0.0,
+    "reward": -0.04,
+    "next_value": 0.0,
+    "new_q": -0.004
+  }
+}

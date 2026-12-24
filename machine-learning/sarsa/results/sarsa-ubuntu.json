@@ -1,0 +1,534 @@
+{
+  "settings": {
+    "agents": 500,
+    "floor_episodes": 2000,
+    "cliff_episodes": 500,
+    "floor_alpha": 0.1,
+    "floor_gamma": 0.9,
+    "floor_epsilon": [
+      1.0,
+      0.05,
+      500
+    ],
+    "cliff_alpha": 0.5,
+    "cliff_gamma": 1.0,
+    "cliff_epsilon": [
+      0.1,
+      0.1,
+      0
+    ],
+    "max_steps": 100,
+    "seed": 0
+  },
+  "floor": {
+    "exact": {
+      "value": 0.102,
+      "reaches_goal": 0.9767,
+      "median_moves": 10.12,
+      "worst_agent_reaches_goal": 0.9767,
+      "agents_above_95_percent": 1.0,
+      "best_actions": 1.0,
+      "believed_start_value": 0.102
+    },
+    "sarsa": {
+      "final": {
+        "value": 0.0967,
+        "reaches_goal": 0.9953,
+        "median_moves": 10.86,
+        "worst_agent_reaches_goal": 0.9023,
+        "agents_above_95_percent": 0.996,
+        "best_actions": 0.8823,
+        "believed_start_value": 0.0564
+      },
+      "training": {
+        "goal_rate_last_200": 0.9878,
+        "trap_rate_last_200": 0.0122,
+        "cliff_episode_rate_last_200": 0.0,
+        "cliff_falls_per_episode_last_200": 0.0,
+        "mean_steps_last_200": 11.3202,
+        "mean_return_last_200": 0.5228,
+        "total_moves_mean": 25909.55
+      },
+      "progress": {
+        "50": {
+          "value": -0.3623,
+          "reaches_goal": 0.6916,
+          "median_moves": 164.54,
+          "worst_agent_reaches_goal": -0.0,
+          "agents_above_95_percent": 0.294,
+          "best_actions": 0.4984,
+          "believed_start_value": -0.1406
+        },
+        "100": {
+          "value": -0.2497,
+          "reaches_goal": 0.9085,
+          "median_moves": 38.54,
+          "worst_agent_reaches_goal": -0.0,
+          "agents_above_95_percent": 0.712,
+          "best_actions": 0.6705,
+          "believed_start_value": -0.2472
+        },
+        "250": {
+          "value": 0.0081,
+          "reaches_goal": 0.9818,
+          "median_moves": 10.9,
+          "worst_agent_reaches_goal": 0.4675,
+          "agents_above_95_percent": 0.938,
+          "best_actions": 0.8511,
+          "believed_start_value": -0.3471
+        },
+        "500": {
+          "value": 0.0966,
+          "reaches_goal": 0.9941,
+          "median_moves": 10.86,
+          "worst_agent_reaches_goal": 0.8904,
+          "agents_above_95_percent": 0.994,
+          "best_actions": 0.8837,
+          "believed_start_value": -0.1029
+        },
+        "1000": {
+          "value": 0.0974,
+          "reaches_goal": 0.9948,
+          "median_moves": 10.86,
+          "worst_agent_reaches_goal": 0.8904,
+          "agents_above_95_percent": 0.998,
+          "best_actions": 0.8852,
+          "believed_start_value": 0.035
+        },
+        "2000": {
+          "value": 0.0967,
+          "reaches_goal": 0.9953,
+          "median_moves": 10.86,
+          "worst_agent_reaches_goal": 0.9023,
+          "agents_above_95_percent": 0.996,
+          "best_actions": 0.8823,
+          "believed_start_value": 0.0564
+        }
+      }
+    },
+    "q_learning": {
+      "final": {
+        "value": 0.0974,
+        "reaches_goal": 0.9993,
+        "median_moves": 10.88,
+        "worst_agent_reaches_goal": 0.975,
+        "agents_above_95_percent": 1.0,
+        "best_actions": 0.8249,
+        "believed_start_value": 0.1028
+      },
+      "training": {
+        "goal_rate_last_200": 0.9906,
+        "trap_rate_last_200": 0.0094,
+        "cliff_episode_rate_last_200": 0.0,
+        "cliff_falls_per_episode_last_200": 0.0,
+        "mean_steps_last_200": 11.4434,
+        "mean_return_last_200": 0.5235,
+        "total_moves_mean": 25398.29
+      },
+      "progress": {
+        "50": {
+          "value": -0.3752,
+          "reaches_goal": 0.6242,
+          "median_moves": 87.54,
+          "worst_agent_reaches_goal": -0.0,
+          "agents_above_95_percent": 0.162,
+          "best_actions": 0.5005,
+          "believed_start_value": -0.0868
+        },
+        "100": {
+          "value": -0.1575,
+          "reaches_goal": 0.8997,
+          "median_moves": 23.26,
+          "worst_agent_reaches_goal": 0.0982,
+          "agents_above_95_percent": 0.558,
+          "best_actions": 0.6641,
+          "believed_start_value": -0.1327
+        },
+        "250": {
+          "value": 0.0957,
+          "reaches_goal": 0.9913,
+          "median_moves": 10.86,
+          "worst_agent_reaches_goal": 0.8839,
+          "agents_above_95_percent": 0.988,
+          "best_actions": 0.8119,
+          "believed_start_value": -0.0508
+        },
+        "500": {
+          "value": 0.0974,
+          "reaches_goal": 0.9967,
+          "median_moves": 10.86,
+          "worst_agent_reaches_goal": 0.9675,
+          "agents_above_95_percent": 1.0,
+          "best_actions": 0.8193,
+          "believed_start_value": 0.1001
+        },
+        "1000": {
+          "value": 0.097,
+          "reaches_goal": 0.9987,
+          "median_moves": 10.88,
+          "worst_agent_reaches_goal": 0.9767,
+          "agents_above_95_percent": 1.0,
+          "best_actions": 0.8227,
+          "believed_start_value": 0.1017
+        },
+        "2000": {
+          "value": 0.0974,
+          "reaches_goal": 0.9993,
+          "median_moves": 10.88,
+          "worst_agent_reaches_goal": 0.975,
+          "agents_above_95_percent": 1.0,
+          "best_actions": 0.8249,
+          "believed_start_value": 0.1028
+        }
+      }
+    }
+  },
+  "cliff": {
+    "grid": {
+      "rows": 4,
+      "cols": 12,
+      "start": [
+        3,
+        0
+      ],
+      "goal": [
+        3,
+        11
+      ],
+      "cliff": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ]
+      ]
+    },
+    "sarsa": {
+      "final": {
+        "greedy_goal_rate": 0.82,
+        "greedy_failures": 90,
+        "greedy_fall_agents": 0,
+        "greedy_timeout_agents": 90,
+        "median_moves": 17.0,
+        "mean_moves": 32.032,
+        "mean_cliff_falls": 0.0,
+        "mean_return": -32.032,
+        "path_count": 132,
+        "top_paths": [
+          {
+            "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+            "agents": 126
+          },
+          {
+            "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 1,10 1,11 2,11 3,11",
+            "agents": 49
+          },
+          {
+            "path": "3,0 2,0 1,0 1,1 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+            "agents": 46
+          },
+          {
+            "path": "3,0 2,0 1,0 1,1 1,2 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+            "agents": 24
+          },
+          {
+            "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 1,9 1,10 1,11 2,11 3,11",
+            "agents": 17
+          }
+        ]
+      },
+      "training": {
+        "goal_rate_last_200": 0.9898,
+        "trap_rate_last_200": 0.0,
+        "cliff_episode_rate_last_200": 0.0454,
+        "cliff_falls_per_episode_last_200": 0.0489,
+        "mean_steps_last_200": 22.3032,
+        "mean_return_last_200": -27.1433,
+        "total_moves_mean": 13024.61
+      },
+      "progress": {
+        "50": {
+          "greedy_goal_rate": 0.132,
+          "greedy_failures": 434,
+          "greedy_fall_agents": 0,
+          "greedy_timeout_agents": 434,
+          "median_moves": 100.0,
+          "mean_moves": 88.992,
+          "mean_cliff_falls": 0.0,
+          "mean_return": -88.992,
+          "path_count": 195,
+          "top_paths": [
+            {
+              "path": "3,0 2,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0",
+              "agents": 36
+            },
+            {
+              "path": "3,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0",
+              "agents": 36
+            },
+            {
+              "path": "3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0",
+              "agents": 35
+            },
+            {
+              "path": "3,0 2,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0",
+              "agents": 28
+            },
+            {
+              "path": "3,0 2,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0 0,0 1,0",
+              "agents": 18
+            }
+          ]
+        },
+        "100": {
+          "greedy_goal_rate": 0.608,
+          "greedy_failures": 196,
+          "greedy_fall_agents": 0,
+          "greedy_timeout_agents": 196,
+          "median_moves": 17.0,
+          "mean_moves": 49.504,
+          "mean_cliff_falls": 0.0,
+          "mean_return": -49.504,
+          "path_count": 222,
+          "top_paths": [
+            {
+              "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+              "agents": 39
+            },
+            {
+              "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 1,10 1,11 2,11 3,11",
+              "agents": 28
+            },
+            {
+              "path": "3,0 2,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0",
+              "agents": 15
+            },
+            {
+              "path": "3,0 2,0 1,0 1,1 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+              "agents": 12
+            },
+            {
+              "path": "3,0 2,0 1,0 1,1 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 1,10 1,11 2,11 3,11",
+              "agents": 11
+            }
+          ]
+        },
+        "250": {
+          "greedy_goal_rate": 0.826,
+          "greedy_failures": 87,
+          "greedy_fall_agents": 0,
+          "greedy_timeout_agents": 87,
+          "median_moves": 17.0,
+          "mean_moves": 31.602,
+          "mean_cliff_falls": 0.0,
+          "mean_return": -31.602,
+          "path_count": 158,
+          "top_paths": [
+            {
+              "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+              "agents": 134
+            },
+            {
+              "path": "3,0 2,0 1,0 1,1 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+              "agents": 36
+            },
+            {
+              "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 1,10 1,11 2,11 3,11",
+              "agents": 23
+            },
+            {
+              "path": "3,0 2,0 1,0 1,1 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 1,10 1,11 2,11 3,11",
+              "agents": 19
+            },
+            {
+              "path": "3,0 2,0 1,0 1,1 1,2 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+              "agents": 15
+            }
+          ]
+        },
+        "500": {
+          "greedy_goal_rate": 0.82,
+          "greedy_failures": 90,
+          "greedy_fall_agents": 0,
+          "greedy_timeout_agents": 90,
+          "median_moves": 17.0,
+          "mean_moves": 32.032,
+          "mean_cliff_falls": 0.0,
+          "mean_return": -32.032,
+          "path_count": 132,
+          "top_paths": [
+            {
+              "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+              "agents": 126
+            },
+            {
+              "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 1,10 1,11 2,11 3,11",
+              "agents": 49
+            },
+            {
+              "path": "3,0 2,0 1,0 1,1 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+              "agents": 46
+            },
+            {
+              "path": "3,0 2,0 1,0 1,1 1,2 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 0,10 0,11 1,11 2,11 3,11",
+              "agents": 24
+            },
+            {
+              "path": "3,0 2,0 1,0 0,0 0,1 0,2 0,3 0,4 0,5 0,6 0,7 0,8 0,9 1,9 1,10 1,11 2,11 3,11",
+              "agents": 17
+            }
+          ]
+        }
+      }
+    },
+    "q_learning": {
+      "final": {
+        "greedy_goal_rate": 1.0,
+        "greedy_failures": 0,
+        "greedy_fall_agents": 0,
+        "greedy_timeout_agents": 0,
+        "median_moves": 13.0,
+        "mean_moves": 13.0,
+        "mean_cliff_falls": 0.0,
+        "mean_return": -13.0,
+        "path_count": 1,
+        "top_paths": [
+          {
+            "path": "3,0 2,0 2,1 2,2 2,3 2,4 2,5 2,6 2,7 2,8 2,9 2,10 2,11 3,11",
+            "agents": 500
+          }
+        ]
+      },
+      "training": {
+        "goal_rate_last_200": 1.0,
+        "trap_rate_last_200": 0.0,
+        "cliff_episode_rate_last_200": 0.2505,
+        "cliff_falls_per_episode_last_200": 0.3343,
+        "mean_steps_last_200": 16.9432,
+        "mean_return_last_200": -50.0418,
+        "total_moves_mean": 10211.25
+      },
+      "progress": {
+        "50": {
+          "greedy_goal_rate": 0.252,
+          "greedy_failures": 374,
+          "greedy_fall_agents": 0,
+          "greedy_timeout_agents": 374,
+          "median_moves": 100.0,
+          "mean_moves": 78.28,
+          "mean_cliff_falls": 0.0,
+          "mean_return": -78.28,
+          "path_count": 103,
+          "top_paths": [
+            {
+              "path": "3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0 3,0",
+              "agents": 142
+            },
+            {
+              "path": "3,0 2,0 2,1 2,2 2,3 2,4 2,5 2,6 2,7 2,8 2,9 2,10 2,11 3,11",
+              "agents": 91
+            },
+            {
+              "path": "3,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0 2,0",
+              "agents": 36
+            },
+            {
+              "path": "3,0 2,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0",
+              "agents": 20
+            },
+            {
+              "path": "3,0 2,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,0",
+              "agents": 20
+            }
+          ]
+        },
+        "100": {
+          "greedy_goal_rate": 1.0,
+          "greedy_failures": 0,
+          "greedy_fall_agents": 0,
+          "greedy_timeout_agents": 0,
+          "median_moves": 13.0,
+          "mean_moves": 13.0,
+          "mean_cliff_falls": 0.0,
+          "mean_return": -13.0,
+          "path_count": 1,
+          "top_paths": [
+            {
+              "path": "3,0 2,0 2,1 2,2 2,3 2,4 2,5 2,6 2,7 2,8 2,9 2,10 2,11 3,11",
+              "agents": 500
+            }
+          ]
+        },
+        "250": {
+          "greedy_goal_rate": 1.0,
+          "greedy_failures": 0,
+          "greedy_fall_agents": 0,
+          "greedy_timeout_agents": 0,
+          "median_moves": 13.0,
+          "mean_moves": 13.0,
+          "mean_cliff_falls": 0.0,
+          "mean_return": -13.0,
+          "path_count": 1,
+          "top_paths": [
+            {
+              "path": "3,0 2,0 2,1 2,2 2,3 2,4 2,5 2,6 2,7 2,8 2,9 2,10 2,11 3,11",
+              "agents": 500
+            }
+          ]
+        },
+        "500": {
+          "greedy_goal_rate": 1.0,
+          "greedy_failures": 0,
+          "greedy_fall_agents": 0,
+          "greedy_timeout_agents": 0,
+          "median_moves": 13.0,
+          "mean_moves": 13.0,
+          "mean_cliff_falls": 0.0,
+          "mean_return": -13.0,
+          "path_count": 1,
+          "top_paths": [
+            {
+              "path": "3,0 2,0 2,1 2,2 2,3 2,4 2,5 2,6 2,7 2,8 2,9 2,10 2,11 3,11",
+              "agents": 500
+            }
+          ]
+        }
+      }
+    }
+  }
+}

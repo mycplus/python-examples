@@ -1,0 +1,78 @@
+name: sarsa
+
+on:
+  push:
+    paths: ['machine-learning/sarsa/**', '.github/workflows/sarsa.yml']
+  pull_request:
+    paths: ['machine-learning/sarsa/**', '.github/workflows/sarsa.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/sarsa
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/sarsa/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Run the 500-agent experiment
+        run: python sarsa_lab.py --out results/sarsa.json
+      - name: Hand check
+        run: python hand_check.py
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Hand values, floor and cliff results, failures and paths are within bounds
+        run: |
+          python - <<'PY'
+          import json
+
+          data = json.load(open("results/sarsa.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert data["settings"] == {"agents": 500, "floor_episodes": 2000, "cliff_episodes": 500, "floor_alpha": 0.1, "floor_gamma": 0.9, "floor_epsilon": [1.0, 0.05, 500], "cliff_alpha": 0.5, "cliff_gamma": 1.0, "cliff_epsilon": [0.1, 0.1, 0], "max_steps": 100, "seed": 0}
+          assert data["floor"]["exact"]["value"] == 0.102 and data["floor"]["exact"]["reaches_goal"] == 0.9767
+
+          fs, fq = data["floor"]["sarsa"], data["floor"]["q_learning"]
+          assert (fs["final"]["value"], fs["final"]["reaches_goal"], fs["final"]["median_moves"]) == (0.0967, 0.9953, 10.86)
+          assert (fs["final"]["worst_agent_reaches_goal"], fs["final"]["best_actions"]) == (0.9023, 0.8823)
+          assert (fq["final"]["value"], fq["final"]["reaches_goal"], fq["final"]["median_moves"]) == (0.0974, 0.9993, 10.88)
+          assert (fq["final"]["worst_agent_reaches_goal"], fq["final"]["best_actions"]) == (0.975, 0.8249)
+          assert (fs["training"]["goal_rate_last_200"], fs["training"]["trap_rate_last_200"]) == (0.9878, 0.0122)
+          assert (fq["training"]["goal_rate_last_200"], fq["training"]["trap_rate_last_200"]) == (0.9906, 0.0094)
+          assert fs["progress"]["250"]["value"] == 0.0081 and fq["progress"]["250"]["value"] == 0.0957
+          assert fs["progress"]["2000"]["value"] == 0.0967 and fq["progress"]["2000"]["value"] == 0.0974
+
+          cs, cq = data["cliff"]["sarsa"], data["cliff"]["q_learning"]
+          assert (cs["final"]["greedy_goal_rate"], cs["final"]["greedy_failures"], cs["final"]["greedy_fall_agents"], cs["final"]["greedy_timeout_agents"]) == (0.82, 90, 0, 90)
+          assert (cs["final"]["median_moves"], cs["final"]["mean_moves"], cs["final"]["mean_cliff_falls"]) == (17.0, 32.032, 0.0)
+          assert (cs["final"]["path_count"], cs["final"]["top_paths"][0]["agents"]) == (132, 126)
+          assert (cq["final"]["greedy_goal_rate"], cq["final"]["greedy_failures"], cq["final"]["median_moves"], cq["final"]["mean_moves"]) == (1.0, 0, 13.0, 13.0)
+          assert (cq["final"]["path_count"], cq["final"]["top_paths"][0]["agents"]) == (1, 500)
+          assert (cs["training"]["goal_rate_last_200"], cs["training"]["cliff_episode_rate_last_200"], cs["training"]["cliff_falls_per_episode_last_200"]) == (0.9898, 0.0454, 0.0489)
+          assert (cs["training"]["mean_steps_last_200"], cs["training"]["mean_return_last_200"]) == (22.3032, -27.1433)
+          assert (cq["training"]["goal_rate_last_200"], cq["training"]["cliff_episode_rate_last_200"], cq["training"]["cliff_falls_per_episode_last_200"]) == (1.0, 0.2505, 0.3343)
+          assert (cq["training"]["mean_steps_last_200"], cq["training"]["mean_return_last_200"]) == (16.9432, -50.0418)
+          assert cs["progress"]["50"]["greedy_goal_rate"] == 0.132 and cs["progress"]["100"]["greedy_goal_rate"] == 0.608
+          assert cq["progress"]["100"]["greedy_goal_rate"] == 1.0
+
+          assert (hand["sarsa_up"]["target"], hand["sarsa_up"]["new_q"]) == (-0.1, -0.05)
+          assert (hand["sarsa_down"]["target"], hand["sarsa_down"]["new_q"]) == (0.8, 0.4)
+          assert (hand["q_learning_max"]["target"], hand["q_learning_max"]["new_q"]) == (0.8, 0.4)
+          assert (hand["terminal"]["new_q"], hand["first_floor_step"]["new_q"]) == (0.5, -0.004)
+          print("sarsa ok", fs["final"]["reaches_goal"], cq["final"]["greedy_goal_rate"], cs["training"]["cliff_falls_per_episode_last_200"])
+          PY
