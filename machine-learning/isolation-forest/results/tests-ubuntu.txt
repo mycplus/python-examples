@@ -1,3 +1,11 @@
+test_default_threshold_flags_many_normal_rows (test_forest_in_use.TestInUse.test_default_threshold_flags_many_normal_rows) ... ok
+test_empty_corner_is_missed (test_forest_in_use.TestInUse.test_empty_corner_is_missed) ... ok
+test_exact_depths_agree_with_simulated_trees (test_forest_in_use.TestInUse.test_exact_depths_agree_with_simulated_trees) ... ok
+test_far_points_get_the_same_score (test_forest_in_use.TestInUse.test_far_points_get_the_same_score) ... ok
+test_more_trees_agree_better (test_forest_in_use.TestInUse.test_more_trees_agree_better) ... ok
+test_outlier_depth_is_far_below_the_constant (test_forest_in_use.TestInUse.test_outlier_depth_is_far_below_the_constant) ... ok
+test_small_samples_find_a_clump (test_forest_in_use.TestInUse.test_small_samples_find_a_clump) ... ok
+test_units_do_not_matter (test_forest_in_use.TestInUse.test_units_do_not_matter) ... ok
 test_contamination_threshold (test_isolation_forest.TestBenchmark.test_contamination_threshold) ... ok
 test_path_lengths_by_type (test_isolation_forest.TestBenchmark.test_path_lengths_by_type) ... ok
 test_per_type_recall (test_isolation_forest.TestBenchmark.test_per_type_recall) ... ok
@@ -10,6 +18,6 @@ test_hand_c_formula (test_isolation_forest.TestComputation.test_hand_c_formula) 
 test_depths_and_scores (test_isolation_forest.TestHand.test_depths_and_scores) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.467s
+Ran 18 tests in 8.655s
 
 OK

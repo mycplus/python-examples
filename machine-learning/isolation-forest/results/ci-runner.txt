@@ -1,0 +1,12 @@
+GitHub Actions, workflow isolation-forest, run 50932030781, commit 4143ff1, 2026-12-22 (before forest_in_use.py was added)
+numpy 2.5.5, scikit-learn 1.9.1. Every job: ruff clean, 10 tests OK, bounds check passed
+
+job           os              python   hand check and experiments
+157226530540  ubuntu-24.04    3.12.16  identical
+157226530778  ubuntu-24.04    3.13.18  identical
+157226530679  ubuntu-24.04    3.14.10  identical
+157226530731  windows-latest  3.12.10  identical
+157226530885  windows-latest  3.13.17  identical
+157226530239  windows-latest  3.14.11  identical
+
+The author's Windows 11 capture is also identical.

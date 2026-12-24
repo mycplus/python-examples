@@ -1,0 +1,72 @@
+timing (varies): 50000 rows, 10 columns: forest fit 0.23 s, score 0.27 s; ten nearest neighbours 24.7 s
+== expected_depths
+  0: 3.0433
+  1: 3.803
+  2: 3.9796
+  3: 3.823
+  4: 3.0833
+  100: 1.0406
+== expected_depths_outlier_at_10
+  0: 2.6833
+  1: 3.5
+  2: 3.75
+  3: 3.6905
+  4: 3.0833
+  10: 1.479
+== threshold
+  auto: {'cut': 0.5, 'training_rows_flagged': 0.2464, 'normal_test_rows_flagged': 0.2533, 'anomalies_found': 20}
+  0.01: {'cut': 0.6418, 'training_rows_flagged': 0.01, 'normal_test_rows_flagged': 0.0153, 'anomalies_found': 20}
+  0.05: {'cut': 0.5896, 'training_rows_flagged': 0.05, 'normal_test_rows_flagged': 0.0513, 'anomalies_found': 20}
+  0.1: {'cut': 0.5556, 'training_rows_flagged': 0.1, 'normal_test_rows_flagged': 0.1, 'anomalies_found': 20}
+== auto_on_pure_noise
+  1: 0.222
+  2: 0.2176
+  5: 0.1457
+  10: 0.0682
+  20: 0.0202
+== by_type
+  forest: {'shifted': 0.9982, 'gap': 0.6877, 'cluster': 0.999}
+  neighbours: {'shifted': 1.0, 'gap': 0.8695, 'cluster': 1.0}
+  normal_training_rows_within_half_of_the_origin: 47
+== empty_corners
+  centre of a group: {'score': 0.4275, 'normal_rows_scoring_higher': 0.9624, 'flagged_at_1_percent': '0 of 10', 'distance_to_10_nearest': 0.09}
+  empty corner (0, 0): {'score': 0.6129, 'normal_rows_scoring_higher': 0.0228, 'flagged_at_1_percent': '0 of 10', 'distance_to_10_nearest': 7.16}
+  empty corner (10, 10): {'score': 0.6092, 'normal_rows_scoring_higher': 0.0265, 'flagged_at_1_percent': '0 of 10', 'distance_to_10_nearest': 7.27}
+  between the groups (5, 5): {'score': 0.6762, 'normal_rows_scoring_higher': 0.0005, 'flagged_at_1_percent': '10 of 10', 'distance_to_10_nearest': 4.31}
+  outside (-5, -5): {'score': 0.7248, 'normal_rows_scoring_higher': 0.0, 'flagged_at_1_percent': '10 of 10', 'distance_to_10_nearest': 13.05}
+== far_points
+  2: 0.4278
+  3: 0.4686
+  4: 0.5867
+  5: 0.6024
+  6: 0.6024
+  10: 0.6024
+  1000: 0.6024
+== clump
+  32: 1.0
+  64: 1.0
+  128: 0.9828
+  256: 0.8962
+  512: 0.6416
+  1024: 0.4084
+  2048: 0.3209
+  4096: 0.2642
+  neighbours: 0.0143
+== tumours
+  clean training rows: {'forest_roc': 0.9608, 'neighbours_roc': 0.9528, 'largest_z_roc': 0.948, 'forest_ap': 0.8443, 'neighbours_ap': 0.8421, 'largest_z_ap': 0.8022}
+  20 malignant rows hidden in training: {'forest_roc': 0.9369, 'neighbours_roc': 0.9069, 'largest_z_roc': 0.8875, 'forest_ap': 0.7729, 'neighbours_ap': 0.6234, 'largest_z_ap': 0.5962}
+  60 malignant rows hidden in training: {'forest_roc': 0.8889, 'neighbours_roc': 0.8464, 'largest_z_roc': 0.8012, 'forest_ap': 0.5978, 'neighbours_ap': 0.4773, 'largest_z_ap': 0.44}
+  30 random columns added: {'forest_roc': 0.9552, 'neighbours_roc': 0.9481, 'largest_z_roc': 0.9341, 'forest_ap': 0.8215, 'neighbours_ap': 0.8323, 'largest_z_ap': 0.7894}
+  300 random columns added: {'forest_roc': 0.9106, 'neighbours_roc': 0.9271, 'largest_z_roc': 0.9114, 'forest_ap': 0.7129, 'neighbours_ap': 0.8156, 'largest_z_ap': 0.7653}
+== digits
+  forest_roc: 0.978
+  neighbours_roc: 0.9983
+== seed_agreement
+  10: 0.3227
+  50: 0.4853
+  100: 0.62
+  300: 0.84
+  1000: 0.9307
+== scaling
+  top_50_kept_after_new_units: 50
+  top_50_kept_after_exponential: 31
