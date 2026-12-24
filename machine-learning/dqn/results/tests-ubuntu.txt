@@ -1,0 +1,43 @@
+......FFF.                                                               [100%]
+=================================== FAILURES ===================================
+________________________ test_captured_full_dqn_summary ________________________
+
+    def test_captured_full_dqn_summary() -> None:
+        assert DATA["settings"]["episodes"] == 800 and DATA["settings"]["hidden"] == 64
+        assert DATA["settings"]["full_seeds"] == list(range(10))
+        assert len(DATA["full"]) == 10
+        s = DATA["summary"]["dqn_full"]
+>       assert (s["value"]["mean"], s["value"]["sd"], s["value"]["min"], s["value"]["max"]) == (0.0956, 0.0038, 0.0883, 0.1005)
+E       assert (0.082, 0.025, 0.0278, 0.102) == (0.0956, 0.00....0883, 0.1005)
+E         
+E         At index 0 diff: 0.082 != 0.0956
+E         Use -v to get more diff
+
+tests/test_dqn.py:94: AssertionError
+______________________ test_captured_ablations_and_paired ______________________
+
+    def test_captured_ablations_and_paired() -> None:
+        s = DATA["summary"]
+        assert (s["dqn_no_replay"]["value"]["mean"], s["dqn_no_replay"]["reaches_goal"]["mean"], s["dqn_no_replay"]["best_actions"]["mean"]) == (0.0931, 0.9807, 0.8091)
+>       assert (s["dqn_no_target"]["value"]["mean"], s["dqn_no_target"]["reaches_goal"]["mean"], s["dqn_no_target"]["best_actions"]["mean"]) == (0.086, 0.9579, 0.8939)
+E       assert (0.078, 0.9738, 0.7879) == (0.086, 0.9579, 0.8939)
+E         
+E         At index 0 diff: 0.078 != 0.086
+E         Use -v to get more diff
+
+tests/test_dqn.py:105: AssertionError
+_____________________ test_tabular_and_derived_aggregates ______________________
+
+    def test_tabular_and_derived_aggregates() -> None:
+        rows = DATA["tabular"]
+        assert len(rows) == 10 and rows[0]["value"] == 0.0969
+        assert round(statistics.mean(row["value"] for row in rows), 4) == 0.0974
+>       assert DERIVED["progress_mean"]["full"]["200"]["value"] == 0.0813
+E       assert 0.057 == 0.0813
+
+tests/test_dqn.py:121: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dqn.py::test_captured_full_dqn_summary - assert (0.082, 0.0...
+FAILED tests/test_dqn.py::test_captured_ablations_and_paired - assert (0.078,...
+FAILED tests/test_dqn.py::test_tabular_and_derived_aggregates - assert 0.057 ...
+3 failed, 7 passed in 4.81s

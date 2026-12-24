@@ -1,0 +1,56 @@
+{
+  "progress_mean": {
+    "full": {
+      "200": {
+        "value": 0.057,
+        "reaches_goal": 0.9426
+      },
+      "400": {
+        "value": 0.0823,
+        "reaches_goal": 0.9568
+      },
+      "600": {
+        "value": 0.0848,
+        "reaches_goal": 0.9618
+      },
+      "800": {
+        "value": 0.082,
+        "reaches_goal": 0.9556
+      }
+    },
+    "tabular": {
+      "200": {
+        "value": 0.0911,
+        "reaches_goal": 0.9889
+      },
+      "400": {
+        "value": 0.0977,
+        "reaches_goal": 0.9969
+      },
+      "600": {
+        "value": 0.0974,
+        "reaches_goal": 0.9955
+      },
+      "800": {
+        "value": 0.0974,
+        "reaches_goal": 0.9981
+      }
+    }
+  },
+  "matched_full": {
+    "3": {
+      "value": 0.0676,
+      "reaches_goal": 0.9349,
+      "best_actions": 0.7879,
+      "late_return": 0.4593,
+      "late_goal": 0.94
+    },
+    "5": {
+      "value": 0.0773,
+      "reaches_goal": 0.9581,
+      "best_actions": 0.8091,
+      "late_return": 0.4678,
+      "late_goal": 0.946
+    }
+  }
+}

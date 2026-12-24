@@ -1,0 +1,19 @@
+{
+  "reward": -0.04,
+  "gamma": 0.9,
+  "target_net_next_max": 0.5,
+  "online_net_next_max": 0.8,
+  "current_q": 0.3,
+  "target_from_target_network": 0.41,
+  "target_from_online_network": 0.68,
+  "target_gap": 0.27,
+  "td_error": 0.11,
+  "huber_loss": 0.00605,
+  "huber_grad_current_q": -0.11,
+  "terminal_target": 1.0,
+  "terminal_huber_loss": 0.245,
+  "terminal_huber_grad_current_q": -0.7,
+  "huber_beta": 1.0,
+  "dqn_parameters": 6084,
+  "table_entries": 100
+}

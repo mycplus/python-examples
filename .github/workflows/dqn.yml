@@ -1,0 +1,111 @@
+name: dqn
+
+on:
+  push:
+    paths: ['machine-learning/dqn/**', '.github/workflows/dqn.yml']
+  pull_request:
+    paths: ['machine-learning/dqn/**', '.github/workflows/dqn.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/dqn
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/dqn/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Run the DQN experiment
+        run: python dqn_lab.py --out results/dqn.json
+      - name: Hand check
+        run: python hand_check.py
+      - name: Derived aggregates
+        run: python derived.py
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Q-table, replay-off, hand and tolerant DQN bounds
+        run: |
+          python - <<'PY'
+          import json
+
+          data = json.load(open("results/dqn.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          derived = json.load(open("results/derived.json", encoding="utf-8"))
+          assert data["settings"]["episodes"] == 800 and data["settings"]["hidden"] == 64
+          assert data["settings"]["full_seeds"] == list(range(10))
+          assert data["settings"]["no_replay_seeds"] == list(range(5))
+          assert data["settings"]["no_target_seeds"] == list(range(3))
+          assert (len(data["full"]), len(data["no_replay"]), len(data["no_target"]), len(data["tabular"])) == (10, 5, 3, 10)
+          assert data["exact"]["value"] == 0.102 and data["exact"]["reaches_goal"] == 0.9767
+
+          s = data["summary"]
+          # The Q-table capture is identical on Windows and Ubuntu.
+          t = s["tabular"]
+          assert (t["value"]["mean"], t["value"]["sd"], t["reaches_goal"]["mean"], t["reaches_goal"]["sd"]) == (0.0974, 0.0008, 0.9981, 0.0038)
+          assert (t["best_actions"]["mean"], t["above_95"], t["late_return"]["mean"], t["late_goal"]["mean"]) == (0.8182, 10, 0.5198, 0.9885)
+
+          # Full DQN is lower on value and success on both platforms; Windows is the primary capture.
+          f = s["dqn_full"]
+          assert 0.078 <= f["value"]["mean"] <= 0.092 and 0.02 <= f["value"]["sd"] <= 0.028
+          assert 0.95 <= f["reaches_goal"]["mean"] <= 0.97 and 0.03 <= f["reaches_goal"]["sd"] <= 0.046
+          assert 0.84 <= f["best_actions"]["mean"] <= 0.88
+          assert f["above_95"] in (7, 8) and f["all_seeds"] == 10
+          assert 0.46 <= f["late_return"]["mean"] <= 0.48 and 0.945 <= f["late_goal"]["mean"] <= 0.952
+
+          # No-replay is identical on both systems and beats full DQN on value in both.
+          n = s["dqn_no_replay"]
+          assert (n["value"]["mean"], n["value"]["sd"], n["reaches_goal"]["mean"], n["reaches_goal"]["sd"]) == (0.0931, 0.0052, 0.9807, 0.0234)
+          assert (n["best_actions"]["mean"], n["late_return"]["mean"], n["above_95"], n["all_seeds"]) == (0.8091, 0.4944, 5, 5)
+
+          # No-target flips between platforms: Windows 0.078 / 0.9738, Ubuntu 0.0619 / 0.9382.
+          nt = s["dqn_no_target"]
+          assert 0.055 <= nt["value"]["mean"] <= 0.085 and 0.92 <= nt["reaches_goal"]["mean"] <= 0.985
+          assert nt["above_95"] == 2 and nt["all_seeds"] == 3
+
+          paired = data["paired"]
+          ft = paired["dqn_full_minus_tabular"]
+          assert (ft["value"]["left_wins"], ft["value"]["right_wins"]) in ((4, 6), (3, 7))
+          assert (ft["reaches_goal"]["left_wins"], ft["reaches_goal"]["right_wins"], ft["reaches_goal"]["ties"]) == (0, 9, 1)
+          assert ft["best_actions"]["left_wins"] == 7 and ft["best_actions"]["right_wins"] in (2, 3)
+          assert ft["late_return"]["left_wins"] in (0, 1) and ft["late_return"]["right_wins"] >= 9
+          fnr = paired["dqn_full_minus_no_replay"]
+          assert fnr["value"]["left_wins"] == 1 and fnr["value"]["right_wins"] == 4
+          assert (fnr["reaches_goal"]["left_wins"], fnr["reaches_goal"]["right_wins"]) == (2, 3)
+          assert (fnr["late_goal"]["left_wins"], fnr["late_goal"]["right_wins"]) == (1, 4)
+          assert (fnr["late_return"]["left_wins"], fnr["late_return"]["right_wins"]) == (2, 3)
+          fnt = paired["dqn_full_minus_no_target"]
+          assert sorted((fnt["value"]["left_wins"], fnt["value"]["right_wins"])) == [1, 2]
+          assert fnt["late_return"]["left_wins"] == 2 and fnt["late_return"]["right_wins"] == 1
+
+          # Derived aggregates: checkpoint means and matched subsets (Windows primary).
+          prog = derived["progress_mean"]
+          assert abs(prog["full"]["200"]["value"] - 0.057) <= 0.002 and abs(prog["full"]["800"]["value"] - 0.082) <= 0.006
+          assert abs(prog["full"]["400"]["value"] - 0.0823) <= 0.002 and abs(prog["full"]["600"]["value"] - 0.0848) <= 0.002
+          assert (prog["tabular"]["200"]["value"], prog["tabular"]["400"]["value"], prog["tabular"]["800"]["value"]) == (0.0911, 0.0977, 0.0974)
+          m = derived["matched_full"]
+          assert abs(m["3"]["value"] - 0.0676) <= 0.001 and abs(m["3"]["reaches_goal"] - 0.9349) <= 0.001
+          assert abs(m["5"]["value"] - 0.0773) <= 0.002 and abs(m["5"]["reaches_goal"] - 0.9581) <= 0.002
+          assert (m["5"]["best_actions"], m["5"]["late_return"]) == (0.8091, 0.4678)
+
+          assert (hand["target_from_target_network"], hand["target_from_online_network"], hand["target_gap"]) == (0.41, 0.68, 0.27)
+          assert (hand["td_error"], hand["huber_loss"], hand["huber_grad_current_q"]) == (0.11, 0.00605, -0.11)
+          assert (hand["terminal_target"], hand["terminal_huber_loss"], hand["terminal_huber_grad_current_q"]) == (1.0, 0.245, -0.7)
+          assert (hand["dqn_parameters"], hand["table_entries"]) == (6084, 100)
+          print("dqn ok", f["value"]["mean"], f["reaches_goal"]["mean"], t["value"]["mean"], n["value"]["mean"])
+          PY

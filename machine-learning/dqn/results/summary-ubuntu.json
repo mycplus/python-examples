@@ -1,0 +1,1594 @@
+{
+  "settings": {
+    "floor": "RL02 5x5: start (0,0), goal (4,4), traps (1,2),(2,2), step -0.04, slip 0.2, gamma 0.9",
+    "episodes": 800,
+    "max_steps": 100,
+    "hidden": 64,
+    "batch": 64,
+    "capacity": 5000,
+    "warmup": 200,
+    "target_every": 100,
+    "learning_rate": 0.001,
+    "gamma": 0.9,
+    "epsilon": [
+      1.0,
+      0.05,
+      500
+    ],
+    "full_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "no_replay_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "no_target_seeds": [
+      0,
+      1,
+      2
+    ],
+    "tabular_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "tabular_alpha": 0.1,
+    "tabular_gamma": 0.9,
+    "tabular_epsilon": [
+      1.0,
+      0.05,
+      500
+    ],
+    "checkpoints": [
+      200,
+      400,
+      600,
+      800
+    ],
+    "note": "no_target bootstraps from the online network; no_replay trains on the latest transition only"
+  },
+  "exact": {
+    "value": 0.102,
+    "reaches_goal": 0.9767,
+    "median_moves": 10.12,
+    "worst_agent_reaches_goal": 0.9767,
+    "agents_above_95_percent": 1.0,
+    "best_actions": 1.0,
+    "believed_start_value": 0.102
+  },
+  "full": [
+    {
+      "seed": 0,
+      "value": 0.0957,
+      "reaches_goal": 0.9726,
+      "median_moves": 10.3,
+      "best_actions": 0.7727,
+      "believed_start_value": 0.1081,
+      "late_goal": 0.945,
+      "late_trap": 0.055,
+      "late_steps": 10.59,
+      "late_return": 0.4664,
+      "train_goal": 0.7212,
+      "grad_steps": 11038,
+      "env_steps": 11101,
+      "progress": {
+        "200": {
+          "value": 0.0938,
+          "reaches_goal": 0.9617,
+          "median_moves": 10.03,
+          "best_actions": 0.9545
+        },
+        "400": {
+          "value": 0.1005,
+          "reaches_goal": 0.9841,
+          "median_moves": 10.39,
+          "best_actions": 0.9091
+        },
+        "600": {
+          "value": 0.0973,
+          "reaches_goal": 0.9705,
+          "median_moves": 10.19,
+          "best_actions": 0.8182
+        },
+        "800": {
+          "value": 0.0957,
+          "reaches_goal": 0.9726,
+          "median_moves": 10.3,
+          "best_actions": 0.7727
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "value": 0.0794,
+      "reaches_goal": 0.9687,
+      "median_moves": 10.85,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.0913,
+      "late_goal": 0.94,
+      "late_trap": 0.06,
+      "late_steps": 10.425,
+      "late_return": 0.463,
+      "train_goal": 0.7362,
+      "grad_steps": 11584,
+      "env_steps": 11647,
+      "progress": {
+        "200": {
+          "value": 0.0972,
+          "reaches_goal": 0.9875,
+          "median_moves": 10.6,
+          "best_actions": 0.8636
+        },
+        "400": {
+          "value": 0.0947,
+          "reaches_goal": 0.9587,
+          "median_moves": 9.79,
+          "best_actions": 0.9091
+        },
+        "600": {
+          "value": 0.0912,
+          "reaches_goal": 0.9462,
+          "median_moves": 9.61,
+          "best_actions": 0.8182
+        },
+        "800": {
+          "value": 0.0794,
+          "reaches_goal": 0.9687,
+          "median_moves": 10.85,
+          "best_actions": 0.8636
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "value": 0.0278,
+      "reaches_goal": 0.8633,
+      "median_moves": 9.17,
+      "best_actions": 0.7273,
+      "believed_start_value": 0.1446,
+      "late_goal": 0.935,
+      "late_trap": 0.065,
+      "late_steps": 10.535,
+      "late_return": 0.4486,
+      "train_goal": 0.6975,
+      "grad_steps": 10540,
+      "env_steps": 10603,
+      "progress": {
+        "200": {
+          "value": 0.0232,
+          "reaches_goal": 0.8548,
+          "median_moves": 9.11,
+          "best_actions": 0.6818
+        },
+        "400": {
+          "value": 0.0966,
+          "reaches_goal": 0.9736,
+          "median_moves": 10.3,
+          "best_actions": 0.7273
+        },
+        "600": {
+          "value": 0.097,
+          "reaches_goal": 0.9742,
+          "median_moves": 10.3,
+          "best_actions": 0.7727
+        },
+        "800": {
+          "value": 0.0278,
+          "reaches_goal": 0.8633,
+          "median_moves": 9.17,
+          "best_actions": 0.7273
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "value": 0.0985,
+      "reaches_goal": 0.9983,
+      "median_moves": 10.81,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1023,
+      "late_goal": 0.945,
+      "late_trap": 0.055,
+      "late_steps": 10.735,
+      "late_return": 0.4606,
+      "train_goal": 0.6925,
+      "grad_steps": 10940,
+      "env_steps": 11003,
+      "progress": {
+        "200": {
+          "value": 0.0278,
+          "reaches_goal": 0.8633,
+          "median_moves": 9.17,
+          "best_actions": 0.7273
+        },
+        "400": {
+          "value": 0.0323,
+          "reaches_goal": 0.9032,
+          "median_moves": 10.59,
+          "best_actions": 0.8182
+        },
+        "600": {
+          "value": 0.0295,
+          "reaches_goal": 0.9052,
+          "median_moves": 9.61,
+          "best_actions": 0.8636
+        },
+        "800": {
+          "value": 0.0985,
+          "reaches_goal": 0.9983,
+          "median_moves": 10.81,
+          "best_actions": 0.8182
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "value": 0.0849,
+      "reaches_goal": 0.9875,
+      "median_moves": 11.34,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.0904,
+      "late_goal": 0.965,
+      "late_trap": 0.035,
+      "late_steps": 10.74,
+      "late_return": 0.5004,
+      "train_goal": 0.705,
+      "grad_steps": 11057,
+      "env_steps": 11120,
+      "progress": {
+        "200": {
+          "value": 0.0947,
+          "reaches_goal": 0.9587,
+          "median_moves": 9.79,
+          "best_actions": 0.9091
+        },
+        "400": {
+          "value": 0.0998,
+          "reaches_goal": 0.9656,
+          "median_moves": 9.96,
+          "best_actions": 0.9091
+        },
+        "600": {
+          "value": 0.097,
+          "reaches_goal": 0.9985,
+          "median_moves": 10.85,
+          "best_actions": 0.7727
+        },
+        "800": {
+          "value": 0.0849,
+          "reaches_goal": 0.9875,
+          "median_moves": 11.34,
+          "best_actions": 0.8636
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "value": 0.0839,
+      "reaches_goal": 0.9432,
+      "median_moves": 9.75,
+      "best_actions": 0.6818,
+      "believed_start_value": 0.1388,
+      "late_goal": 0.96,
+      "late_trap": 0.04,
+      "late_steps": 10.505,
+      "late_return": 0.4998,
+      "train_goal": 0.7013,
+      "grad_steps": 10855,
+      "env_steps": 10918,
+      "progress": {
+        "200": {
+          "value": 0.0402,
+          "reaches_goal": 0.8926,
+          "median_moves": 9.79,
+          "best_actions": 0.7727
+        },
+        "400": {
+          "value": 0.0322,
+          "reaches_goal": 0.8741,
+          "median_moves": 9.41,
+          "best_actions": 0.7273
+        },
+        "600": {
+          "value": 0.0602,
+          "reaches_goal": 0.9114,
+          "median_moves": 9.54,
+          "best_actions": 0.7273
+        },
+        "800": {
+          "value": 0.0839,
+          "reaches_goal": 0.9432,
+          "median_moves": 9.75,
+          "best_actions": 0.6818
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "value": 0.0998,
+      "reaches_goal": 0.9656,
+      "median_moves": 9.95,
+      "best_actions": 0.9091,
+      "believed_start_value": 0.1109,
+      "late_goal": 0.94,
+      "late_trap": 0.06,
+      "late_steps": 10.305,
+      "late_return": 0.4678,
+      "train_goal": 0.6925,
+      "grad_steps": 10680,
+      "env_steps": 10743,
+      "progress": {
+        "200": {
+          "value": -0.1033,
+          "reaches_goal": 0.9697,
+          "median_moves": 17.56,
+          "best_actions": 0.7727
+        },
+        "400": {
+          "value": 0.0998,
+          "reaches_goal": 0.9656,
+          "median_moves": 9.96,
+          "best_actions": 0.9091
+        },
+        "600": {
+          "value": 0.0831,
+          "reaches_goal": 0.9586,
+          "median_moves": 10.28,
+          "best_actions": 0.8636
+        },
+        "800": {
+          "value": 0.0998,
+          "reaches_goal": 0.9656,
+          "median_moves": 9.95,
+          "best_actions": 0.9091
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "value": 0.102,
+      "reaches_goal": 0.9767,
+      "median_moves": 10.12,
+      "best_actions": 1.0,
+      "believed_start_value": 0.0967,
+      "late_goal": 0.955,
+      "late_trap": 0.045,
+      "late_steps": 10.635,
+      "late_return": 0.4846,
+      "train_goal": 0.6987,
+      "grad_steps": 11314,
+      "env_steps": 11377,
+      "progress": {
+        "200": {
+          "value": 0.0985,
+          "reaches_goal": 0.9731,
+          "median_moves": 10.21,
+          "best_actions": 0.8636
+        },
+        "400": {
+          "value": 0.0929,
+          "reaches_goal": 0.9732,
+          "median_moves": 10.35,
+          "best_actions": 0.9091
+        },
+        "600": {
+          "value": 0.0954,
+          "reaches_goal": 0.9837,
+          "median_moves": 10.57,
+          "best_actions": 0.8182
+        },
+        "800": {
+          "value": 0.102,
+          "reaches_goal": 0.9767,
+          "median_moves": 10.12,
+          "best_actions": 1.0
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "value": 0.1005,
+      "reaches_goal": 0.9877,
+      "median_moves": 10.44,
+      "best_actions": 0.9545,
+      "believed_start_value": 0.1124,
+      "late_goal": 0.945,
+      "late_trap": 0.055,
+      "late_steps": 11.63,
+      "late_return": 0.4248,
+      "train_goal": 0.69,
+      "grad_steps": 10802,
+      "env_steps": 10865,
+      "progress": {
+        "200": {
+          "value": 0.0994,
+          "reaches_goal": 0.9796,
+          "median_moves": 10.32,
+          "best_actions": 0.8636
+        },
+        "400": {
+          "value": 0.0846,
+          "reaches_goal": 0.9865,
+          "median_moves": 11.32,
+          "best_actions": 0.8636
+        },
+        "600": {
+          "value": 0.0982,
+          "reaches_goal": 0.9843,
+          "median_moves": 10.42,
+          "best_actions": 0.8636
+        },
+        "800": {
+          "value": 0.1005,
+          "reaches_goal": 0.9877,
+          "median_moves": 10.44,
+          "best_actions": 0.9545
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "value": 0.048,
+      "reaches_goal": 0.8922,
+      "median_moves": 9.49,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1177,
+      "late_goal": 0.975,
+      "late_trap": 0.025,
+      "late_steps": 10.785,
+      "late_return": 0.5186,
+      "train_goal": 0.735,
+      "grad_steps": 11485,
+      "env_steps": 11548,
+      "progress": {
+        "200": {
+          "value": 0.0982,
+          "reaches_goal": 0.9847,
+          "median_moves": 10.49,
+          "best_actions": 0.8636
+        },
+        "400": {
+          "value": 0.0893,
+          "reaches_goal": 0.9839,
+          "median_moves": 10.76,
+          "best_actions": 0.8182
+        },
+        "600": {
+          "value": 0.099,
+          "reaches_goal": 0.9855,
+          "median_moves": 10.49,
+          "best_actions": 0.8636
+        },
+        "800": {
+          "value": 0.048,
+          "reaches_goal": 0.8922,
+          "median_moves": 9.49,
+          "best_actions": 0.8636
+        }
+      }
+    }
+  ],
+  "no_replay": [
+    {
+      "seed": 0,
+      "value": 0.0965,
+      "reaches_goal": 0.9983,
+      "median_moves": 10.84,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1307,
+      "late_goal": 0.98,
+      "late_trap": 0.02,
+      "late_steps": 11.63,
+      "late_return": 0.4948,
+      "train_goal": 0.7312,
+      "grad_steps": 11893,
+      "env_steps": 12092,
+      "progress": {
+        "200": {
+          "value": 0.0887,
+          "reaches_goal": 0.9537,
+          "median_moves": 9.79,
+          "best_actions": 0.8182
+        },
+        "400": {
+          "value": 0.0969,
+          "reaches_goal": 1.0,
+          "median_moves": 10.9,
+          "best_actions": 0.8182
+        },
+        "600": {
+          "value": 0.0965,
+          "reaches_goal": 0.9983,
+          "median_moves": 10.84,
+          "best_actions": 0.7727
+        },
+        "800": {
+          "value": 0.0965,
+          "reaches_goal": 0.9983,
+          "median_moves": 10.84,
+          "best_actions": 0.8636
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "value": 0.0986,
+      "reaches_goal": 0.9985,
+      "median_moves": 10.81,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.122,
+      "late_goal": 0.97,
+      "late_trap": 0.03,
+      "late_steps": 10.565,
+      "late_return": 0.5174,
+      "train_goal": 0.7275,
+      "grad_steps": 11824,
+      "env_steps": 12023,
+      "progress": {
+        "200": {
+          "value": 0.0958,
+          "reaches_goal": 0.9725,
+          "median_moves": 10.26,
+          "best_actions": 0.7727
+        },
+        "400": {
+          "value": 0.0958,
+          "reaches_goal": 0.9983,
+          "median_moves": 10.87,
+          "best_actions": 0.7727
+        },
+        "600": {
+          "value": 0.0416,
+          "reaches_goal": 0.9152,
+          "median_moves": 10.41,
+          "best_actions": 0.7727
+        },
+        "800": {
+          "value": 0.0986,
+          "reaches_goal": 0.9985,
+          "median_moves": 10.81,
+          "best_actions": 0.8636
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "value": 0.0953,
+      "reaches_goal": 0.9967,
+      "median_moves": 10.86,
+      "best_actions": 0.6818,
+      "believed_start_value": 0.0978,
+      "late_goal": 0.995,
+      "late_trap": 0.005,
+      "late_steps": 11.315,
+      "late_return": 0.5374,
+      "train_goal": 0.7175,
+      "grad_steps": 11702,
+      "env_steps": 11901,
+      "progress": {
+        "200": {
+          "value": -0.1799,
+          "reaches_goal": 0.8817,
+          "median_moves": 19.71,
+          "best_actions": 0.5455
+        },
+        "400": {
+          "value": 0.0964,
+          "reaches_goal": 0.9984,
+          "median_moves": 10.89,
+          "best_actions": 0.6364
+        },
+        "600": {
+          "value": 0.0964,
+          "reaches_goal": 0.9984,
+          "median_moves": 10.89,
+          "best_actions": 0.6818
+        },
+        "800": {
+          "value": 0.0953,
+          "reaches_goal": 0.9967,
+          "median_moves": 10.86,
+          "best_actions": 0.6818
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "value": 0.0875,
+      "reaches_goal": 0.9549,
+      "median_moves": 9.85,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1104,
+      "late_goal": 0.93,
+      "late_trap": 0.07,
+      "late_steps": 10.56,
+      "late_return": 0.4376,
+      "train_goal": 0.7087,
+      "grad_steps": 11781,
+      "env_steps": 11980,
+      "progress": {
+        "200": {
+          "value": 0.0851,
+          "reaches_goal": 0.9489,
+          "median_moves": 9.8,
+          "best_actions": 0.7727
+        },
+        "400": {
+          "value": 0.0262,
+          "reaches_goal": 0.9126,
+          "median_moves": 10.89,
+          "best_actions": 0.7727
+        },
+        "600": {
+          "value": 0.1005,
+          "reaches_goal": 0.9877,
+          "median_moves": 10.44,
+          "best_actions": 0.9545
+        },
+        "800": {
+          "value": 0.0875,
+          "reaches_goal": 0.9549,
+          "median_moves": 9.85,
+          "best_actions": 0.8182
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "value": 0.0875,
+      "reaches_goal": 0.9552,
+      "median_moves": 9.86,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1275,
+      "late_goal": 0.97,
+      "late_trap": 0.03,
+      "late_steps": 11.38,
+      "late_return": 0.4848,
+      "train_goal": 0.6887,
+      "grad_steps": 12300,
+      "env_steps": 12499,
+      "progress": {
+        "200": {
+          "value": -0.0158,
+          "reaches_goal": 0.8693,
+          "median_moves": 9.61,
+          "best_actions": 0.7273
+        },
+        "400": {
+          "value": 0.0999,
+          "reaches_goal": 0.984,
+          "median_moves": 10.39,
+          "best_actions": 0.8636
+        },
+        "600": {
+          "value": 0.0875,
+          "reaches_goal": 0.9552,
+          "median_moves": 9.86,
+          "best_actions": 0.8182
+        },
+        "800": {
+          "value": 0.0875,
+          "reaches_goal": 0.9552,
+          "median_moves": 9.86,
+          "best_actions": 0.8182
+        }
+      }
+    }
+  ],
+  "no_target": [
+    {
+      "seed": 0,
+      "value": 0.0563,
+      "reaches_goal": 0.9761,
+      "median_moves": 12.21,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1373,
+      "late_goal": 0.94,
+      "late_trap": 0.06,
+      "late_steps": 10.635,
+      "late_return": 0.4546,
+      "train_goal": 0.6975,
+      "grad_steps": 10475,
+      "env_steps": 10538,
+      "progress": {
+        "200": {
+          "value": 0.0975,
+          "reaches_goal": 0.9717,
+          "median_moves": 10.2,
+          "best_actions": 0.7727
+        },
+        "400": {
+          "value": 0.0852,
+          "reaches_goal": 0.9431,
+          "median_moves": 9.67,
+          "best_actions": 0.7273
+        },
+        "600": {
+          "value": 0.0938,
+          "reaches_goal": 0.9575,
+          "median_moves": 9.78,
+          "best_actions": 0.8636
+        },
+        "800": {
+          "value": 0.0563,
+          "reaches_goal": 0.9761,
+          "median_moves": 12.21,
+          "best_actions": 0.8636
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "value": 0.094,
+      "reaches_goal": 1.0,
+      "median_moves": 11.04,
+      "best_actions": 0.7727,
+      "believed_start_value": 0.1153,
+      "late_goal": 0.94,
+      "late_trap": 0.06,
+      "late_steps": 11.095,
+      "late_return": 0.4362,
+      "train_goal": 0.72,
+      "grad_steps": 11198,
+      "env_steps": 11261,
+      "progress": {
+        "200": {
+          "value": 0.0993,
+          "reaches_goal": 0.9863,
+          "median_moves": 10.46,
+          "best_actions": 0.8636
+        },
+        "400": {
+          "value": 0.0375,
+          "reaches_goal": 0.8829,
+          "median_moves": 9.64,
+          "best_actions": 0.7273
+        },
+        "600": {
+          "value": 0.0776,
+          "reaches_goal": 0.9587,
+          "median_moves": 10.22,
+          "best_actions": 0.7727
+        },
+        "800": {
+          "value": 0.094,
+          "reaches_goal": 1.0,
+          "median_moves": 11.04,
+          "best_actions": 0.7727
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "value": 0.0836,
+      "reaches_goal": 0.9452,
+      "median_moves": 9.73,
+      "best_actions": 0.7273,
+      "believed_start_value": 0.1302,
+      "late_goal": 0.95,
+      "late_trap": 0.05,
+      "late_steps": 10.56,
+      "late_return": 0.4776,
+      "train_goal": 0.7075,
+      "grad_steps": 10588,
+      "env_steps": 10651,
+      "progress": {
+        "200": {
+          "value": 0.048,
+          "reaches_goal": 0.8922,
+          "median_moves": 9.49,
+          "best_actions": 0.8636
+        },
+        "400": {
+          "value": 0.0863,
+          "reaches_goal": 0.9644,
+          "median_moves": 10.32,
+          "best_actions": 0.8182
+        },
+        "600": {
+          "value": 0.0928,
+          "reaches_goal": 0.9487,
+          "median_moves": 9.63,
+          "best_actions": 0.8636
+        },
+        "800": {
+          "value": 0.0836,
+          "reaches_goal": 0.9452,
+          "median_moves": 9.73,
+          "best_actions": 0.7273
+        }
+      }
+    }
+  ],
+  "tabular": [
+    {
+      "seed": 0,
+      "value": 0.0969,
+      "reaches_goal": 1.0,
+      "median_moves": 10.9,
+      "best_actions": 0.7273,
+      "believed_start_value": 0.1193,
+      "late_goal": 0.99,
+      "late_trap": 0.01,
+      "late_steps": 11.545,
+      "late_return": 0.5182,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.0726,
+          "reaches_goal": 0.9956,
+          "median_moves": 12.08,
+          "best_actions": 0.6818
+        },
+        "400": {
+          "value": 0.097,
+          "reaches_goal": 1.0,
+          "median_moves": 10.9,
+          "best_actions": 0.7273
+        },
+        "600": {
+          "value": 0.097,
+          "reaches_goal": 1.0,
+          "median_moves": 10.9,
+          "best_actions": 0.7273
+        },
+        "800": {
+          "value": 0.0969,
+          "reaches_goal": 1.0,
+          "median_moves": 10.9,
+          "best_actions": 0.7273
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "value": 0.0971,
+      "reaches_goal": 1.0,
+      "median_moves": 10.91,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.0787,
+      "late_goal": 0.96,
+      "late_trap": 0.04,
+      "late_steps": 11.195,
+      "late_return": 0.4722,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.0989,
+          "reaches_goal": 0.9855,
+          "median_moves": 10.49,
+          "best_actions": 0.8182
+        },
+        "400": {
+          "value": 0.0994,
+          "reaches_goal": 0.9867,
+          "median_moves": 10.49,
+          "best_actions": 0.9091
+        },
+        "600": {
+          "value": 0.0958,
+          "reaches_goal": 0.9725,
+          "median_moves": 10.26,
+          "best_actions": 0.8182
+        },
+        "800": {
+          "value": 0.0971,
+          "reaches_goal": 1.0,
+          "median_moves": 10.91,
+          "best_actions": 0.8182
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "value": 0.0975,
+      "reaches_goal": 0.9999,
+      "median_moves": 10.88,
+      "best_actions": 0.7727,
+      "believed_start_value": 0.09,
+      "late_goal": 1.0,
+      "late_trap": 0.0,
+      "late_steps": 11.765,
+      "late_return": 0.5294,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.0983,
+          "reaches_goal": 0.998,
+          "median_moves": 10.81,
+          "best_actions": 0.7727
+        },
+        "400": {
+          "value": 0.0969,
+          "reaches_goal": 0.9999,
+          "median_moves": 10.92,
+          "best_actions": 0.7273
+        },
+        "600": {
+          "value": 0.0975,
+          "reaches_goal": 0.9999,
+          "median_moves": 10.88,
+          "best_actions": 0.7727
+        },
+        "800": {
+          "value": 0.0975,
+          "reaches_goal": 0.9999,
+          "median_moves": 10.88,
+          "best_actions": 0.7727
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "value": 0.0976,
+      "reaches_goal": 1.0,
+      "median_moves": 10.86,
+      "best_actions": 0.7727,
+      "believed_start_value": 0.1019,
+      "late_goal": 1.0,
+      "late_trap": 0.0,
+      "late_steps": 11.185,
+      "late_return": 0.5526,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.079,
+          "reaches_goal": 0.9882,
+          "median_moves": 11.57,
+          "best_actions": 0.8636
+        },
+        "400": {
+          "value": 0.0976,
+          "reaches_goal": 1.0,
+          "median_moves": 10.86,
+          "best_actions": 0.7727
+        },
+        "600": {
+          "value": 0.0976,
+          "reaches_goal": 1.0,
+          "median_moves": 10.86,
+          "best_actions": 0.7727
+        },
+        "800": {
+          "value": 0.0976,
+          "reaches_goal": 1.0,
+          "median_moves": 10.86,
+          "best_actions": 0.7727
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "value": 0.0992,
+      "reaches_goal": 0.9875,
+      "median_moves": 10.5,
+      "best_actions": 0.9545,
+      "believed_start_value": 0.1146,
+      "late_goal": 0.99,
+      "late_trap": 0.01,
+      "late_steps": 11.225,
+      "late_return": 0.531,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.0976,
+          "reaches_goal": 1.0,
+          "median_moves": 10.88,
+          "best_actions": 0.8182
+        },
+        "400": {
+          "value": 0.0992,
+          "reaches_goal": 0.9875,
+          "median_moves": 10.5,
+          "best_actions": 0.9091
+        },
+        "600": {
+          "value": 0.0992,
+          "reaches_goal": 0.9875,
+          "median_moves": 10.5,
+          "best_actions": 0.9545
+        },
+        "800": {
+          "value": 0.0992,
+          "reaches_goal": 0.9875,
+          "median_moves": 10.5,
+          "best_actions": 0.9545
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "value": 0.097,
+      "reaches_goal": 0.9985,
+      "median_moves": 10.85,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.1039,
+      "late_goal": 1.0,
+      "late_trap": 0.0,
+      "late_steps": 11.495,
+      "late_return": 0.5402,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.1006,
+          "reaches_goal": 0.9738,
+          "median_moves": 10.1,
+          "best_actions": 0.9545
+        },
+        "400": {
+          "value": 0.097,
+          "reaches_goal": 0.9985,
+          "median_moves": 10.85,
+          "best_actions": 0.8636
+        },
+        "600": {
+          "value": 0.0964,
+          "reaches_goal": 0.9984,
+          "median_moves": 10.89,
+          "best_actions": 0.8182
+        },
+        "800": {
+          "value": 0.097,
+          "reaches_goal": 0.9985,
+          "median_moves": 10.85,
+          "best_actions": 0.8636
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "value": 0.0985,
+      "reaches_goal": 0.9985,
+      "median_moves": 10.81,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.0813,
+      "late_goal": 0.99,
+      "late_trap": 0.01,
+      "late_steps": 11.69,
+      "late_return": 0.5124,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.1004,
+          "reaches_goal": 0.972,
+          "median_moves": 10.06,
+          "best_actions": 0.9091
+        },
+        "400": {
+          "value": 0.0985,
+          "reaches_goal": 0.9985,
+          "median_moves": 10.81,
+          "best_actions": 0.8636
+        },
+        "600": {
+          "value": 0.0985,
+          "reaches_goal": 0.9985,
+          "median_moves": 10.81,
+          "best_actions": 0.8636
+        },
+        "800": {
+          "value": 0.0985,
+          "reaches_goal": 0.9985,
+          "median_moves": 10.81,
+          "best_actions": 0.8636
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "value": 0.0968,
+      "reaches_goal": 0.9999,
+      "median_moves": 10.92,
+      "best_actions": 0.7273,
+      "believed_start_value": 0.1312,
+      "late_goal": 0.99,
+      "late_trap": 0.01,
+      "late_steps": 11.34,
+      "late_return": 0.5264,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.0814,
+          "reaches_goal": 0.9762,
+          "median_moves": 10.57,
+          "best_actions": 0.6364
+        },
+        "400": {
+          "value": 0.0969,
+          "reaches_goal": 0.9999,
+          "median_moves": 10.92,
+          "best_actions": 0.7273
+        },
+        "600": {
+          "value": 0.0969,
+          "reaches_goal": 0.9999,
+          "median_moves": 10.92,
+          "best_actions": 0.7273
+        },
+        "800": {
+          "value": 0.0968,
+          "reaches_goal": 0.9999,
+          "median_moves": 10.92,
+          "best_actions": 0.7273
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "value": 0.0965,
+      "reaches_goal": 0.9983,
+      "median_moves": 10.84,
+      "best_actions": 0.8636,
+      "believed_start_value": 0.0967,
+      "late_goal": 0.99,
+      "late_trap": 0.01,
+      "late_steps": 11.35,
+      "late_return": 0.526,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.0976,
+          "reaches_goal": 0.9999,
+          "median_moves": 10.88,
+          "best_actions": 0.8182
+        },
+        "400": {
+          "value": 0.0977,
+          "reaches_goal": 1.0,
+          "median_moves": 10.88,
+          "best_actions": 0.8636
+        },
+        "600": {
+          "value": 0.0977,
+          "reaches_goal": 1.0,
+          "median_moves": 10.88,
+          "best_actions": 0.8636
+        },
+        "800": {
+          "value": 0.0965,
+          "reaches_goal": 0.9983,
+          "median_moves": 10.84,
+          "best_actions": 0.8636
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "value": 0.097,
+      "reaches_goal": 0.9984,
+      "median_moves": 10.87,
+      "best_actions": 0.8182,
+      "believed_start_value": 0.1071,
+      "late_goal": 0.975,
+      "late_trap": 0.025,
+      "late_steps": 11.505,
+      "late_return": 0.4898,
+      "train_goal": null,
+      "grad_steps": null,
+      "env_steps": null,
+      "progress": {
+        "200": {
+          "value": 0.0849,
+          "reaches_goal": 1.0,
+          "median_moves": 11.56,
+          "best_actions": 0.9091
+        },
+        "400": {
+          "value": 0.097,
+          "reaches_goal": 0.9984,
+          "median_moves": 10.87,
+          "best_actions": 0.8182
+        },
+        "600": {
+          "value": 0.097,
+          "reaches_goal": 0.9984,
+          "median_moves": 10.87,
+          "best_actions": 0.8182
+        },
+        "800": {
+          "value": 0.097,
+          "reaches_goal": 0.9984,
+          "median_moves": 10.87,
+          "best_actions": 0.8182
+        }
+      }
+    }
+  ],
+  "summary": {
+    "dqn_full": {
+      "value": {
+        "mean": 0.082,
+        "sd": 0.025,
+        "median": 0.0903,
+        "min": 0.0278,
+        "max": 0.102
+      },
+      "reaches_goal": {
+        "mean": 0.9556,
+        "sd": 0.0442,
+        "median": 0.9707,
+        "min": 0.8633,
+        "max": 0.9983
+      },
+      "median_moves": {
+        "mean": 10.222,
+        "sd": 0.6661,
+        "median": 10.21,
+        "min": 9.17,
+        "max": 11.34
+      },
+      "best_actions": {
+        "mean": 0.8454,
+        "sd": 0.0987,
+        "median": 0.8636,
+        "min": 0.6818,
+        "max": 1.0
+      },
+      "late_goal": {
+        "mean": 0.9505,
+        "sd": 0.0128,
+        "median": 0.945,
+        "min": 0.935,
+        "max": 0.975
+      },
+      "late_trap": {
+        "mean": 0.0495,
+        "sd": 0.0128,
+        "median": 0.055,
+        "min": 0.025,
+        "max": 0.065
+      },
+      "late_steps": {
+        "mean": 10.6885,
+        "sd": 0.3631,
+        "median": 10.6125,
+        "min": 10.305,
+        "max": 11.63
+      },
+      "late_return": {
+        "mean": 0.4735,
+        "sd": 0.0277,
+        "median": 0.4671,
+        "min": 0.4248,
+        "max": 0.5186
+      },
+      "above_95": 7,
+      "all_seeds": 10
+    },
+    "dqn_no_replay": {
+      "value": {
+        "mean": 0.0931,
+        "sd": 0.0052,
+        "median": 0.0953,
+        "min": 0.0875,
+        "max": 0.0986
+      },
+      "reaches_goal": {
+        "mean": 0.9807,
+        "sd": 0.0234,
+        "median": 0.9967,
+        "min": 0.9549,
+        "max": 0.9985
+      },
+      "median_moves": {
+        "mean": 10.444,
+        "sd": 0.538,
+        "median": 10.81,
+        "min": 9.85,
+        "max": 10.86
+      },
+      "best_actions": {
+        "mean": 0.8091,
+        "sd": 0.0747,
+        "median": 0.8182,
+        "min": 0.6818,
+        "max": 0.8636
+      },
+      "late_goal": {
+        "mean": 0.969,
+        "sd": 0.0241,
+        "median": 0.97,
+        "min": 0.93,
+        "max": 0.995
+      },
+      "late_trap": {
+        "mean": 0.031,
+        "sd": 0.0241,
+        "median": 0.03,
+        "min": 0.005,
+        "max": 0.07
+      },
+      "late_steps": {
+        "mean": 11.09,
+        "sd": 0.4957,
+        "median": 11.315,
+        "min": 10.56,
+        "max": 11.63
+      },
+      "late_return": {
+        "mean": 0.4944,
+        "sd": 0.0377,
+        "median": 0.4948,
+        "min": 0.4376,
+        "max": 0.5374
+      },
+      "above_95": 5,
+      "all_seeds": 5
+    },
+    "dqn_no_target": {
+      "value": {
+        "mean": 0.078,
+        "sd": 0.0195,
+        "median": 0.0836,
+        "min": 0.0563,
+        "max": 0.094
+      },
+      "reaches_goal": {
+        "mean": 0.9738,
+        "sd": 0.0275,
+        "median": 0.9761,
+        "min": 0.9452,
+        "max": 1.0
+      },
+      "median_moves": {
+        "mean": 10.9933,
+        "sd": 1.2407,
+        "median": 11.04,
+        "min": 9.73,
+        "max": 12.21
+      },
+      "best_actions": {
+        "mean": 0.7879,
+        "sd": 0.0694,
+        "median": 0.7727,
+        "min": 0.7273,
+        "max": 0.8636
+      },
+      "late_goal": {
+        "mean": 0.9433,
+        "sd": 0.0058,
+        "median": 0.94,
+        "min": 0.94,
+        "max": 0.95
+      },
+      "late_trap": {
+        "mean": 0.0567,
+        "sd": 0.0058,
+        "median": 0.06,
+        "min": 0.05,
+        "max": 0.06
+      },
+      "late_steps": {
+        "mean": 10.7633,
+        "sd": 0.2897,
+        "median": 10.635,
+        "min": 10.56,
+        "max": 11.095
+      },
+      "late_return": {
+        "mean": 0.4561,
+        "sd": 0.0207,
+        "median": 0.4546,
+        "min": 0.4362,
+        "max": 0.4776
+      },
+      "above_95": 2,
+      "all_seeds": 3
+    },
+    "tabular": {
+      "value": {
+        "mean": 0.0974,
+        "sd": 0.0008,
+        "median": 0.097,
+        "min": 0.0965,
+        "max": 0.0992
+      },
+      "reaches_goal": {
+        "mean": 0.9981,
+        "sd": 0.0038,
+        "median": 0.9992,
+        "min": 0.9875,
+        "max": 1.0
+      },
+      "median_moves": {
+        "mean": 10.834,
+        "sd": 0.122,
+        "median": 10.865,
+        "min": 10.5,
+        "max": 10.92
+      },
+      "best_actions": {
+        "mean": 0.8182,
+        "sd": 0.071,
+        "median": 0.8182,
+        "min": 0.7273,
+        "max": 0.9545
+      },
+      "late_goal": {
+        "mean": 0.9885,
+        "sd": 0.0125,
+        "median": 0.99,
+        "min": 0.96,
+        "max": 1.0
+      },
+      "late_trap": {
+        "mean": 0.0115,
+        "sd": 0.0125,
+        "median": 0.01,
+        "min": 0.0,
+        "max": 0.04
+      },
+      "late_steps": {
+        "mean": 11.4295,
+        "sd": 0.204,
+        "median": 11.4225,
+        "min": 11.185,
+        "max": 11.765
+      },
+      "late_return": {
+        "mean": 0.5198,
+        "sd": 0.0236,
+        "median": 0.5262,
+        "min": 0.4722,
+        "max": 0.5526
+      },
+      "above_95": 10,
+      "all_seeds": 10
+    }
+  },
+  "paired": {
+    "dqn_full_minus_tabular": {
+      "value": {
+        "mean_diff": -0.0154,
+        "sd_diff": 0.025,
+        "left_wins": 4,
+        "right_wins": 6,
+        "ties": 0
+      },
+      "reaches_goal": {
+        "mean_diff": -0.0425,
+        "sd_diff": 0.0452,
+        "left_wins": 0,
+        "right_wins": 9,
+        "ties": 1
+      },
+      "best_actions": {
+        "mean_diff": 0.0273,
+        "sd_diff": 0.1197,
+        "left_wins": 7,
+        "right_wins": 3,
+        "ties": 0
+      },
+      "late_goal": {
+        "mean_diff": -0.038,
+        "sd_diff": 0.0189,
+        "left_wins": 0,
+        "right_wins": 9,
+        "ties": 1
+      },
+      "late_return": {
+        "mean_diff": -0.0464,
+        "sd_diff": 0.0389,
+        "left_wins": 1,
+        "right_wins": 9,
+        "ties": 0
+      }
+    },
+    "dqn_full_minus_no_replay": {
+      "value": {
+        "mean_diff": -0.0158,
+        "sd_diff": 0.0308,
+        "left_wins": 1,
+        "right_wins": 4,
+        "ties": 0
+      },
+      "reaches_goal": {
+        "mean_diff": -0.0226,
+        "sd_diff": 0.0702,
+        "left_wins": 2,
+        "right_wins": 3,
+        "ties": 0
+      },
+      "best_actions": {
+        "mean_diff": 0.0,
+        "sd_diff": 0.0557,
+        "left_wins": 2,
+        "right_wins": 1,
+        "ties": 2
+      },
+      "late_goal": {
+        "mean_diff": -0.023,
+        "sd_diff": 0.0289,
+        "left_wins": 1,
+        "right_wins": 4,
+        "ties": 0
+      },
+      "late_return": {
+        "mean_diff": -0.0266,
+        "sd_diff": 0.0471,
+        "left_wins": 2,
+        "right_wins": 3,
+        "ties": 0
+      }
+    },
+    "dqn_full_minus_no_target": {
+      "value": {
+        "mean_diff": -0.0103,
+        "sd_diff": 0.0477,
+        "left_wins": 1,
+        "right_wins": 2,
+        "ties": 0
+      },
+      "reaches_goal": {
+        "mean_diff": -0.0389,
+        "sd_diff": 0.0397,
+        "left_wins": 0,
+        "right_wins": 3,
+        "ties": 0
+      },
+      "best_actions": {
+        "mean_diff": 0.0,
+        "sd_diff": 0.0909,
+        "left_wins": 1,
+        "right_wins": 1,
+        "ties": 1
+      },
+      "late_goal": {
+        "mean_diff": -0.0033,
+        "sd_diff": 0.0104,
+        "left_wins": 1,
+        "right_wins": 1,
+        "ties": 1
+      },
+      "late_return": {
+        "mean_diff": 0.0032,
+        "sd_diff": 0.0289,
+        "left_wins": 2,
+        "right_wins": 1,
+        "ties": 0
+      }
+    }
+  },
+  "cross_system": {
+    "identical": false,
+    "windows": "Windows 11, Python 3.14.6, torch 2.15.0+cpu",
+    "ubuntu": "Ubuntu 24.04.5, Python 3.12.3, torch 2.15.0+cpu"
+  }
+}

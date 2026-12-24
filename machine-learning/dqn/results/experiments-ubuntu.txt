@@ -1,0 +1,7 @@
+dqn_full value 0.087 goal 0.9669 moves 10.323 actions 0.8636 late_goal 0.9475 late_return 0.4692 above95 8 / 10
+dqn_no_replay value 0.0931 goal 0.9807 moves 10.444 actions 0.8091 late_goal 0.969 late_return 0.4944 above95 5 / 5
+dqn_no_target value 0.0619 goal 0.9382 moves 10.5533 actions 0.8182 late_goal 0.9217 late_return 0.4237 above95 2 / 3
+tabular value 0.0974 goal 0.9981 moves 10.834 actions 0.8182 late_goal 0.9885 late_return 0.5198 above95 10 / 10
+paired dqn_full_minus_tabular {'value': (-0.0104, 3, 7, 0), 'reaches_goal': (-0.0312, 0, 9, 1), 'best_actions': (0.0455, 7, 2, 1), 'late_goal': (-0.041, 0, 10, 0), 'late_return': (-0.0506, 0, 10, 0)}
+paired dqn_full_minus_no_replay {'value': (0.0007, 1, 4, 0), 'reaches_goal': (-0.0043, 2, 3, 0), 'best_actions': (0.0182, 2, 2, 1), 'late_goal': (-0.024, 1, 4, 0), 'late_return': (-0.0292, 2, 3, 0)}
+paired dqn_full_minus_no_target {'value': (0.0332, 2, 1, 0), 'reaches_goal': (0.0272, 1, 2, 0), 'best_actions': (0.0, 1, 1, 1), 'late_goal': (0.0167, 2, 1, 0), 'late_return': (0.0314, 2, 1, 0)}
