@@ -208,6 +208,11 @@ def learned(x_train: pd.DataFrame, x_val: pd.DataFrame, y_train: np.ndarray) -> 
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default="results/preprocessing.json")
+    args = parser.parse_args()
     features, target, _ = load_table()
     x_train, x_val, x_test, y_train, y_val, y_test = split_data(features, target)
     payload = {
@@ -219,9 +224,8 @@ def main() -> None:
         "learned": learned(x_train, x_val, y_train),
     }
     import json
-    import sys
 
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "results" / "preprocessing.json"
+    path = Path(args.out)
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print("missing", {k: {"rows": v["rows"], "missing": v["missing_cells"], "rows_with_missing": v["rows_with_missing"]} for k, v in payload["missing"].items()})
     print("cv", [(row["variant"], row["auc_mean"], row["auc_sd"], row["acc_mean"], row["features"], row["delta_auc"], row["auc_wins_vs_full"], row["auc_losses_vs_full"]) for row in payload["cv"]["variants"]])

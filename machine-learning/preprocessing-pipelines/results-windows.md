@@ -11,15 +11,33 @@ exit code: 0
 ## Unit tests
 ```text
 ..........                                                               [100%]
-10 passed in 1.69s
+10 passed in 1.68s
 ```
 exit code: 0
 
 ## ruff check
 ```text
-All checks passed!
+F401 [*] `sys` imported but unused
+   --> preprocess_lab.py:227:12
+    |
+225 |     }
+226 |     import json
+227 |     import sys
+    |            ^^^
+228 |
+229 |     path = Path(args.out)
+    |
+help: Remove unused import: `sys`
+    |
+226 |     import json
+    -     import sys
+227 |
+    |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.
 ```
-exit code: 0
+exit code: 1
 
 ## hand_check.py
 ```text
