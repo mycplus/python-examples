@@ -1,0 +1,40 @@
+timing (varies): 1000 rows, 50 columns: 3.7 s
+timing (varies): 2000 rows, 50 columns: 6.0 s
+timing (varies): 5000 rows, 50 columns: 26.0 s
+timing (varies): 10000 rows, 50 columns: 63.3 s
+== kernels
+  0.5: {'bell': 0.778801, 'map': 0.8}
+  1: {'bell': 0.367879, 'map': 0.5}
+  2: {'bell': 0.018316, 'map': 0.2}
+  3: {'bell': 0.000123, 'map': 0.1}
+  5: {'bell': 0.0, 'map': 0.0385}
+== group_sizes
+  5 times wider: {'in_the_data': 4.975, 'on_the_map': 1.003, 'map_lowest': 0.992, 'map_highest': 1.011}
+  10 times wider: {'in_the_data': 9.95, 'on_the_map': 1.002, 'map_lowest': 0.993, 'map_highest': 1.011}
+  4 times as many rows: {'in_the_data': 1.012, 'on_the_map': 2.592, 'map_lowest': 2.581, 'map_highest': 2.617}
+== gaps
+  30: {'in_the_data': 5.0, 'on_the_map': 1.012, 'lowest': 1.0, 'highest': 1.023}
+  100: {'in_the_data': 5.0, 'on_the_map': 1.006, 'lowest': 0.958, 'highest': 1.035}
+== no_groups
+  2 columns: {'in_the_data': [7, 3, 3, 5, 4], '2': [94, 100, 100, 97, 96], '5': [65, 57, 63, 54, 59], '10': [22, 21, 17, 20, 20], '30': [1, 1, 1, 1, 1], '100': [1, 1, 1, 1, 1]}
+  10 columns: {'in_the_data': None, '2': [66, 71, 64, 67, 72], '5': [32, 33, 28, 36, 43], '10': [11, 10, 6, 5, 10], '30': [3, 2, 2, 1, 4], '100': [1, 1, 1, 1, 1]}
+== starts
+  data: {'closest_to_digit_0': 9}
+  PCA start: {'neighbours_kept': 0.585, 'order_of_gaps_between_digits': 0.813, 'closest_to_digit_0': 5}
+  random start 0: {'neighbours_kept': 0.587, 'order_of_gaps_between_digits': 0.743, 'closest_to_digit_0': 2}
+  random start 1: {'neighbours_kept': 0.586, 'order_of_gaps_between_digits': 0.755, 'closest_to_digit_0': 7}
+  random start 2: {'neighbours_kept': 0.589, 'order_of_gaps_between_digits': 0.713, 'closest_to_digit_0': 3}
+  random start 3: {'neighbours_kept': 0.585, 'order_of_gaps_between_digits': 0.635, 'closest_to_digit_0': 5}
+  random start 4: {'neighbours_kept': 0.585, 'order_of_gaps_between_digits': 0.713, 'closest_to_digit_0': 5}
+== steps
+  250: {'neighbours_kept': 0.339, 'width_of_map': 4.4}
+  300: {'neighbours_kept': 0.525, 'width_of_map': 21.8}
+  500: {'neighbours_kept': 0.583, 'width_of_map': 66.5}
+  1000: {'neighbours_kept': 0.585, 'width_of_map': 99.2}
+  3000: {'neighbours_kept': 0.585, 'width_of_map': 124.1}
+== scaling
+  raw: 0.663
+  standardised: 0.961
+== clustering_the_map
+  64 pixels: [0.666, 0.667, 0.664, 0.673, 0.671]
+  t-SNE map: [0.89, 0.89, 0.89, 0.89, 0.89]

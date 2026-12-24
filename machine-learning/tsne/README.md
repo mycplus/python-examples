@@ -7,7 +7,9 @@ Companion code for [t-SNE: Visualizing High-Dimensional Data](https://www.mycplu
 | `tsne_lab.py` | SUP04 t-SNE fit, trustworthiness and continuity, 1-NN and 5-NN accuracy, silhouette, class geometry and distance helpers |
 | `hand_check.py` | Three neighbours at distances 1, 1 and 3: Gaussian weights, entropy and perplexity for sigma 0.5, 1.0 and 2.0 |
 | `experiments.py` | Seed-0 and PCA2 metrics, perplexity grid over three seeds, 10 PCA-init seeds, random init, distance ranks, class areas and the synthetic 10D control |
-| `tests/` | 10 tests for the hand rows, protocol, SUP04 agreement, label metrics, perplexity rows, seeds, geometry, distances, synthetic sizes and a live fit |
+| `read_a_map.py` | What a map shows and hides: group width, group size, gaps, islands in a cloud without groups, random starts, early stopping, scaling, k-means on the map (about 5 minutes) |
+| `quick_start.py` | The snippet from the article: digits at three perplexities, saved as a picture |
+| `tests/` | 17 tests for the hand rows, protocol, SUP04 agreement, label metrics, perplexity rows, seeds, geometry, distances, synthetic sizes and a live fit |
 | `run_all.ps1` | Windows check: environment, tests, ruff, hand check and experiments; writes `results-windows.md` |
 | `results/` | Captures from Windows 11 and Ubuntu 24.04.5, `python-windows.txt`, `python-ubuntu.txt` |
 
@@ -21,6 +23,8 @@ Companion code for [t-SNE: Visualizing High-Dimensional Data](https://www.mycplu
 python -m pip install -r requirements.txt
 python hand_check.py
 python experiments.py
+python read_a_map.py
+python quick_start.py
 python -m unittest discover -s tests -v
 ```
 
@@ -30,5 +34,5 @@ On Windows, `.\run_all.ps1` runs environment, tests, ruff, hand check and experi
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows, with NumPy 2.5.5, scikit-learn 1.9.1 and SciPy.
 - `ruff check` is clean.
-- The 10 tests pass.
+- The 17 tests pass.
 - The JSON is checked against bounds: hand rows, protocol, SUP04 trust and continuity, label metrics, all seven perplexity rows, seed stability, random init, geometry, distance ranks and the synthetic areas.

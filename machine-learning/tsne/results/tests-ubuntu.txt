@@ -1,3 +1,10 @@
+test_gap_five_times_as_large_looks_the_same (test_read_a_map.TestReadAMap.test_gap_five_times_as_large_looks_the_same) ... ok
+test_low_perplexity_makes_islands (test_read_a_map.TestReadAMap.test_low_perplexity_makes_islands) ... ok
+test_neighbours_kept (test_read_a_map.TestReadAMap.test_neighbours_kept) ... ok
+test_number_of_rows_is_visible (test_read_a_map.TestReadAMap.test_number_of_rows_is_visible) ... ok
+test_scaling_matters (test_read_a_map.TestReadAMap.test_scaling_matters) ... ok
+test_similarity_curves (test_read_a_map.TestReadAMap.test_similarity_curves) ... ok
+test_width_of_a_group_is_lost (test_read_a_map.TestReadAMap.test_width_of_a_group_is_lost) ... ok
 test_distortion (test_tsne.TestBenchmark.test_distortion) ... ok
 test_geometry (test_tsne.TestBenchmark.test_geometry) ... ok
 test_label_metrics (test_tsne.TestBenchmark.test_label_metrics) ... ok
@@ -10,6 +17,6 @@ test_seed0_fit (test_tsne.TestComputation.test_seed0_fit) ... ok
 test_perplexity_rows (test_tsne.TestHand.test_perplexity_rows) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 3.216s
+Ran 17 tests in 17.278s
 
 OK
