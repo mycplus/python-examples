@@ -1,0 +1,7 @@
+identical: True differences: []
+full           auc 0.9897 sd 0.0111 acc 0.9542 sd 0.0248 dAUC +0.0000 wins/losses 0/0 features 42
+no_scale       auc 0.9521 sd 0.0281 acc 0.9349 sd 0.0245 dAUC -0.0376 wins/losses 1/49 features 42
+mean           auc 0.9898 sd 0.0111 acc 0.9545 sd 0.0244 dAUC +0.0002 wins/losses 9/8 features 42
+no_indicators  auc 0.9888 sd 0.0119 acc 0.9610 sd 0.0223 dAUC -0.0008 wins/losses 27/19 features 36
+ordinal        auc 0.9899 sd 0.0112 acc 0.9539 sd 0.0265 dAUC +0.0002 wins/losses 23/16 features 38
+no_cat         auc 0.9893 sd 0.0117 acc 0.9472 sd 0.0291 dAUC -0.0004 wins/losses 20/25 features 36

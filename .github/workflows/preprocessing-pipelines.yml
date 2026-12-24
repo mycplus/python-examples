@@ -1,0 +1,80 @@
+name: preprocessing-pipelines
+
+on:
+  push:
+    paths: ['machine-learning/preprocessing-pipelines/**', '.github/workflows/preprocessing-pipelines.yml']
+  pull_request:
+    paths: ['machine-learning/preprocessing-pipelines/**', '.github/workflows/preprocessing-pipelines.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/preprocessing-pipelines
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/preprocessing-pipelines/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Run preprocessing experiment
+        run: python preprocess_lab.py --out results/preprocessing.json
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Shapes, missingness, CV, holdout and probe are within bounds
+        run: |
+          python - <<'PY'
+          import json
+
+          data = json.load(open("results/preprocessing.json", encoding="utf-8"))
+          assert data["dataset"] == {"rows": 569, "numeric_columns": 30, "band_columns": 2, "raw_columns": 32, "benign": 357, "malignant": 212, "missing_cells": 456}
+          missing = data["missing"]
+          assert (missing["train"]["rows"], missing["validation"]["rows"], missing["test"]["rows"]) == (341, 114, 114)
+          assert (missing["train"]["positive"], missing["validation"]["positive"], missing["test"]["positive"]) == (214, 72, 71)
+          assert (missing["train"]["majority"], missing["validation"]["majority"], missing["test"]["majority"]) == (0.6276, 0.6316, 0.6228)
+          assert (missing["train"]["missing_cells"], missing["validation"]["missing_cells"], missing["test"]["missing_cells"]) == (276, 95, 85)
+          assert (missing["train"]["rows_with_missing"], missing["validation"]["rows_with_missing"], missing["test"]["rows_with_missing"]) == (202, 68, 58)
+          assert (missing["train"]["numeric_missing"], missing["train"]["categorical_missing"]) == (206, 70)
+
+          learned = data["learned"]
+          assert learned["feature_count"] == 42
+          assert (learned["numeric_count"], learned["indicator_count"], learned["onehot_count"]) == (30, 6, 6)
+          assert learned["medians"] == {"mean radius": 13.16, "mean texture": 18.95, "mean smoothness": 0.0966, "mean concavity": 0.0586, "worst radius": 14.8, "worst area": 681.25}
+          probe = learned["probe"]
+          assert probe["ignore_shape"] == [1, 42] and probe["texture_dummies"] == [0, 0, 0] and probe["radius_dummies"] == [0, 1, 0]
+          assert probe["ignore_prediction"] == 1 and probe["error_type"] == "ValueError" and "Found unknown categories" in probe["error_message"]
+
+          cv = data["cv"]
+          assert cv["folds"] == 50
+          rows = {row["variant"]: row for row in cv["variants"]}
+          assert rows["full"]["features"] == 42 and rows["no_indicators"]["features"] == 36
+          assert rows["ordinal"]["features"] == 38 and rows["no_cat"]["features"] == 36
+          assert abs(rows["full"]["auc_mean"] - 0.9897) <= 0.005 and abs(rows["full"]["acc_mean"] - 0.9542) <= 0.01
+          assert abs(rows["no_scale"]["auc_mean"] - 0.9521) <= 0.01 and rows["no_scale"]["auc_mean"] < rows["full"]["auc_mean"] - 0.02
+          assert rows["no_scale"]["auc_wins_vs_full"] <= 5 and rows["no_scale"]["auc_losses_vs_full"] >= 45
+          assert abs(rows["mean"]["auc_mean"] - 0.9898) <= 0.005
+          assert abs(rows["no_indicators"]["auc_mean"] - 0.9888) <= 0.005 and abs(rows["no_indicators"]["acc_mean"] - 0.9610) <= 0.01
+          assert abs(rows["ordinal"]["auc_mean"] - 0.9899) <= 0.005
+          assert abs(rows["no_cat"]["auc_mean"] - 0.9893) <= 0.005 and abs(rows["no_cat"]["acc_mean"] - 0.9472) <= 0.01
+
+          holdout = data["holdout"]
+          assert abs(holdout["validation"]["accuracy"] - 0.9386) <= 0.01 and abs(holdout["validation"]["auc"] - 0.9623) <= 0.01
+          assert abs(holdout["test"]["accuracy"] - 0.9561) <= 0.01 and abs(holdout["test"]["auc"] - 0.9887) <= 0.01
+          assert holdout["test"]["majority"] == 0.6228 and holdout["test"]["malignant_total"] == 43 and holdout["test"]["malignant_as_benign"] == 4
+          assert holdout["test"]["confusion"] == [[39, 4], [1, 70]]
+          print("preprocessing ok", learned["feature_count"], rows["full"]["auc_mean"], holdout["test"]["accuracy"])
+          PY

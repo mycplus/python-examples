@@ -1,0 +1,67 @@
+{
+  "impute": {
+    "train": [
+      1.0,
+      null,
+      3.0,
+      100.0
+    ],
+    "median": 3.0,
+    "mean": 34.6667,
+    "median_transform": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        3.0,
+        1.0
+      ],
+      [
+        3.0,
+        0.0
+      ],
+      [
+        100.0,
+        0.0
+      ]
+    ],
+    "indicator_column": "second column is 1 only for the missing row"
+  },
+  "scale": {
+    "train": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "mean": 2.0,
+    "scale": 0.8165,
+    "transform_input": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "transformed": [
+      -1.2247,
+      0.0,
+      2.4495
+    ]
+  },
+  "onehot": {
+    "categories": [
+      "large",
+      "medium",
+      "small"
+    ],
+    "large": [
+      1,
+      0,
+      0
+    ],
+    "unseen": [
+      0,
+      0,
+      0
+    ]
+  }
+}
