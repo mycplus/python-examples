@@ -1,0 +1,14 @@
+quick_start.py with other seeds, last line only
+seed 0, inputs scaled: last network: 500, best network kept: 500
+seed 1, inputs scaled: last network: 497, best network kept: 500
+seed 2, inputs scaled: last network: 500, best network kept: 500
+seed 3, inputs scaled: last network: 102, best network kept: 500
+seed 0, inputs not scaled: last network: 76, best network kept: 196
+seed 1, inputs not scaled: last network: 96, best network kept: 228
+seed 2, inputs not scaled: last network: 98, best network kept: 203
+seed 3, inputs not scaled: last network: 118, best network kept: 232
+last lines above; lowest score after the first check at 475 or more, inputs scaled:
+seed 0: 108
+seed 1: 83
+seed 2: 120
+seed 3: 97

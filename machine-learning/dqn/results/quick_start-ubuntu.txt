@@ -1,0 +1,16 @@
+after   1000 steps:     9
+after   2000 steps:    10
+after   3000 steps:   500
+after   4000 steps:   311
+after   5000 steps:   280
+after   6000 steps:   180
+after   7000 steps:   195
+after   8000 steps:   127
+after   9000 steps:   122
+after  10000 steps:   118
+after  11000 steps:   133
+after  12000 steps:   101
+after  13000 steps:    97
+after  14000 steps:   124
+after  15000 steps:   102
+last network: 102, best network kept: 500

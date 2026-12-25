@@ -6,6 +6,9 @@ Companion code for [Deep Q-Networks (DQN): Combining Q-Learning and Neural Netwo
 | --- | --- |
 | `dqn_lab.py` | Q-network, replay buffer, target network, training loop, no-replay and no-target ablations, tabular baseline, checkpoints and summaries |
 | `rl_core.py` | RL02/RL03 5x5 floor, vectorised tabular trainer, exact greedy evaluation |
+| `quick_start.py` | The program from the article: a complete DQN that learns to balance a pole, one agent, about a minute |
+| `cartpole_study.py` | 20 agents on the pole: DQN, no replay, no target network, double DQN and tables. About eight minutes |
+| `tests/test_cartpole_study.py` | 6 tests for the physics, small training runs and the stored results |
 | `derived.py` | Mean checkpoint values and matched-subset means from `results/dqn.json` |
 | `hand_check.py` | Target arithmetic, online-network target, Huber loss and gradient |
 | `tests/test_dqn.py` | 10 tests for the floor, network, sampling, hand values, deterministic small runs, captures and derived aggregates |
@@ -19,6 +22,8 @@ Companion code for [Deep Q-Networks (DQN): Combining Q-Learning and Neural Netwo
 python dqn_lab.py --out results/dqn.json
 python hand_check.py
 python derived.py
+python quick_start.py
+python cartpole_study.py
 python -m pytest -q
 python summarize_results.py
 ```
@@ -35,5 +40,5 @@ The replay sampler uses NumPy's `Generator`, which made seed 0 and the no-replay
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows, with PyTorch 2.15.0 CPU.
 - `ruff check` is clean.
-- 10 tests pass.
+- 16 tests pass.
 - Bounds check exact floor values, Q-table and no-replay captures, tolerant DQN ranges that cover both platforms, paired wins, derived aggregates and hand values.
