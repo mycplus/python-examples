@@ -1,0 +1,10 @@
+GitHub Actions, workflow hierarchical-clustering, run 51203079929, commit a7d75a5, 2026-12-22 (before tree_in_use.py was added)
+numpy 2.5.5, scikit-learn 1.9.1. Every job: ruff clean, 11 tests OK, bounds check passed
+
+job           os              python   hand check and experiments
+158150749788  ubuntu-24.04    3.12.16  identical
+158150749781  ubuntu-24.04    3.13.18  identical
+158150749866  ubuntu-24.04    3.14.10  identical
+158150749720  windows-latest  3.12.10  identical
+158150749917  windows-latest  3.13.17  identical
+158150749184  windows-latest  3.14.11  identical

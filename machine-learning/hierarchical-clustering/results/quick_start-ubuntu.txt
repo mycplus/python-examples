@@ -1,0 +1,4 @@
+last five merges: [11.7 12.2 12.6 27.7 35.4]
+group 1 varieties [ 0  8 48]
+group 2 varieties [59  5  0]
+group 3 varieties [ 0 58  0]

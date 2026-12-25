@@ -9,8 +9,16 @@ test_structure_and_tradeoff (test_hierarchical.TestBenchmark.test_structure_and_
 test_single_moons_fit (test_hierarchical.TestComputation.test_single_moons_fit) ... ok
 test_distances (test_hierarchical.TestHand.test_distances) ... ok
 test_merges_and_cuts (test_hierarchical.TestHand.test_merges_and_cuts) ... ok
+test_gap_rule_finds_groups_that_do_not_exist (test_tree_in_use.TestTreeInUse.test_gap_rule_finds_groups_that_do_not_exist) ... ok
+test_largest_gap (test_tree_in_use.TestTreeInUse.test_largest_gap) ... ok
+test_noise_breaks_single_linkage (test_tree_in_use.TestTreeInUse.test_noise_breaks_single_linkage) ... ok
+test_repeated_columns_are_grouped (test_tree_in_use.TestTreeInUse.test_repeated_columns_are_grouped) ... ok
+test_row_order_decides_ties (test_tree_in_use.TestTreeInUse.test_row_order_decides_ties) ... ok
+test_scaling_helps_ward (test_tree_in_use.TestTreeInUse.test_scaling_helps_ward) ... ok
+test_two_steps (test_tree_in_use.TestTreeInUse.test_two_steps) ... ok
+test_ward_on_digits (test_tree_in_use.TestTreeInUse.test_ward_on_digits) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.028s
+Ran 19 tests in 0.799s
 
 OK

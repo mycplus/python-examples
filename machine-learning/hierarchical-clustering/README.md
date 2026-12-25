@@ -7,7 +7,9 @@ Companion code for [Hierarchical Clustering: Agglomerative and Divisive Methods]
 | `hier_lab.py` | SUP03 shape data, linkage, k = 2 cut, cut heights, silhouette, cophenetic correlation and the scikit-learn cross-check |
 | `hand_check.py` | Five points at 0, 1, 2, 4 and 7: merge heights, k = 2 clusters and cut heights for single, complete, average and Ward |
 | `experiments.py` | Seed-0 linkage table, cut table, 10-seed ARI and cophenetic summaries, k-means baselines and scatter data |
-| `tests/` | 11 tests for hand merges, protocol and SUP03 match, linkage rows, cuts, seed summaries, scikit-learn agreement and a live fit |
+| `tree_in_use.py` | Linkages on six kinds of data, row order and ties, where to cut, digits, wine, repeated columns, 50,000 rows in two steps, timing (about 40 seconds) |
+| `quick_start.py` | The snippet from the article: a tree of 178 wines, a picture and a cut |
+| `tests/` | 19 tests for hand merges, protocol and SUP03 match, linkage rows, cuts, seed summaries, scikit-learn agreement and a live fit |
 | `run_all.ps1` | Windows check: environment, tests, ruff, hand check and experiments; writes `results-windows.md` |
 | `results/` | Captures from Windows 11 and Ubuntu 24.04.5, `python-windows.txt`, `python-ubuntu.txt` |
 
@@ -21,6 +23,8 @@ Companion code for [Hierarchical Clustering: Agglomerative and Divisive Methods]
 python -m pip install -r requirements.txt
 python hand_check.py
 python experiments.py
+python tree_in_use.py
+python quick_start.py
 python -m unittest discover -s tests -v
 ```
 
@@ -30,5 +34,5 @@ On Windows, `.\run_all.ps1` runs environment, tests, ruff, hand check and experi
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows, with NumPy 2.5.5, scikit-learn 1.9.1 and SciPy.
 - `ruff check` is clean.
-- The 11 tests pass.
+- The 19 tests pass.
 - The JSON is checked against bounds: hand merges and cuts, protocol, SUP03 agreement, all eight shape and linkage rows, cut heights, 10-seed summaries and scikit-learn agreement.

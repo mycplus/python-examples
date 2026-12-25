@@ -1,0 +1,42 @@
+timing (varies): 1000 rows, ward: 0.01 s, distances 4 MB
+timing (varies): 5000 rows, ward: 0.64 s, distances 100 MB
+timing (varies): 10000 rows, ward: 3.31 s, distances 400 MB
+timing (varies): 20000 rows, ward: 16.68 s, distances 1600 MB
+== linkages
+  5 clear groups: {'single': 0.896, 'complete': 0.996, 'average': 0.995, 'ward': 0.995, 'kmeans': 0.998, 'bisecting': 0.983, 'share_of_rows_in_largest_single_cluster': 0.29}
+  5 overlapping groups: {'single': 0.027, 'complete': 0.748, 'average': 0.789, 'ward': 0.806, 'kmeans': 0.886, 'bisecting': 0.781, 'share_of_rows_in_largest_single_cluster': 0.954}
+  1 large and 2 small groups: {'single': 0.831, 'complete': 0.672, 'average': 0.976, 'ward': 0.995, 'kmeans': 0.907, 'bisecting': 0.902, 'share_of_rows_in_largest_single_cluster': 0.838}
+  2 clean moons: {'single': 1.0, 'complete': 0.396, 'average': 0.341, 'ward': 0.381, 'kmeans': 0.245, 'bisecting': 0.245, 'share_of_rows_in_largest_single_cluster': 0.5}
+  2 noisy moons: {'single': 0.0, 'complete': 0.284, 'average': 0.312, 'ward': 0.323, 'kmeans': 0.248, 'bisecting': 0.247, 'share_of_rows_in_largest_single_cluster': 0.996}
+== row_order
+  single: {'[0, 1, 2, 4] and [7]': 120}
+  complete: {'[0, 1, 2] and [4, 7]': 99, '[0, 1, 2, 4] and [7]': 21}
+  average: {'[0, 1, 2] and [4, 7]': 90, '[0, 1, 2, 4] and [7]': 30}
+  ward: {'[0, 1, 2] and [4, 7]': 120}
+== row_order_on_digits
+  average: {'lowest': 1.0, 'mean': 1.0}
+  ward: {'lowest': 1.0, 'mean': 1.0}
+== gap_rule
+  5 clear groups: {'average': {'2': 2, '5': 18}, 'ward': {'2': 12, '5': 8}}
+  5 overlapping groups: {'average': {'2': 18, '5': 2}, 'ward': {'2': 15, '3': 1, '5': 4}}
+  1 large and 2 small groups: {'average': {'2': 1, '3': 16, '4': 3}, 'ward': {'3': 20}}
+  2 clean moons: {'average': {'2': 20}, 'ward': {'2': 20}}
+  2 noisy moons: {'average': {'2': 19, '3': 1}, 'ward': {'2': 20}}
+  no groups: {'average': {'2': 8, '3': 7, '4': 2, '5': 2, '6': 1}, 'ward': {'2': 5, '3': 13, '4': 2}}
+== digits
+  images: {'single': 0.0, 'complete': 0.429, 'average': 0.514, 'ward': 0.794, 'kmeans': 0.666, 'bisecting': 0.625}
+  tree of average images: {'heights': [21.0, 21.1, 29.1, 30.8, 31.1, 34.2, 36.3, 36.5, 51.3], 'leaves': [5, 3, 9, 7, 2, 1, 8, 0, 4, 6], 'four groups': [[3, 5, 9], [1, 2, 7, 8], [4, 6], [0]]}
+== wine
+  raw: {'single': {'ari': 0.005, 'sizes': [172, 5, 1]}, 'complete': {'ari': 0.371, 'sizes': [83, 52, 43]}, 'average': {'ari': 0.293, 'sizes': [130, 42, 6]}, 'ward': {'ari': 0.368, 'sizes': [72, 58, 48]}}
+  standardised: {'single': {'ari': -0.007, 'sizes': [174, 3, 1]}, 'complete': {'ari': 0.577, 'sizes': [69, 58, 51]}, 'average': {'ari': -0.005, 'sizes': [174, 3, 1]}, 'ward': {'ari': 0.79, 'sizes': [64, 58, 56]}}
+== repeated_columns
+  all: {'columns': 30, 'accuracy': 0.975}
+  distance 0.1: {'columns': 21, 'accuracy': 0.972, 'largest_group': ['mean radius', 'mean perimeter', 'mean area', 'worst radius', 'worst perimeter', 'worst area']}
+  distance 0.2: {'columns': 16, 'accuracy': 0.962, 'largest_group': ['mean radius', 'mean perimeter', 'mean area', 'worst radius', 'worst perimeter', 'worst area']}
+  distance 0.3: {'columns': 11, 'accuracy': 0.95, 'largest_group': ['mean radius', 'mean perimeter', 'mean area', 'radius error', 'perimeter error', 'area error', 'worst radius', 'worst perimeter', 'worst area']}
+  distance 0.5: {'columns': 8, 'accuracy': 0.932, 'largest_group': ['mean radius', 'mean perimeter', 'mean area', 'mean compactness', 'mean concavity', 'mean concave points', 'radius error', 'perimeter error', 'area error', 'worst radius', 'worst perimeter', 'worst area', 'worst compactness', 'worst concavity', 'worst concave points']}
+== two_steps
+  rows: 50000
+  two_steps: 0.937
+  kmeans: 0.97
+  full_tree_would_need_gb: 10.0
