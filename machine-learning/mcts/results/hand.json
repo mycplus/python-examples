@@ -1,0 +1,66 @@
+{
+  "c": 1.4,
+  "ln_root_visits": 2.302585,
+  "uct_children": [
+    {
+      "child": "A",
+      "visits": 5,
+      "value": 3.0,
+      "wins": 3,
+      "q": 0.6,
+      "exploration": 0.9501,
+      "uct": 1.5501
+    },
+    {
+      "child": "B",
+      "visits": 4,
+      "value": 3.0,
+      "wins": 3,
+      "q": 0.75,
+      "exploration": 1.0622,
+      "uct": 1.8122
+    },
+    {
+      "child": "C",
+      "visits": 1,
+      "value": 0.0,
+      "wins": 0,
+      "q": 0.0,
+      "exploration": 2.1244,
+      "uct": 2.1244
+    }
+  ],
+  "uct_selected": "C",
+  "backprop": {
+    "root_player": "X",
+    "result": "X wins",
+    "path_root_to_terminal": [
+      {
+        "node": "root",
+        "to_move": "X",
+        "reward_added": -1,
+        "reason": "player who moved before root is O; root value is not used for selection"
+      },
+      {
+        "node": "after X's first move",
+        "to_move": "O",
+        "reward_added": 1,
+        "reason": "X moved into this node and X won"
+      },
+      {
+        "node": "after O's reply",
+        "to_move": "X",
+        "reward_added": -1,
+        "reason": "O moved into this node and O lost"
+      },
+      {
+        "node": "after X's winning move (terminal)",
+        "to_move": "O",
+        "reward_added": 1,
+        "reason": "X just moved and won"
+      }
+    ]
+  },
+  "draw_backprop": "if the terminal result is a draw, reward_added is 0 on every node of the path",
+  "notes": "UCT score = value/visits + c * sqrt(ln(parent visits)/visits). Child value is the total reward for the player who moved into that child; at the root the children's values are rewards for the root player. Root X to move: nodes after X's moves have to_move O and receive +1 when X wins; nodes after O's moves have to_move X and receive -1."
+}

@@ -1,0 +1,3 @@
+identical: True
+800 vs random {'games': 80, 'wins': 76, 'draws': 4, 'losses': 0, 'win_rate': 0.95, 'draw_rate': 0.05, 'loss_rate': 0.0, 'score': 0.975}
+800 vs minimax {'games': 80, 'wins': 0, 'draws': 78, 'losses': 2, 'win_rate': 0.0, 'draw_rate': 0.975, 'loss_rate': 0.025, 'score': 0.4875}

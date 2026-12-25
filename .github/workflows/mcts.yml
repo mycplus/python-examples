@@ -1,0 +1,98 @@
+name: mcts
+
+on:
+  push:
+    paths: ['machine-learning/mcts/**', '.github/workflows/mcts.yml']
+  pull_request:
+    paths: ['machine-learning/mcts/**', '.github/workflows/mcts.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/mcts
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/mcts/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Run the MCTS experiment
+        run: python mcts_lab.py --out results/mcts.json
+      - name: Hand check
+        run: python hand_check.py
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Budget, minimax, exploration, tree and hand bounds
+        run: |
+          python - <<'PY'
+          import json
+
+          data = json.load(open("results/mcts.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          assert data["settings"]["seeds"] == list(range(40))
+          assert data["settings"]["games_per_matchup"] == 80
+          assert data["settings"]["budgets"] == [50, 200, 800]
+          assert data["settings"]["exploration"] == 1.4
+          assert data["settings"]["exploration_sweep"] == [0.2, 1.4, 2.8]
+          assert data["settings"]["sweep_budget"] == 200
+
+          b = data["budgets"]
+          expected = {
+              "50": {"random": (69, 6, 5, 0.8625, 0.9), "minimax": (0, 53, 27, 0.6625, 0.3312)},
+              "200": {"random": (74, 6, 0, 0.925, 0.9625), "minimax": (0, 63, 17, 0.7875, 0.3937)},
+              "800": {"random": (76, 4, 0, 0.95, 0.975), "minimax": (0, 78, 2, 0.975, 0.4875)},
+          }
+          for budget, opponents in expected.items():
+              for opponent, values in opponents.items():
+                  x = b[budget][opponent]["overall"]
+                  assert (x["wins"], x["draws"], x["losses"], x["draw_rate"] if opponent == "minimax" else x["win_rate"], x["score"]) == values
+                  assert x["games"] == 80
+              assert b[budget]["minimax"]["first_player"]["draws"] == 40
+              assert b[budget]["minimax"]["first_player"]["losses"] == 0
+              assert b[budget]["minimax"]["overall"]["wins"] == 0
+          assert (b["50"]["minimax"]["second_player"]["losses"], b["200"]["minimax"]["second_player"]["losses"], b["800"]["minimax"]["second_player"]["losses"]) == (27, 17, 2)
+          assert (b["50"]["random"]["first_player"]["wins"], b["50"]["random"]["first_player"]["draws"], b["50"]["random"]["first_player"]["losses"]) == (39, 1, 0)
+          assert (b["50"]["random"]["second_player"]["wins"], b["50"]["random"]["second_player"]["draws"], b["50"]["random"]["second_player"]["losses"]) == (30, 5, 5)
+          assert (b["800"]["random"]["second_player"]["wins"], b["800"]["random"]["second_player"]["draws"], b["800"]["random"]["second_player"]["losses"]) == (37, 3, 0)
+
+          e = data["exploration"]
+          assert (e["0.2"]["random"]["overall"]["score"], e["1.4"]["random"]["overall"]["score"], e["2.8"]["random"]["overall"]["score"]) == (0.925, 0.9625, 0.95)
+          assert (e["0.2"]["minimax"]["overall"]["draw_rate"], e["1.4"]["minimax"]["overall"]["draw_rate"], e["2.8"]["minimax"]["overall"]["draw_rate"]) == (0.7875, 0.7875, 0.8)
+          assert (e["0.2"]["minimax"]["overall"]["losses"], e["1.4"]["minimax"]["overall"]["losses"], e["2.8"]["minimax"]["overall"]["losses"]) == (17, 17, 16)
+
+          tree = data["hero_tree"]
+          nodes = tree["nodes"]
+          assert tree["simulations"] == 800 and tree["root_player"] == 1
+          assert len(nodes) == 21
+          root = next(node for node in nodes if node["depth"] == 0)
+          assert root["visits"] == 800
+          children = [node for node in nodes if node["parent"] == 0]
+          assert len(children) == 9 and sum(child["visits"] for child in children) == 800
+          center = next(node for node in children if node["action"] == 4)
+          assert center["visits"] == 301
+          assert [node["depth"] for node in nodes].count(2) == 11
+
+          rows = {row["child"]: row for row in hand["uct_children"]}
+          assert (rows["A"]["q"], rows["A"]["exploration"], rows["A"]["uct"]) == (0.6, 0.9501, 1.5501)
+          assert (rows["B"]["q"], rows["B"]["exploration"], rows["B"]["uct"]) == (0.75, 1.0622, 1.8122)
+          assert (rows["C"]["q"], rows["C"]["exploration"], rows["C"]["uct"]) == (0.0, 2.1244, 2.1244)
+          assert hand["uct_selected"] == "C"
+          assert [row["reward_added"] for row in hand["backprop"]["path_root_to_terminal"]] == [-1, 1, -1, 1]
+          assert [row["to_move"] for row in hand["backprop"]["path_root_to_terminal"]] == ["X", "O", "X", "O"]
+          print("mcts bounds ok", b["800"]["random"]["overall"]["wins"], b["800"]["minimax"]["overall"]["draws"], center["visits"])
+          PY

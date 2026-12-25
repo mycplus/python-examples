@@ -1,0 +1,676 @@
+{
+  "settings": {
+    "game": "3x3 tic-tac-toe; X moves first; win line wins, full board without a winner is a draw",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "games_per_matchup": 80,
+    "budgets": [
+      50,
+      200,
+      800
+    ],
+    "exploration": 1.4,
+    "exploration_sweep": [
+      0.2,
+      1.4,
+      2.8
+    ],
+    "sweep_budget": 200,
+    "opponents": [
+      "random",
+      "minimax"
+    ],
+    "mcts_policy": "UCT with random rollouts, fresh tree each move, most-visited root child for the move",
+    "tie_break": "highest visits, then highest mean value, then lowest action index",
+    "opponent_minimax": "perfect play; first optimal action in ascending board order",
+    "note": "One MCTS seed is used for both roles against one opponent; the same seeds are reused across budgets and C values."
+  },
+  "budgets": {
+    "50": {
+      "random": {
+        "overall": {
+          "games": 80,
+          "wins": 69,
+          "draws": 6,
+          "losses": 5,
+          "win_rate": 0.8625,
+          "draw_rate": 0.075,
+          "loss_rate": 0.0625,
+          "score": 0.9
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 39,
+          "draws": 1,
+          "losses": 0,
+          "win_rate": 0.975,
+          "draw_rate": 0.025,
+          "loss_rate": 0.0,
+          "score": 0.9875
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 30,
+          "draws": 5,
+          "losses": 5,
+          "win_rate": 0.75,
+          "draw_rate": 0.125,
+          "loss_rate": 0.125,
+          "score": 0.8125
+        }
+      },
+      "minimax": {
+        "overall": {
+          "games": 80,
+          "wins": 0,
+          "draws": 53,
+          "losses": 27,
+          "win_rate": 0.0,
+          "draw_rate": 0.6625,
+          "loss_rate": 0.3375,
+          "score": 0.3312
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 40,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 1.0,
+          "loss_rate": 0.0,
+          "score": 0.5
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 13,
+          "losses": 27,
+          "win_rate": 0.0,
+          "draw_rate": 0.325,
+          "loss_rate": 0.675,
+          "score": 0.1625
+        }
+      }
+    },
+    "200": {
+      "random": {
+        "overall": {
+          "games": 80,
+          "wins": 74,
+          "draws": 6,
+          "losses": 0,
+          "win_rate": 0.925,
+          "draw_rate": 0.075,
+          "loss_rate": 0.0,
+          "score": 0.9625
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 40,
+          "draws": 0,
+          "losses": 0,
+          "win_rate": 1.0,
+          "draw_rate": 0.0,
+          "loss_rate": 0.0,
+          "score": 1.0
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 34,
+          "draws": 6,
+          "losses": 0,
+          "win_rate": 0.85,
+          "draw_rate": 0.15,
+          "loss_rate": 0.0,
+          "score": 0.925
+        }
+      },
+      "minimax": {
+        "overall": {
+          "games": 80,
+          "wins": 0,
+          "draws": 63,
+          "losses": 17,
+          "win_rate": 0.0,
+          "draw_rate": 0.7875,
+          "loss_rate": 0.2125,
+          "score": 0.3937
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 40,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 1.0,
+          "loss_rate": 0.0,
+          "score": 0.5
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 23,
+          "losses": 17,
+          "win_rate": 0.0,
+          "draw_rate": 0.575,
+          "loss_rate": 0.425,
+          "score": 0.2875
+        }
+      }
+    },
+    "800": {
+      "random": {
+        "overall": {
+          "games": 80,
+          "wins": 76,
+          "draws": 4,
+          "losses": 0,
+          "win_rate": 0.95,
+          "draw_rate": 0.05,
+          "loss_rate": 0.0,
+          "score": 0.975
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 39,
+          "draws": 1,
+          "losses": 0,
+          "win_rate": 0.975,
+          "draw_rate": 0.025,
+          "loss_rate": 0.0,
+          "score": 0.9875
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 37,
+          "draws": 3,
+          "losses": 0,
+          "win_rate": 0.925,
+          "draw_rate": 0.075,
+          "loss_rate": 0.0,
+          "score": 0.9625
+        }
+      },
+      "minimax": {
+        "overall": {
+          "games": 80,
+          "wins": 0,
+          "draws": 78,
+          "losses": 2,
+          "win_rate": 0.0,
+          "draw_rate": 0.975,
+          "loss_rate": 0.025,
+          "score": 0.4875
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 40,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 1.0,
+          "loss_rate": 0.0,
+          "score": 0.5
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 38,
+          "losses": 2,
+          "win_rate": 0.0,
+          "draw_rate": 0.95,
+          "loss_rate": 0.05,
+          "score": 0.475
+        }
+      }
+    }
+  },
+  "exploration": {
+    "0.2": {
+      "random": {
+        "overall": {
+          "games": 80,
+          "wins": 69,
+          "draws": 10,
+          "losses": 1,
+          "win_rate": 0.8625,
+          "draw_rate": 0.125,
+          "loss_rate": 0.0125,
+          "score": 0.925
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 39,
+          "draws": 1,
+          "losses": 0,
+          "win_rate": 0.975,
+          "draw_rate": 0.025,
+          "loss_rate": 0.0,
+          "score": 0.9875
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 30,
+          "draws": 9,
+          "losses": 1,
+          "win_rate": 0.75,
+          "draw_rate": 0.225,
+          "loss_rate": 0.025,
+          "score": 0.8625
+        }
+      },
+      "minimax": {
+        "overall": {
+          "games": 80,
+          "wins": 0,
+          "draws": 63,
+          "losses": 17,
+          "win_rate": 0.0,
+          "draw_rate": 0.7875,
+          "loss_rate": 0.2125,
+          "score": 0.3937
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 40,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 1.0,
+          "loss_rate": 0.0,
+          "score": 0.5
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 23,
+          "losses": 17,
+          "win_rate": 0.0,
+          "draw_rate": 0.575,
+          "loss_rate": 0.425,
+          "score": 0.2875
+        }
+      }
+    },
+    "1.4": {
+      "random": {
+        "overall": {
+          "games": 80,
+          "wins": 74,
+          "draws": 6,
+          "losses": 0,
+          "win_rate": 0.925,
+          "draw_rate": 0.075,
+          "loss_rate": 0.0,
+          "score": 0.9625
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 40,
+          "draws": 0,
+          "losses": 0,
+          "win_rate": 1.0,
+          "draw_rate": 0.0,
+          "loss_rate": 0.0,
+          "score": 1.0
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 34,
+          "draws": 6,
+          "losses": 0,
+          "win_rate": 0.85,
+          "draw_rate": 0.15,
+          "loss_rate": 0.0,
+          "score": 0.925
+        }
+      },
+      "minimax": {
+        "overall": {
+          "games": 80,
+          "wins": 0,
+          "draws": 63,
+          "losses": 17,
+          "win_rate": 0.0,
+          "draw_rate": 0.7875,
+          "loss_rate": 0.2125,
+          "score": 0.3937
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 40,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 1.0,
+          "loss_rate": 0.0,
+          "score": 0.5
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 23,
+          "losses": 17,
+          "win_rate": 0.0,
+          "draw_rate": 0.575,
+          "loss_rate": 0.425,
+          "score": 0.2875
+        }
+      }
+    },
+    "2.8": {
+      "random": {
+        "overall": {
+          "games": 80,
+          "wins": 73,
+          "draws": 6,
+          "losses": 1,
+          "win_rate": 0.9125,
+          "draw_rate": 0.075,
+          "loss_rate": 0.0125,
+          "score": 0.95
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 38,
+          "draws": 2,
+          "losses": 0,
+          "win_rate": 0.95,
+          "draw_rate": 0.05,
+          "loss_rate": 0.0,
+          "score": 0.975
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 35,
+          "draws": 4,
+          "losses": 1,
+          "win_rate": 0.875,
+          "draw_rate": 0.1,
+          "loss_rate": 0.025,
+          "score": 0.925
+        }
+      },
+      "minimax": {
+        "overall": {
+          "games": 80,
+          "wins": 0,
+          "draws": 64,
+          "losses": 16,
+          "win_rate": 0.0,
+          "draw_rate": 0.8,
+          "loss_rate": 0.2,
+          "score": 0.4
+        },
+        "first_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 40,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 1.0,
+          "loss_rate": 0.0,
+          "score": 0.5
+        },
+        "second_player": {
+          "games": 40,
+          "wins": 0,
+          "draws": 24,
+          "losses": 16,
+          "win_rate": 0.0,
+          "draw_rate": 0.6,
+          "loss_rate": 0.4,
+          "score": 0.3
+        }
+      }
+    }
+  },
+  "hero_tree": {
+    "root_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "root_player": 1,
+    "simulations": 800,
+    "c": 1.4,
+    "seed": 0,
+    "nodes": [
+      {
+        "id": 0,
+        "parent": null,
+        "depth": 0,
+        "visits": 800,
+        "value": -325.0,
+        "to_move": 1,
+        "action": null
+      },
+      {
+        "id": 1,
+        "parent": 0,
+        "depth": 1,
+        "visits": 301,
+        "value": 166.0,
+        "to_move": 2,
+        "action": 4
+      },
+      {
+        "id": 2,
+        "parent": 1,
+        "depth": 2,
+        "visits": 83,
+        "value": -33.0,
+        "to_move": 1,
+        "action": 0
+      },
+      {
+        "id": 3,
+        "parent": 1,
+        "depth": 2,
+        "visits": 51,
+        "value": -21.0,
+        "to_move": 1,
+        "action": 6
+      },
+      {
+        "id": 4,
+        "parent": 0,
+        "depth": 1,
+        "visits": 141,
+        "value": 63.0,
+        "to_move": 2,
+        "action": 8
+      },
+      {
+        "id": 5,
+        "parent": 4,
+        "depth": 2,
+        "visits": 37,
+        "value": -9.0,
+        "to_move": 1,
+        "action": 7
+      },
+      {
+        "id": 6,
+        "parent": 4,
+        "depth": 2,
+        "visits": 24,
+        "value": -9.0,
+        "to_move": 1,
+        "action": 0
+      },
+      {
+        "id": 7,
+        "parent": 0,
+        "depth": 1,
+        "visits": 121,
+        "value": 52.0,
+        "to_move": 2,
+        "action": 6
+      },
+      {
+        "id": 8,
+        "parent": 7,
+        "depth": 2,
+        "visits": 29,
+        "value": -7.0,
+        "to_move": 1,
+        "action": 0
+      },
+      {
+        "id": 9,
+        "parent": 7,
+        "depth": 2,
+        "visits": 26,
+        "value": -7.0,
+        "to_move": 1,
+        "action": 5
+      },
+      {
+        "id": 10,
+        "parent": 0,
+        "depth": 1,
+        "visits": 73,
+        "value": 24.0,
+        "to_move": 2,
+        "action": 7
+      },
+      {
+        "id": 11,
+        "parent": 10,
+        "depth": 2,
+        "visits": 15,
+        "value": -2.0,
+        "to_move": 1,
+        "action": 2
+      },
+      {
+        "id": 12,
+        "parent": 10,
+        "depth": 2,
+        "visits": 14,
+        "value": -2.0,
+        "to_move": 1,
+        "action": 8
+      },
+      {
+        "id": 13,
+        "parent": 0,
+        "depth": 1,
+        "visits": 52,
+        "value": 13.0,
+        "to_move": 2,
+        "action": 0
+      },
+      {
+        "id": 14,
+        "parent": 13,
+        "depth": 2,
+        "visits": 18,
+        "value": 4.0,
+        "to_move": 1,
+        "action": 6
+      },
+      {
+        "id": 15,
+        "parent": 13,
+        "depth": 2,
+        "visits": 9,
+        "value": -1.0,
+        "to_move": 1,
+        "action": 4
+      },
+      {
+        "id": 16,
+        "parent": 0,
+        "depth": 1,
+        "visits": 49,
+        "value": 11.0,
+        "to_move": 2,
+        "action": 2
+      },
+      {
+        "id": 17,
+        "parent": 16,
+        "depth": 2,
+        "visits": 17,
+        "value": 3.0,
+        "to_move": 1,
+        "action": 1
+      },
+      {
+        "id": 18,
+        "parent": 0,
+        "depth": 1,
+        "visits": 23,
+        "value": -1.0,
+        "to_move": 2,
+        "action": 1
+      },
+      {
+        "id": 19,
+        "parent": 0,
+        "depth": 1,
+        "visits": 23,
+        "value": -1.0,
+        "to_move": 2,
+        "action": 3
+      },
+      {
+        "id": 20,
+        "parent": 0,
+        "depth": 1,
+        "visits": 17,
+        "value": -2.0,
+        "to_move": 2,
+        "action": 5
+      }
+    ]
+  }
+}
