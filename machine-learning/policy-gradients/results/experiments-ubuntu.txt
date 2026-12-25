@@ -1,0 +1,36 @@
+none value {'mean': 0.0984, 'sd': 0.0009, 'median': 0.099, 'min': 0.0968, 'max': 0.0992} goal {'mean': 0.9899, 'sd': 0.008, 'median': 0.9875, 'min': 0.975, 'max': 1.0} match {'mean': 0.7909, 'sd': 0.0533, 'median': 0.7954, 'min': 0.7273, 'max': 0.8636} entropy {'mean': 0.8003, 'sd': 0.0207, 'median': 0.8001, 'min': 0.7637, 'max': 0.8288} train_return {'mean': 0.0205, 'sd': 0.0209, 'median': 0.02, 'min': -0.0015, 'max': 0.0668}
+constant value {'mean': 0.0982, 'sd': 0.0019, 'median': 0.0988, 'min': 0.0929, 'max': 0.0992} goal {'mean': 0.9872, 'sd': 0.0041, 'median': 0.9869, 'min': 0.9819, 'max': 0.9975} match {'mean': 0.8136, 'sd': 0.0452, 'median': 0.8182, 'min': 0.7273, 'max': 0.8636} entropy {'mean': 0.8098, 'sd': 0.0124, 'median': 0.8078, 'min': 0.7923, 'max': 0.827} train_return {'mean': 0.0198, 'sd': 0.0264, 'median': 0.0272, 'min': -0.0294, 'max': 0.0527}
+state value {'mean': 0.0979, 'sd': 0.0027, 'median': 0.0988, 'min': 0.0903, 'max': 0.0992} goal {'mean': 0.988, 'sd': 0.0081, 'median': 0.9875, 'min': 0.9709, 'max': 1.0} match {'mean': 0.8045, 'sd': 0.0712, 'median': 0.7954, 'min': 0.6818, 'max': 0.9091} entropy {'mean': 0.8157, 'sd': 0.0148, 'median': 0.8173, 'min': 0.7941, 'max': 0.8469} train_return {'mean': 0.0166, 'sd': 0.0186, 'median': 0.0208, 'min': -0.0204, 'max': 0.0361}
+q_reference value {'mean': 0.0975, 'sd': 0.0007, 'median': 0.0976, 'min': 0.0968, 'max': 0.0992} goal {'mean': 0.9995, 'sd': 0.0007, 'median': 1.0, 'min': 0.9984, 'max': 1.0} match {'mean': 0.8318, 'sd': 0.0644, 'median': 0.8409, 'min': 0.7273, 'max': 0.9091} entropy None train_return {'mean': 0.5224, 'sd': 0.0191, 'median': 0.5226, 'min': 0.4932, 'max': 0.5488}
+bandit [
+ {
+  "baseline": "none",
+  "mean": [
+   0.083512,
+   -0.063565
+  ],
+  "mse": 0.038335,
+  "bias_norm": 0.000746,
+  "mse_vs_none": 1.0
+ },
+ {
+  "baseline": "constant",
+  "mean": [
+   0.08356,
+   -0.063197
+  ],
+  "mse": 0.027532,
+  "bias_norm": 0.000482,
+  "mse_vs_none": 1.3924
+ },
+ {
+  "baseline": "state",
+  "mean": [
+   0.083562,
+   -0.063209
+  ],
+  "mse": 0.027776,
+  "bias_norm": 0.000485,
+  "mse_vs_none": 1.3801
+ }
+]

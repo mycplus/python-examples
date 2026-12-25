@@ -1,0 +1,40 @@
+{
+  "p_a": 0.6,
+  "p_b": 0.4,
+  "q_a": 0.8,
+  "q_b": 0.0,
+  "expected_reward": 0.48,
+  "exact_gradient": 0.192,
+  "action_terminal_scores": {
+    "A": 0.4,
+    "B": -0.6
+  },
+  "estimates": [
+    {
+      "baseline": "none",
+      "baseline_value": 0.0,
+      "estimates_A1_A0_B0": [
+        0.4,
+        0.0,
+        -0.0
+      ],
+      "mean": 0.192,
+      "second_moment": 0.0768,
+      "variance": 0.039936
+    },
+    {
+      "baseline": "optimal_constant",
+      "baseline_value": 0.48,
+      "estimates_A1_A0_B0": [
+        0.208,
+        -0.192,
+        0.288
+      ],
+      "mean": 0.192,
+      "second_moment": 0.058368,
+      "variance": 0.021504
+    }
+  ],
+  "variance_ratio": 1.8571,
+  "variance_reduction_percent": 46.15
+}

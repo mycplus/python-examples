@@ -1,0 +1,130 @@
+{
+  "checkpoint_mean": {
+    "none": {
+      "500": {
+        "value": -0.0295,
+        "goal": 0.9756
+      },
+      "1000": {
+        "value": 0.0984,
+        "goal": 0.9895
+      },
+      "1500": {
+        "value": 0.0984,
+        "goal": 0.9899
+      },
+      "2000": {
+        "value": 0.0984,
+        "goal": 0.9899
+      }
+    },
+    "constant": {
+      "500": {
+        "value": -0.016,
+        "goal": 0.986
+      },
+      "1000": {
+        "value": 0.0982,
+        "goal": 0.9865
+      },
+      "1500": {
+        "value": 0.0983,
+        "goal": 0.9874
+      },
+      "2000": {
+        "value": 0.0982,
+        "goal": 0.9872
+      }
+    },
+    "state": {
+      "500": {
+        "value": -0.1007,
+        "goal": 0.9846
+      },
+      "1000": {
+        "value": 0.0968,
+        "goal": 0.9876
+      },
+      "1500": {
+        "value": 0.097,
+        "goal": 0.9864
+      },
+      "2000": {
+        "value": 0.0979,
+        "goal": 0.988
+      }
+    },
+    "q_reference": {
+      "500": {
+        "value": 0.0977,
+        "goal": 0.9968
+      },
+      "1000": {
+        "value": 0.097,
+        "goal": 0.9995
+      },
+      "1500": {
+        "value": 0.0977,
+        "goal": 0.9994
+      },
+      "2000": {
+        "value": 0.0975,
+        "goal": 0.9995
+      }
+    }
+  },
+  "paired": {
+    "constant_minus_none": {
+      "value": {
+        "mean_diff": -0.0002,
+        "left_wins": 3,
+        "right_wins": 5,
+        "ties": 2
+      },
+      "goal": {
+        "mean_diff": -0.0027,
+        "left_wins": 1,
+        "right_wins": 7,
+        "ties": 2
+      },
+      "match": {
+        "mean_diff": 0.0227,
+        "left_wins": 7,
+        "right_wins": 3,
+        "ties": 0
+      },
+      "entropy": {
+        "mean_diff": 0.0094,
+        "left_wins": 9,
+        "right_wins": 1,
+        "ties": 0
+      }
+    },
+    "state_minus_none": {
+      "value": {
+        "mean_diff": -0.0006,
+        "left_wins": 2,
+        "right_wins": 3,
+        "ties": 5
+      },
+      "goal": {
+        "mean_diff": -0.0019,
+        "left_wins": 2,
+        "right_wins": 3,
+        "ties": 5
+      },
+      "match": {
+        "mean_diff": 0.0136,
+        "left_wins": 5,
+        "right_wins": 4,
+        "ties": 1
+      },
+      "entropy": {
+        "mean_diff": 0.0154,
+        "left_wins": 7,
+        "right_wins": 3,
+        "ties": 0
+      }
+    }
+  }
+}

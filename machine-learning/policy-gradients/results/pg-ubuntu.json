@@ -1,0 +1,1483 @@
+{
+  "settings": {
+    "floor": "RL02 5x5: start (0,0), goal (4,4), traps (1,2),(2,2), step -0.04, slip 0.2, gamma 0.9",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "episodes": 2000,
+    "alpha": 0.05,
+    "gamma": 0.9,
+    "max_steps": 100,
+    "baselines": [
+      "none",
+      "constant",
+      "state"
+    ],
+    "state_baseline_beta": 0.05,
+    "constant_baseline_window": 100,
+    "checkpoints": [
+      500,
+      1000,
+      1500,
+      2000
+    ],
+    "policy": "tabular softmax, 25 states x 4 actions, argmax for greedy evaluation",
+    "bandit_probs_a": [
+      0.7,
+      0.3
+    ],
+    "bandit_rewards": [
+      [
+        0.9,
+        0.1
+      ],
+      [
+        0.2,
+        0.8
+      ]
+    ],
+    "bandit_samples": 20000,
+    "bandit_seed": 20261225,
+    "q_reference": "tabular Q-learning, alpha 0.1, gamma 0.9, epsilon 1.0 to 0.05 over 500, 2000 episodes, 10 seeds",
+    "exact_value": 0.102,
+    "exact_goal": 0.9767
+  },
+  "runs": {
+    "none": [
+      {
+        "seed": 0,
+        "baseline": "none",
+        "value": 0.0976,
+        "goal": 1.0,
+        "moves": 10.86,
+        "match": 0.8182,
+        "entropy": 0.778,
+        "max_prob": 0.7132,
+        "train_return_last100": 0.0211,
+        "train_goal_last100": 0.97,
+        "progress": {
+          "500": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "1000": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "1500": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "2000": {
+            "value": 0.0976,
+            "goal": 1.0
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "baseline": "none",
+        "value": 0.0976,
+        "goal": 1.0,
+        "moves": 10.86,
+        "match": 0.7273,
+        "entropy": 0.7905,
+        "max_prob": 0.6883,
+        "train_return_last100": 0.0189,
+        "train_goal_last100": 0.96,
+        "progress": {
+          "500": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "1000": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "1500": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "2000": {
+            "value": 0.0976,
+            "goal": 1.0
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "baseline": "none",
+        "value": 0.0988,
+        "goal": 0.9863,
+        "moves": 10.5,
+        "match": 0.7273,
+        "entropy": 0.8288,
+        "max_prob": 0.6692,
+        "train_return_last100": 0.0032,
+        "train_goal_last100": 0.94,
+        "progress": {
+          "500": {
+            "value": 0.0701,
+            "goal": 0.9741
+          },
+          "1000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "1500": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "2000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "baseline": "none",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8182,
+        "entropy": 0.8115,
+        "max_prob": 0.6863,
+        "train_return_last100": 0.0668,
+        "train_goal_last100": 0.99,
+        "progress": {
+          "500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "baseline": "none",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8636,
+        "entropy": 0.8201,
+        "max_prob": 0.6715,
+        "train_return_last100": -0.0015,
+        "train_goal_last100": 0.94,
+        "progress": {
+          "500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1000": {
+            "value": 0.0986,
+            "goal": 0.9837
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "baseline": "none",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8636,
+        "entropy": 0.8081,
+        "max_prob": 0.678,
+        "train_return_last100": 0.0049,
+        "train_goal_last100": 0.97,
+        "progress": {
+          "500": {
+            "value": -0.1338,
+            "goal": 0.9839
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "baseline": "none",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8182,
+        "entropy": 0.7921,
+        "max_prob": 0.6826,
+        "train_return_last100": 0.0354,
+        "train_goal_last100": 0.97,
+        "progress": {
+          "500": {
+            "value": 0.0684,
+            "goal": 0.9861
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "baseline": "none",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.7727,
+        "entropy": 0.82,
+        "max_prob": 0.683,
+        "train_return_last100": 0.0003,
+        "train_goal_last100": 0.95,
+        "progress": {
+          "500": {
+            "value": -0.1433,
+            "goal": 0.987
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "baseline": "none",
+        "value": 0.0968,
+        "goal": 0.975,
+        "moves": 10.31,
+        "match": 0.7273,
+        "entropy": 0.7907,
+        "max_prob": 0.7002,
+        "train_return_last100": 0.0287,
+        "train_goal_last100": 0.99,
+        "progress": {
+          "500": {
+            "value": -0.1843,
+            "goal": 0.8665
+          },
+          "1000": {
+            "value": 0.0968,
+            "goal": 0.975
+          },
+          "1500": {
+            "value": 0.0968,
+            "goal": 0.975
+          },
+          "2000": {
+            "value": 0.0968,
+            "goal": 0.975
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "baseline": "none",
+        "value": 0.0976,
+        "goal": 1.0,
+        "moves": 10.86,
+        "match": 0.7727,
+        "entropy": 0.7637,
+        "max_prob": 0.7061,
+        "train_return_last100": 0.0277,
+        "train_goal_last100": 0.95,
+        "progress": {
+          "500": {
+            "value": -0.3653,
+            "goal": 0.9838
+          },
+          "1000": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "1500": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "2000": {
+            "value": 0.0976,
+            "goal": 1.0
+          }
+        }
+      }
+    ],
+    "constant": [
+      {
+        "seed": 0,
+        "baseline": "constant",
+        "value": 0.0929,
+        "goal": 0.9975,
+        "moves": 11.03,
+        "match": 0.7727,
+        "entropy": 0.7982,
+        "max_prob": 0.6916,
+        "train_return_last100": 0.0282,
+        "train_goal_last100": 0.96,
+        "progress": {
+          "500": {
+            "value": 0.0969,
+            "goal": 1.0
+          },
+          "1000": {
+            "value": 0.094,
+            "goal": 1.0
+          },
+          "1500": {
+            "value": 0.094,
+            "goal": 1.0
+          },
+          "2000": {
+            "value": 0.0929,
+            "goal": 0.9975
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "baseline": "constant",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8182,
+        "entropy": 0.806,
+        "max_prob": 0.6848,
+        "train_return_last100": 0.0293,
+        "train_goal_last100": 0.98,
+        "progress": {
+          "500": {
+            "value": -0.1332,
+            "goal": 0.971
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "baseline": "constant",
+        "value": 0.0986,
+        "goal": 0.986,
+        "moves": 10.49,
+        "match": 0.8182,
+        "entropy": 0.7923,
+        "max_prob": 0.6839,
+        "train_return_last100": 0.0262,
+        "train_goal_last100": 0.94,
+        "progress": {
+          "500": {
+            "value": -0.1283,
+            "goal": 0.9876
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0986,
+            "goal": 0.986
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "baseline": "constant",
+        "value": 0.0978,
+        "goal": 0.9819,
+        "moves": 10.43,
+        "match": 0.8636,
+        "entropy": 0.8118,
+        "max_prob": 0.6726,
+        "train_return_last100": 0.0235,
+        "train_goal_last100": 0.95,
+        "progress": {
+          "500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1000": {
+            "value": 0.0986,
+            "goal": 0.9837
+          },
+          "1500": {
+            "value": 0.0978,
+            "goal": 0.9819
+          },
+          "2000": {
+            "value": 0.0978,
+            "goal": 0.9819
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "baseline": "constant",
+        "value": 0.0988,
+        "goal": 0.9863,
+        "moves": 10.5,
+        "match": 0.7273,
+        "entropy": 0.827,
+        "max_prob": 0.6643,
+        "train_return_last100": 0.0468,
+        "train_goal_last100": 0.98,
+        "progress": {
+          "500": {
+            "value": 0.096,
+            "goal": 0.9861
+          },
+          "1000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "1500": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "2000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "baseline": "constant",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8182,
+        "entropy": 0.8236,
+        "max_prob": 0.6611,
+        "train_return_last100": -0.005,
+        "train_goal_last100": 0.95,
+        "progress": {
+          "500": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "baseline": "constant",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8636,
+        "entropy": 0.8097,
+        "max_prob": 0.6761,
+        "train_return_last100": -0.0107,
+        "train_goal_last100": 0.94,
+        "progress": {
+          "500": {
+            "value": 0.0986,
+            "goal": 0.9837
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "baseline": "constant",
+        "value": 0.0988,
+        "goal": 0.9863,
+        "moves": 10.5,
+        "match": 0.8636,
+        "entropy": 0.8261,
+        "max_prob": 0.6708,
+        "train_return_last100": 0.036,
+        "train_goal_last100": 0.95,
+        "progress": {
+          "500": {
+            "value": -0.1287,
+            "goal": 0.9839
+          },
+          "1000": {
+            "value": 0.0967,
+            "goal": 0.9748
+          },
+          "1500": {
+            "value": 0.0982,
+            "goal": 0.9847
+          },
+          "2000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "baseline": "constant",
+        "value": 0.0986,
+        "goal": 0.9837,
+        "moves": 10.44,
+        "match": 0.7727,
+        "entropy": 0.8056,
+        "max_prob": 0.6897,
+        "train_return_last100": -0.0294,
+        "train_goal_last100": 0.9,
+        "progress": {
+          "500": {
+            "value": -0.1302,
+            "goal": 0.9727
+          },
+          "1000": {
+            "value": 0.0986,
+            "goal": 0.9837
+          },
+          "1500": {
+            "value": 0.0986,
+            "goal": 0.9837
+          },
+          "2000": {
+            "value": 0.0986,
+            "goal": 0.9837
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "baseline": "constant",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8182,
+        "entropy": 0.7976,
+        "max_prob": 0.6809,
+        "train_return_last100": 0.0527,
+        "train_goal_last100": 1.0,
+        "progress": {
+          "500": {
+            "value": -0.1283,
+            "goal": 0.9876
+          },
+          "1000": {
+            "value": 0.0986,
+            "goal": 0.986
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      }
+    ],
+    "state": [
+      {
+        "seed": 0,
+        "baseline": "state",
+        "value": 0.0988,
+        "goal": 0.9863,
+        "moves": 10.5,
+        "match": 0.7273,
+        "entropy": 0.8469,
+        "max_prob": 0.6469,
+        "train_return_last100": 0.0297,
+        "train_goal_last100": 0.95,
+        "progress": {
+          "500": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "1000": {
+            "value": 0.097,
+            "goal": 1.0
+          },
+          "1500": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "2000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "baseline": "state",
+        "value": 0.0976,
+        "goal": 1.0,
+        "moves": 10.86,
+        "match": 0.8636,
+        "entropy": 0.8191,
+        "max_prob": 0.6711,
+        "train_return_last100": 0.0304,
+        "train_goal_last100": 0.97,
+        "progress": {
+          "500": {
+            "value": -0.1338,
+            "goal": 0.9839
+          },
+          "1000": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "1500": {
+            "value": 0.0976,
+            "goal": 1.0
+          },
+          "2000": {
+            "value": 0.0976,
+            "goal": 1.0
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "baseline": "state",
+        "value": 0.0988,
+        "goal": 0.9863,
+        "moves": 10.5,
+        "match": 0.7727,
+        "entropy": 0.8253,
+        "max_prob": 0.6801,
+        "train_return_last100": 0.0098,
+        "train_goal_last100": 0.94,
+        "progress": {
+          "500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "1500": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "2000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "baseline": "state",
+        "value": 0.0988,
+        "goal": 0.9863,
+        "moves": 10.5,
+        "match": 0.7727,
+        "entropy": 0.8192,
+        "max_prob": 0.6803,
+        "train_return_last100": -0.0204,
+        "train_goal_last100": 0.91,
+        "progress": {
+          "500": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "1000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "1500": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "2000": {
+            "value": 0.0988,
+            "goal": 0.9863
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "baseline": "state",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8182,
+        "entropy": 0.8155,
+        "max_prob": 0.6785,
+        "train_return_last100": 0.013,
+        "train_goal_last100": 0.94,
+        "progress": {
+          "500": {
+            "value": -0.1332,
+            "goal": 0.971
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "baseline": "state",
+        "value": 0.0976,
+        "goal": 1.0,
+        "moves": 10.86,
+        "match": 0.8636,
+        "entropy": 0.7941,
+        "max_prob": 0.682,
+        "train_return_last100": 0.0355,
+        "train_goal_last100": 0.97,
+        "progress": {
+          "500": {
+            "value": -0.3653,
+            "goal": 0.986
+          },
+          "1000": {
+            "value": 0.0893,
+            "goal": 0.9839
+          },
+          "1500": {
+            "value": 0.0893,
+            "goal": 0.9839
+          },
+          "2000": {
+            "value": 0.0976,
+            "goal": 1.0
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "baseline": "state",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.9091,
+        "entropy": 0.8061,
+        "max_prob": 0.6742,
+        "train_return_last100": 0.0048,
+        "train_goal_last100": 0.96,
+        "progress": {
+          "500": {
+            "value": 0.0988,
+            "goal": 0.9863
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9873
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "baseline": "state",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.8636,
+        "entropy": 0.8213,
+        "max_prob": 0.6773,
+        "train_return_last100": -0.0011,
+        "train_goal_last100": 0.92,
+        "progress": {
+          "500": {
+            "value": -0.3765,
+            "goal": 0.9777
+          },
+          "1000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "baseline": "state",
+        "value": 0.0992,
+        "goal": 0.9875,
+        "moves": 10.5,
+        "match": 0.7727,
+        "entropy": 0.8104,
+        "max_prob": 0.6852,
+        "train_return_last100": 0.0361,
+        "train_goal_last100": 0.99,
+        "progress": {
+          "500": {
+            "value": -0.2597,
+            "goal": 0.996
+          },
+          "1000": {
+            "value": 0.0986,
+            "goal": 0.986
+          },
+          "1500": {
+            "value": 0.0992,
+            "goal": 0.9875
+          },
+          "2000": {
+            "value": 0.0992,
+            "goal": 0.9875
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "baseline": "state",
+        "value": 0.0903,
+        "goal": 0.9709,
+        "moves": 10.39,
+        "match": 0.6818,
+        "entropy": 0.7995,
+        "max_prob": 0.683,
+        "train_return_last100": 0.0286,
+        "train_goal_last100": 0.97,
+        "progress": {
+          "500": {
+            "value": -0.1332,
+            "goal": 0.971
+          },
+          "1000": {
+            "value": 0.0903,
+            "goal": 0.9709
+          },
+          "1500": {
+            "value": 0.0903,
+            "goal": 0.9709
+          },
+          "2000": {
+            "value": 0.0903,
+            "goal": 0.9709
+          }
+        }
+      }
+    ]
+  },
+  "q_reference": [
+    {
+      "seed": 0,
+      "value": 0.0969,
+      "goal": 1.0,
+      "moves": 10.9,
+      "match": 0.7273,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.5236,
+      "train_goal_last100": 0.985,
+      "progress": {
+        "500": {
+          "value": 0.097,
+          "goal": 1.0
+        },
+        "1000": {
+          "value": 0.0976,
+          "goal": 1.0
+        },
+        "1500": {
+          "value": 0.0976,
+          "goal": 1.0
+        },
+        "2000": {
+          "value": 0.0969,
+          "goal": 1.0
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "value": 0.0976,
+      "goal": 1.0,
+      "moves": 10.86,
+      "match": 0.8636,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.5216,
+      "train_goal_last100": 0.985,
+      "progress": {
+        "500": {
+          "value": 0.0982,
+          "goal": 0.9849
+        },
+        "1000": {
+          "value": 0.097,
+          "goal": 1.0
+        },
+        "1500": {
+          "value": 0.0969,
+          "goal": 1.0
+        },
+        "2000": {
+          "value": 0.0976,
+          "goal": 1.0
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "value": 0.0968,
+      "goal": 0.9999,
+      "moves": 10.92,
+      "match": 0.7273,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.5382,
+      "train_goal_last100": 0.995,
+      "progress": {
+        "500": {
+          "value": 0.0975,
+          "goal": 0.9999
+        },
+        "1000": {
+          "value": 0.0975,
+          "goal": 0.9999
+        },
+        "1500": {
+          "value": 0.0968,
+          "goal": 0.9999
+        },
+        "2000": {
+          "value": 0.0968,
+          "goal": 0.9999
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "value": 0.0976,
+      "goal": 1.0,
+      "moves": 10.86,
+      "match": 0.8182,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.545,
+      "train_goal_last100": 1.0,
+      "progress": {
+        "500": {
+          "value": 0.0976,
+          "goal": 1.0
+        },
+        "1000": {
+          "value": 0.0976,
+          "goal": 1.0
+        },
+        "1500": {
+          "value": 0.0976,
+          "goal": 1.0
+        },
+        "2000": {
+          "value": 0.0976,
+          "goal": 1.0
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "value": 0.0976,
+      "goal": 1.0,
+      "moves": 10.86,
+      "match": 0.9091,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.5348,
+      "train_goal_last100": 0.99,
+      "progress": {
+        "500": {
+          "value": 0.0992,
+          "goal": 0.9875
+        },
+        "1000": {
+          "value": 0.0976,
+          "goal": 1.0
+        },
+        "1500": {
+          "value": 0.0976,
+          "goal": 1.0
+        },
+        "2000": {
+          "value": 0.0976,
+          "goal": 1.0
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "value": 0.097,
+      "goal": 0.9985,
+      "moves": 10.85,
+      "match": 0.8636,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.501,
+      "train_goal_last100": 0.98,
+      "progress": {
+        "500": {
+          "value": 0.097,
+          "goal": 0.9985
+        },
+        "1000": {
+          "value": 0.097,
+          "goal": 0.9985
+        },
+        "1500": {
+          "value": 0.097,
+          "goal": 0.9985
+        },
+        "2000": {
+          "value": 0.097,
+          "goal": 0.9985
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "value": 0.0992,
+      "goal": 0.9985,
+      "moves": 10.78,
+      "match": 0.9091,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.5488,
+      "train_goal_last100": 0.995,
+      "progress": {
+        "500": {
+          "value": 0.0985,
+          "goal": 0.9985
+        },
+        "1000": {
+          "value": 0.0956,
+          "goal": 0.9985
+        },
+        "1500": {
+          "value": 0.0992,
+          "goal": 0.9985
+        },
+        "2000": {
+          "value": 0.0992,
+          "goal": 0.9985
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "value": 0.0976,
+      "goal": 0.9999,
+      "moves": 10.88,
+      "match": 0.8182,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.5094,
+      "train_goal_last100": 0.985,
+      "progress": {
+        "500": {
+          "value": 0.0975,
+          "goal": 0.9999
+        },
+        "1000": {
+          "value": 0.0955,
+          "goal": 0.9999
+        },
+        "1500": {
+          "value": 0.0991,
+          "goal": 0.9983
+        },
+        "2000": {
+          "value": 0.0976,
+          "goal": 0.9999
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "value": 0.0977,
+      "goal": 1.0,
+      "moves": 10.88,
+      "match": 0.8636,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.4932,
+      "train_goal_last100": 0.97,
+      "progress": {
+        "500": {
+          "value": 0.0977,
+          "goal": 1.0
+        },
+        "1000": {
+          "value": 0.0977,
+          "goal": 1.0
+        },
+        "1500": {
+          "value": 0.0977,
+          "goal": 1.0
+        },
+        "2000": {
+          "value": 0.0977,
+          "goal": 1.0
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "value": 0.097,
+      "goal": 0.9984,
+      "moves": 10.87,
+      "match": 0.8182,
+      "entropy": null,
+      "max_prob": null,
+      "train_return_last100": 0.5086,
+      "train_goal_last100": 0.99,
+      "progress": {
+        "500": {
+          "value": 0.097,
+          "goal": 0.9984
+        },
+        "1000": {
+          "value": 0.097,
+          "goal": 0.9984
+        },
+        "1500": {
+          "value": 0.097,
+          "goal": 0.9984
+        },
+        "2000": {
+          "value": 0.097,
+          "goal": 0.9984
+        }
+      }
+    }
+  ],
+  "summary": {
+    "none": {
+      "value": {
+        "mean": 0.0984,
+        "sd": 0.0009,
+        "median": 0.099,
+        "min": 0.0968,
+        "max": 0.0992
+      },
+      "goal": {
+        "mean": 0.9899,
+        "sd": 0.008,
+        "median": 0.9875,
+        "min": 0.975,
+        "max": 1.0
+      },
+      "match": {
+        "mean": 0.7909,
+        "sd": 0.0533,
+        "median": 0.7954,
+        "min": 0.7273,
+        "max": 0.8636
+      },
+      "entropy": {
+        "mean": 0.8003,
+        "sd": 0.0207,
+        "median": 0.8001,
+        "min": 0.7637,
+        "max": 0.8288
+      },
+      "max_prob": {
+        "mean": 0.6878,
+        "sd": 0.0145,
+        "median": 0.6846,
+        "min": 0.6692,
+        "max": 0.7132
+      },
+      "train_return_last100": {
+        "mean": 0.0205,
+        "sd": 0.0209,
+        "median": 0.02,
+        "min": -0.0015,
+        "max": 0.0668
+      },
+      "all_seeds": 10
+    },
+    "constant": {
+      "value": {
+        "mean": 0.0982,
+        "sd": 0.0019,
+        "median": 0.0988,
+        "min": 0.0929,
+        "max": 0.0992
+      },
+      "goal": {
+        "mean": 0.9872,
+        "sd": 0.0041,
+        "median": 0.9869,
+        "min": 0.9819,
+        "max": 0.9975
+      },
+      "match": {
+        "mean": 0.8136,
+        "sd": 0.0452,
+        "median": 0.8182,
+        "min": 0.7273,
+        "max": 0.8636
+      },
+      "entropy": {
+        "mean": 0.8098,
+        "sd": 0.0124,
+        "median": 0.8078,
+        "min": 0.7923,
+        "max": 0.827
+      },
+      "max_prob": {
+        "mean": 0.6776,
+        "sd": 0.0104,
+        "median": 0.6785,
+        "min": 0.6611,
+        "max": 0.6916
+      },
+      "train_return_last100": {
+        "mean": 0.0198,
+        "sd": 0.0264,
+        "median": 0.0272,
+        "min": -0.0294,
+        "max": 0.0527
+      },
+      "all_seeds": 10
+    },
+    "state": {
+      "value": {
+        "mean": 0.0979,
+        "sd": 0.0027,
+        "median": 0.0988,
+        "min": 0.0903,
+        "max": 0.0992
+      },
+      "goal": {
+        "mean": 0.988,
+        "sd": 0.0081,
+        "median": 0.9875,
+        "min": 0.9709,
+        "max": 1.0
+      },
+      "match": {
+        "mean": 0.8045,
+        "sd": 0.0712,
+        "median": 0.7954,
+        "min": 0.6818,
+        "max": 0.9091
+      },
+      "entropy": {
+        "mean": 0.8157,
+        "sd": 0.0148,
+        "median": 0.8173,
+        "min": 0.7941,
+        "max": 0.8469
+      },
+      "max_prob": {
+        "mean": 0.6759,
+        "sd": 0.011,
+        "median": 0.6793,
+        "min": 0.6469,
+        "max": 0.6852
+      },
+      "train_return_last100": {
+        "mean": 0.0166,
+        "sd": 0.0186,
+        "median": 0.0208,
+        "min": -0.0204,
+        "max": 0.0361
+      },
+      "all_seeds": 10
+    },
+    "q_reference": {
+      "value": {
+        "mean": 0.0975,
+        "sd": 0.0007,
+        "median": 0.0976,
+        "min": 0.0968,
+        "max": 0.0992
+      },
+      "goal": {
+        "mean": 0.9995,
+        "sd": 0.0007,
+        "median": 1.0,
+        "min": 0.9984,
+        "max": 1.0
+      },
+      "match": {
+        "mean": 0.8318,
+        "sd": 0.0644,
+        "median": 0.8409,
+        "min": 0.7273,
+        "max": 0.9091
+      },
+      "train_return_last100": {
+        "mean": 0.5224,
+        "sd": 0.0191,
+        "median": 0.5226,
+        "min": 0.4932,
+        "max": 0.5488
+      },
+      "all_seeds": 10
+    }
+  },
+  "bandit": {
+    "samples": 20000,
+    "exact": {
+      "p_a": [
+        0.7,
+        0.3
+      ],
+      "rewards": [
+        [
+          0.9,
+          0.1
+        ],
+        [
+          0.2,
+          0.8
+        ]
+      ],
+      "context_values": [
+        0.66,
+        0.62
+      ],
+      "average_value": 0.64,
+      "gradient": [
+        0.084,
+        -0.063
+      ],
+      "mean_gradient": 0.0105
+    },
+    "rows": [
+      {
+        "baseline": "none",
+        "mean": [
+          0.083512,
+          -0.063565
+        ],
+        "mse": 0.038335,
+        "bias_norm": 0.000746,
+        "mse_vs_none": 1.0
+      },
+      {
+        "baseline": "constant",
+        "mean": [
+          0.08356,
+          -0.063197
+        ],
+        "mse": 0.027532,
+        "bias_norm": 0.000482,
+        "mse_vs_none": 1.3924
+      },
+      {
+        "baseline": "state",
+        "mean": [
+          0.083562,
+          -0.063209
+        ],
+        "mse": 0.027776,
+        "bias_norm": 0.000485,
+        "mse_vs_none": 1.3801
+      }
+    ]
+  }
+}

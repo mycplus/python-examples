@@ -1,0 +1,104 @@
+name: policy-gradients
+
+on:
+  push:
+    paths: ['machine-learning/policy-gradients/**', '.github/workflows/policy-gradients.yml']
+  pull_request:
+    paths: ['machine-learning/policy-gradients/**', '.github/workflows/policy-gradients.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/policy-gradients
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/policy-gradients/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Run the REINFORCE experiment
+        run: python pg_lab.py --out results/pg.json
+      - name: Hand check
+        run: python hand_check.py
+      - name: Derived aggregates
+        run: python derived.py
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Floor, baseline, bandit and hand bounds
+        run: |
+          python - <<'PY'
+          import json
+          import statistics
+
+          data = json.load(open("results/pg.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          derived = json.load(open("results/derived.json", encoding="utf-8"))
+
+          assert data["settings"]["seeds"] == list(range(10))
+          assert data["settings"]["episodes"] == 2000 and data["settings"]["alpha"] == 0.05
+          assert data["settings"]["gamma"] == 0.9 and data["settings"]["state_baseline_beta"] == 0.05
+          assert data["settings"]["bandit_samples"] == 20000
+          assert all(len(data["runs"][name]) == 10 for name in ("none", "constant", "state"))
+          assert len(data["q_reference"]) == 10
+          assert data["settings"]["exact_value"] == 0.102 and data["settings"]["exact_goal"] == 0.9767
+
+          s = data["summary"]
+          assert (s["none"]["value"]["mean"], s["none"]["value"]["sd"]) == (0.0984, 0.0009)
+          assert (s["none"]["goal"]["mean"], s["none"]["match"]["mean"], s["none"]["entropy"]["mean"]) == (0.9899, 0.7909, 0.8003)
+          assert (s["constant"]["value"]["mean"], s["constant"]["value"]["sd"]) == (0.0982, 0.0019)
+          assert (s["constant"]["goal"]["mean"], s["constant"]["match"]["mean"], s["constant"]["entropy"]["mean"]) == (0.9872, 0.8136, 0.8098)
+          assert (s["state"]["value"]["mean"], s["state"]["value"]["sd"], s["state"]["value"]["min"]) == (0.0979, 0.0027, 0.0903)
+          assert (s["state"]["goal"]["mean"], s["state"]["match"]["mean"], s["state"]["entropy"]["mean"]) == (0.988, 0.8045, 0.8157)
+          assert (s["none"]["train_return_last100"]["mean"], s["constant"]["train_return_last100"]["mean"], s["state"]["train_return_last100"]["mean"]) == (0.0205, 0.0198, 0.0166)
+          q = s["q_reference"]
+          assert (q["value"]["mean"], q["value"]["sd"], q["goal"]["mean"], q["match"]["mean"]) == (0.0975, 0.0007, 0.9995, 0.8318)
+          assert "entropy" not in q
+          for name in ("none", "constant", "state"):
+              assert len(data["runs"][name]) == 10
+              for row in data["runs"][name]:
+                  assert list(row["progress"]) == ["500", "1000", "1500", "2000"]
+
+          bandit = data["bandit"]
+          exact = bandit["exact"]
+          assert exact["p_a"] == [0.7, 0.3] and exact["rewards"] == [[0.9, 0.1], [0.2, 0.8]]
+          assert exact["average_value"] == 0.64 and exact["gradient"] == [0.084, -0.063]
+          rows = {row["baseline"]: row for row in bandit["rows"]}
+          assert (rows["none"]["mse"], rows["constant"]["mse"], rows["state"]["mse"]) == (0.038335, 0.027532, 0.027776)
+          assert (rows["none"]["mse_vs_none"], rows["constant"]["mse_vs_none"], rows["state"]["mse_vs_none"]) == (1.0, 1.3924, 1.3801)
+          assert all(row["bias_norm"] < 0.001 for row in rows.values())
+          assert (bandit["samples"], data["settings"]["bandit_seed"]) == (20000, 20261225)
+
+          prog = derived["checkpoint_mean"]
+          for name in ("none", "constant", "state", "q_reference"):
+              rows_group = data["runs"][name] if name in data["runs"] else data["q_reference"]
+              for cp in ("500", "1000", "1500", "2000"):
+                  expected = round(statistics.mean(row["progress"][cp]["value"] for row in rows_group), 4)
+                  assert abs(prog[name][cp]["value"] - expected) <= 0.0002
+          assert (prog["none"]["500"]["value"], prog["none"]["1000"]["value"], prog["constant"]["500"]["value"], prog["state"]["500"]["value"], prog["q_reference"]["2000"]["value"]) == (-0.0295, 0.0984, -0.016, -0.1007, 0.0975)
+          paired = derived["paired"]
+          assert paired["constant_minus_none"]["value"]["mean_diff"] == -0.0002
+          assert paired["state_minus_none"]["value"]["mean_diff"] == -0.0006
+
+          assert (hand["expected_reward"], hand["exact_gradient"]) == (0.48, 0.192)
+          none_hand, constant_hand = hand["estimates"]
+          assert (none_hand["variance"], constant_hand["variance"]) == (0.039936, 0.021504)
+          assert (none_hand["second_moment"], constant_hand["second_moment"]) == (0.0768, 0.058368)
+          assert constant_hand["estimates_A1_A0_B0"] == [0.208, -0.192, 0.288]
+          assert (hand["variance_ratio"], hand["variance_reduction_percent"]) == (1.8571, 46.15)
+          print("pg bounds ok", s["none"]["value"]["mean"], s["state"]["value"]["mean"], q["value"]["mean"], rows["none"]["mse"])
+          PY
