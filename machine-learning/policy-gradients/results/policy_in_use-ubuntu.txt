@@ -1,0 +1,73 @@
+== corridor
+  best chance of going right: 0.586
+  moves at best: 11.7
+  always right except 5 percent: 44.2
+  always left except 5 percent: 82.1
+  half and half: 12.0
+  learned chance, mean: 0.57
+  learned chance, 5th to 95th percentile: [0.53, 0.6]
+  exact mean moves after updates: {'1': 77.5, '50': 23.7, '100': 16.7, '200': 13.1, '600': 11.7}
+== variance of the gradient estimate by baseline
+  {'0.0': 0.039936, '0.32': 0.01536, '0.48': 0.021504, '0.8': 0.070656}
+== whole trip, no baseline
+  last network, mean: 247
+  agents at 475 or more: 2
+  sorted: [92, 117, 127, 128, 128, 144, 157, 177, 180, 213, 221, 246, 261, 308, 320, 337, 365, 456, 480, 485]
+  practice steps per agent: 84000.0
+  average force: 10.0
+  with random choices left on, mean: 179
+  mean score every 5 updates: [31, 41, 84, 101, 120, 170, 189, 198, 208, 251, 211, 234, 227, 262, 271, 241, 194, 224, 235, 247]
+  (13 seconds)
+== later rewards, no baseline
+  last network, mean: 489
+  agents at 475 or more: 19
+  sorted: [286, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  practice steps per agent: 278000.0
+  average force: 10.0
+  with random choices left on, mean: 474
+  mean score every 5 updates: [114, 196, 262, 324, 310, 310, 363, 348, 339, 383, 421, 399, 417, 467, 448, 457, 455, 472, 477, 489]
+  (17 seconds)
+== later rewards, baseline
+  last network, mean: 500
+  agents at 475 or more: 20
+  sorted: [500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  practice steps per agent: 338000.0
+  average force: 10.0
+  with random choices left on, mean: 485
+  mean score every 5 updates: [162, 291, 324, 335, 342, 384, 429, 469, 447, 478, 492, 494, 492, 487, 498, 497, 497, 500, 500, 500]
+  (17 seconds)
+== step size 0.001
+  last network, mean: 477
+  agents at 475 or more: 17
+  sorted: [282, 366, 383, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  practice steps per agent: 149000.0
+  average force: 10.0
+  with random choices left on, mean: 414
+  mean score every 5 updates: [37, 181, 225, 282, 283, 298, 320, 329, 337, 320, 349, 377, 398, 382, 417, 439, 455, 485, 479, 477]
+  (13 seconds)
+== step size 0.01
+  last network, mean: 449
+  agents at 475 or more: 17
+  sorted: [141, 170, 177, 498, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  practice steps per agent: 365000.0
+  average force: 10.0
+  with random choices left on, mean: 447
+  mean score every 5 updates: [218, 283, 339, 377, 400, 392, 438, 424, 419, 396, 416, 397, 438, 443, 436, 432, 409, 446, 467, 449]
+  (22 seconds)
+== step size 0.03
+  last network, mean: 469
+  agents at 475 or more: 17
+  sorted: [151, 305, 422, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  practice steps per agent: 374000.0
+  average force: 10.0
+  with random choices left on, mean: 467
+  mean score every 5 updates: [215, 295, 376, 375, 381, 376, 377, 405, 386, 393, 389, 391, 454, 429, 420, 439, 462, 473, 473, 469]
+  (22 seconds)
+== any force
+  last network, mean: 480
+  agents at 475 or more: 18
+  sorted: [193, 413, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  practice steps per agent: 371000.0
+  average force: 0.3
+  mean score every 5 updates: [52, 138, 287, 330, 379, 405, 433, 428, 441, 485, 468, 469, 493, 486, 479, 483, 485, 479, 500, 481]
+  (16 seconds)

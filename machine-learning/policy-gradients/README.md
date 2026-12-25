@@ -8,6 +8,9 @@ Companion code for [Policy Gradient Methods: Learning Policies Directly](https:/
 | `rl_core.py` | RL02 5x5 floor and exact greedy evaluation |
 | `derived.py` | Checkpoint means and paired baseline differences from `results/pg.json` |
 | `hand_check.py` | One-context bandit: exact gradient, estimator means, second moments and variances |
+| `quick_start.py` | The program from the article: a policy network learns to balance a pole, one agent, about half a minute |
+| `policy_in_use.py` | A corridor where randomness is needed, 20 agents on the pole for each way of giving credit and each step size, and a push of any strength. About two minutes |
+| `tests/test_policy_in_use.py` | 6 tests for the corridor, the noise of a baseline, small runs and the stored results |
 | `tests/test_pg.py` | 10 tests for softmax, hand values, bandit, deterministic small runs, captures and structure |
 | `summarize_results.py` | Compares Windows and Ubuntu captures; writes `summary.json` |
 | `run_all.ps1` | Windows check: environment, tests, ruff, hand check, experiment, derived, summary |
@@ -19,11 +22,13 @@ Companion code for [Policy Gradient Methods: Learning Policies Directly](https:/
 python pg_lab.py --out results/pg.json
 python hand_check.py
 python derived.py
+python quick_start.py
+python policy_in_use.py
 python -m pytest -q
 python summarize_results.py
 ```
 
-The full experiment takes about a minute and a half. It uses NumPy 2.4.2 and pytest 9.0.2. On Windows, `.\run_all.ps1` runs everything; set `$env:PYTHON` if the global `python` is not the interpreter you want.
+The full experiment takes about a minute and a half. It uses NumPy 2.4.2, PyTorch 2.15.0 (for `quick_start.py` and `policy_in_use.py`) and pytest 9.0.2. On Windows, `.\run_all.ps1` runs everything; set `$env:PYTHON` if the global `python` is not the interpreter you want.
 
 ## Measured result
 
@@ -33,5 +38,5 @@ The full experiment takes about a minute and a half. It uses NumPy 2.4.2 and pyt
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows.
 - `ruff check` is clean.
-- 10 tests pass.
+- 16 tests pass.
 - Bounds check floor summaries, checkpoints, Q-learning reference, bandit MSE/bias, paired aggregates and hand values, including full Windows/Ubuntu equality.
