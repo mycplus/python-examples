@@ -1,0 +1,10 @@
+GitHub Actions, workflow sarsa, run 51476598548, commit 2f93d8d, 2026-12-24 (before cliff_study.py was added)
+All six jobs passed: ruff, the 500-agent experiment, hand check, 10 tests, bounds check
+
+job           os              python
+159078698849  ubuntu-24.04    3.12
+159078698830  ubuntu-24.04    3.13
+159078698891  ubuntu-24.04    3.14
+159078699023  windows-latest  3.12
+159078698944  windows-latest  3.13
+159078698371  windows-latest  3.14

@@ -5,6 +5,9 @@ Companion code for [SARSA: On-Policy Temporal-Difference Learning](https://www.m
 | File | What it is |
 | --- | --- |
 | `sarsa_lab.py` | RL02's 5x5 floor, 4x12 cliff, vectorised SARSA and Q-learning trainers for 500 agents, exact floor scoring, greedy cliff rollouts, checkpoints and timing-free experiment |
+| `quick_start.py` | The program from the article: Q-learning, SARSA and expected SARSA in plain Python |
+| `cliff_study.py` | The exact best route for each level of exploration, and 500 agents for each of eight settings, including expected SARSA. About a minute |
+| `tests/test_cliff_study.py` | 6 tests for the exact routes, the trainers and the stored results |
 | `tests/test_sarsa.py` | 10 tests for the environments, hand updates, on-policy versus max target, deterministic training, greedy paths and loop/fall counts |
 | `hand_check.py` | SARSA up/down and Q-learning updates, terminal update and first floor step |
 | `summarize_results.py` | Compares Windows and Ubuntu captures and writes `summary.json` |
@@ -16,6 +19,8 @@ Companion code for [SARSA: On-Policy Temporal-Difference Learning](https://www.m
 ```sh
 python sarsa_lab.py --out results/sarsa.json
 python hand_check.py
+python quick_start.py
+python cliff_study.py
 python -m pytest -q
 python summarize_results.py
 ```
@@ -32,5 +37,5 @@ Floor: exact value 0.102. SARSA value 0.0967, goal 0.9953, median 10.86 moves, w
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows.
 - `ruff check` is clean.
-- 10 tests pass.
+- 16 tests pass.
 - Bounds check the floor and cliff final values, training metrics, greedy failure counts, paths and hand updates.
