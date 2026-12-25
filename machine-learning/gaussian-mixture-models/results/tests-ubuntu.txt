@@ -8,8 +8,16 @@ test_variable_bic (test_gmm.TestBenchmark.test_variable_bic) ... ok
 test_variable_fit (test_gmm.TestComputation.test_variable_fit) ... ok
 test_densities (test_gmm.TestHand.test_densities) ... ok
 test_em_step (test_gmm.TestHand.test_em_step) ... ok
+test_component_shrinks_onto_copies (test_shapes_and_certainty.TestFindings.test_component_shrinks_onto_copies) ... ok
+test_live_start_from_k_means_can_fail (test_shapes_and_certainty.TestFindings.test_live_start_from_k_means_can_fail) ... ok
+test_parameters_of_the_wine_mixture (test_shapes_and_certainty.TestFindings.test_parameters_of_the_wine_mixture) ... ok
+test_starts_matter_on_long_groups (test_shapes_and_certainty.TestFindings.test_starts_matter_on_long_groups) ... ok
+test_certainty_counts_every_row (test_shapes_and_certainty.TestHelpers.test_certainty_counts_every_row) ... ok
+test_group_sizes (test_shapes_and_certainty.TestHelpers.test_group_sizes) ... ok
+test_matched_renames_groups (test_shapes_and_certainty.TestHelpers.test_matched_renames_groups) ... ok
+test_same_seed_same_data (test_shapes_and_certainty.TestHelpers.test_same_seed_same_data) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.077s
+Ran 18 tests in 0.280s
 
 OK

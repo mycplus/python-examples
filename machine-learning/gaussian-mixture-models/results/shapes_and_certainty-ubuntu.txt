@@ -1,0 +1,45 @@
+== shapes
+  round, equal width: {'k-means': 0.897, 'spherical': 0.892, 'diag': 0.89, 'tied': 0.891, 'full': 0.888}
+  round, different width: {'k-means': 0.803, 'spherical': 0.903, 'diag': 0.891, 'tied': 0.782, 'full': 0.888}
+  long and tilted: {'k-means': 0.238, 'spherical': 0.081, 'diag': 0.132, 'tied': 0.646, 'full': 0.645}
+  one large, two small: {'k-means': 0.449, 'spherical': 0.86, 'diag': 0.776, 'tied': 0.873, 'full': 0.727}
+  skewed: {'k-means': 0.878, 'spherical': 0.858, 'diag': 0.838, 'tied': 0.877, 'full': 0.839}
+  half circles: {'k-means': 0.245, 'spherical': 0.243, 'diag': 0.495, 'tied': 0.492, 'full': 0.488}
+== number_of_groups
+  round, equal width: {'3': 20}
+  round, different width: {'3': 20}
+  long and tilted: {'3': 7, '4': 7, '5': 5, '6': 1}
+  one large, two small: {'2': 20}
+  skewed: {'4': 1, '5': 3, '6': 7, '7': 9}
+  half circles: {'6': 1, '7': 19}
+  no groups: {'1': 20}
+== certainty
+  round, different width: {'mean probability': 0.973, 'share right': 0.961, '0.0 to 0.7': {'rows': 133, 'mean probability': 0.6, 'share right': 0.541}, '0.7 to 0.9': {'rows': 284, 'mean probability': 0.819, 'share right': 0.757}, '0.9 to 0.99': {'rows': 1465, 'mean probability': 0.968, 'share right': 0.952}, '0.99 to 1.0': {'rows': 4118, 'mean probability': 0.998, 'share right': 0.992}}
+  skewed: {'mean probability': 0.989, 'share right': 0.943, '0.0 to 0.7': {'rows': 72, 'mean probability': 0.609, 'share right': 0.583}, '0.7 to 0.9': {'rows': 139, 'mean probability': 0.82, 'share right': 0.626}, '0.9 to 0.99': {'rows': 349, 'mean probability': 0.963, 'share right': 0.788}, '0.99 to 1.0': {'rows': 5440, 'mean probability': 1.0, 'share right': 0.965}}
+  breast cancer, diag: {'mean probability': 0.996, 'share right': 0.912, '0.0 to 0.7': {'rows': 2, 'mean probability': 0.592, 'share right': 0.5}, '0.7 to 0.9': {'rows': 6, 'mean probability': 0.831, 'share right': 0.667}, '0.9 to 0.99': {'rows': 6, 'mean probability': 0.954, 'share right': 0.5}, '0.99 to 1.0': {'rows': 555, 'mean probability': 1.0, 'share right': 0.921}}
+  breast cancer, full: {'mean probability': 1.0, 'share right': 0.94, '0.9 to 0.99': {'rows': 6, 'mean probability': 0.966, 'share right': 0.667}, '0.99 to 1.0': {'rows': 563, 'mean probability': 1.0, 'share right': 0.943}}
+== real_tables
+  iris, raw: {'rows': 150, 'columns': 4, 'k-means': 0.73, 'spherical': {'ari': 0.73, 'bic': 854, 'parameters': 17, 'best k': 7}, 'diag': {'ari': 0.759, 'bic': 745, 'parameters': 26, 'best k': 6}, 'tied': {'ari': 0.886, 'bic': 634, 'parameters': 24, 'best k': 6}, 'full': {'ari': 0.904, 'bic': 581, 'parameters': 44, 'best k': 2}}
+  iris, standardised: {'rows': 150, 'columns': 4, 'k-means': 0.62, 'spherical': {'ari': 0.62, 'bic': 1227, 'parameters': 17, 'best k': 7}, 'diag': {'ari': 0.818, 'bic': 965, 'parameters': 26, 'best k': 6}, 'tied': {'ari': 0.904, 'bic': 854, 'parameters': 24, 'best k': 5}, 'full': {'ari': 0.904, 'bic': 802, 'parameters': 44, 'best k': 2}}
+  wine, raw: {'rows': 178, 'columns': 13, 'k-means': 0.371, 'spherical': {'ari': 0.394, 'bic': 22679, 'parameters': 44, 'best k': 7}, 'diag': {'ari': 0.915, 'bic': 7003, 'parameters': 80, 'best k': 4}, 'tied': {'ari': 0.83, 'bic': 7047, 'parameters': 132, 'best k': 5}, 'full': {'ari': 0.607, 'bic': 7461, 'parameters': 314, 'best k': 2}}
+  wine, standardised: {'rows': 178, 'columns': 13, 'k-means': 0.897, 'spherical': {'ari': 0.879, 'bic': 5709, 'parameters': 44, 'best k': 7}, 'diag': {'ari': 0.915, 'bic': 5543, 'parameters': 80, 'best k': 4}, 'tied': {'ari': 0.912, 'bic': 5573, 'parameters': 132, 'best k': 6}, 'full': {'ari': 0.88, 'bic': 5806, 'parameters': 314, 'best k': 2}}
+  breast cancer, raw: {'rows': 569, 'columns': 30, 'k-means': 0.491, 'spherical': {'ari': 0.664, 'bic': 185549, 'parameters': 63, 'best k': 7}, 'diag': {'ari': 0.678, 'bic': -7340, 'parameters': 121, 'best k': 7}, 'tied': {'ari': 0.42, 'bic': -33707, 'parameters': 526, 'best k': 6}, 'full': {'ari': 0.812, 'bic': -38148, 'parameters': 991, 'best k': 2}}
+  breast cancer, standardised: {'rows': 569, 'columns': 30, 'k-means': 0.654, 'spherical': {'ari': 0.551, 'bic': 40562, 'parameters': 63, 'best k': 7}, 'diag': {'ari': 0.678, 'bic': 37877, 'parameters': 121, 'best k': 7}, 'tied': {'ari': 0.705, 'bic': 11299, 'parameters': 526, 'best k': 7}, 'full': {'ari': 0.774, 'bic': 6094, 'parameters': 991, 'best k': 5}}
+== starts
+  kmeans, 1: {'ari': 0.444, 'above 0.8': 3, 'draws': 20}
+  kmeans, 5: {'ari': 0.645, 'above 0.8': 7, 'draws': 20}
+  kmeans, 30: {'ari': 0.766, 'above 0.8': 12, 'draws': 20}
+  k-means++, 1: {'ari': 0.361, 'above 0.8': 4, 'draws': 20}
+  k-means++, 5: {'ari': 0.77, 'above 0.8': 12, 'draws': 20}
+  k-means++, 30: {'ari': 0.925, 'above 0.8': 18, 'draws': 20}
+  random_from_data, 1: {'ari': 0.678, 'above 0.8': 8, 'draws': 20}
+  random_from_data, 5: {'ari': 0.88, 'above 0.8': 17, 'draws': 20}
+  random_from_data, 30: {'ari': 0.951, 'above 0.8': 20, 'draws': 20}
+  number of groups by BIC with random_from_data, 30: {'3': 19, '4': 1}
+== repeated_rows
+  3 components: {'bic': 2361, 'narrowest standard deviation': 0.76, 'rows in it': 98}
+  4 components: {'bic': 1815, 'narrowest standard deviation': 0.001, 'rows in it': 20}
+== timing (varies from run to run)
+  k-means: {'seconds': 0.1, 'steps': 27}
+  mixture, full: {'seconds': 1.7, 'steps': 8}
+  mixture, diag: {'seconds': 0.4, 'steps': 4}

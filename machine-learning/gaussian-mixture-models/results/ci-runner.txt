@@ -1,0 +1,10 @@
+GitHub Actions, workflow gaussian-mixture, run 51205703203, commit a1e508f, 2026-12-23 (before shapes_and_certainty.py was added)
+All six jobs passed: ruff, 10 tests, bounds check
+
+job           os              python
+158159488850  ubuntu-24.04    3.12
+158159488578  ubuntu-24.04    3.13
+158159488733  ubuntu-24.04    3.14
+158159488208  windows-latest  3.12
+158159489332  windows-latest  3.13
+158159488767  windows-latest  3.14
