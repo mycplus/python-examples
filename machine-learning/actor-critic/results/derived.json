@@ -1,0 +1,96 @@
+{
+  "checkpoint_mean": {
+    "one_step": {
+      "500": {
+        "value": 0.0988,
+        "goal": 0.9899,
+        "critic_mae": 0.0876
+      },
+      "1000": {
+        "value": 0.0991,
+        "goal": 0.9874,
+        "critic_mae": 0.0665
+      },
+      "1500": {
+        "value": 0.0991,
+        "goal": 0.9874,
+        "critic_mae": 0.0719
+      },
+      "2000": {
+        "value": 0.0991,
+        "goal": 0.9874,
+        "critic_mae": 0.0712
+      }
+    },
+    "four_step": {
+      "500": {
+        "value": 0.0745,
+        "goal": 0.988,
+        "critic_mae": 0.0771
+      },
+      "1000": {
+        "value": 0.0972,
+        "goal": 0.9853,
+        "critic_mae": 0.0834
+      },
+      "1500": {
+        "value": 0.099,
+        "goal": 0.9888,
+        "critic_mae": 0.0662
+      },
+      "2000": {
+        "value": 0.0992,
+        "goal": 0.9875,
+        "critic_mae": 0.069
+      }
+    },
+    "monte_carlo": {
+      "500": {
+        "value": -0.0649,
+        "goal": 0.9877,
+        "critic_mae": 0.1143
+      },
+      "1000": {
+        "value": 0.0986,
+        "goal": 0.9911,
+        "critic_mae": 0.1127
+      },
+      "1500": {
+        "value": 0.0988,
+        "goal": 0.9899,
+        "critic_mae": 0.0997
+      },
+      "2000": {
+        "value": 0.0987,
+        "goal": 0.9911,
+        "critic_mae": 0.0954
+      }
+    },
+    "q_reference": {
+      "500": {
+        "value": 0.0977,
+        "goal": 0.9968
+      },
+      "1000": {
+        "value": 0.097,
+        "goal": 0.9995
+      },
+      "1500": {
+        "value": 0.0977,
+        "goal": 0.9994
+      },
+      "2000": {
+        "value": 0.0975,
+        "goal": 0.9995
+      }
+    }
+  },
+  "spans": {
+    "actor_critic_value_span": 0.0005,
+    "actor_critic_success_span": 0.0037,
+    "q_value_gap_min": 0.0012,
+    "q_value_gap_max": 0.0017,
+    "q_success_gap_min": 0.0084,
+    "q_success_gap_max": 0.0121
+  }
+}

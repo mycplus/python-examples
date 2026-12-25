@@ -1,0 +1,108 @@
+name: actor-critic
+
+on:
+  push:
+    paths: ['machine-learning/actor-critic/**', '.github/workflows/actor-critic.yml']
+  pull_request:
+    paths: ['machine-learning/actor-critic/**', '.github/workflows/actor-critic.yml']
+
+defaults:
+  run:
+    working-directory: machine-learning/actor-critic
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: machine-learning/actor-critic/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Run the actor-critic experiment
+        run: python ac_lab.py --out results/ac.json
+      - name: Hand check
+        run: python hand_check.py
+      - name: Derived aggregates
+        run: python derived.py
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Floor, horizon, critic and hand bounds
+        run: |
+          python - <<'PY'
+          import json
+          import statistics
+
+          data = json.load(open("results/ac.json", encoding="utf-8"))
+          hand = json.load(open("results/hand.json", encoding="utf-8"))
+          derived = json.load(open("results/derived.json", encoding="utf-8"))
+
+          assert data["settings"]["seeds"] == list(range(10))
+          assert data["settings"]["episodes"] == 2000 and data["settings"]["alpha"] == 0.05 and data["settings"]["beta"] == 0.1
+          assert data["settings"]["gamma"] == 0.9 and data["settings"]["max_steps"] == 100
+          assert data["settings"]["exact_value"] == 0.102 and data["settings"]["exact_goal"] == 0.9767
+          assert len(data["q_reference"]) == 10
+          for name in ("one_step", "four_step", "monte_carlo"):
+              assert len(data["runs"][name]) == 10
+              for row in data["runs"][name]:
+                  assert list(row["progress"]) == ["500", "1000", "1500", "2000"]
+
+          s = data["summary"]
+          one, four, mc, q = s["one_step"], s["four_step"], s["monte_carlo"], s["q_reference"]
+          assert (one["value"]["mean"], one["value"]["sd"], one["value"]["min"], one["value"]["max"]) == (0.0991, 0.0002, 0.0986, 0.0992)
+          assert (one["goal"]["mean"], one["goal"]["sd"], one["match"]["mean"], one["match"]["sd"]) == (0.9874, 0.0005, 0.9, 0.0192)
+          assert (four["value"]["mean"], four["value"]["sd"], four["goal"]["mean"], four["goal"]["sd"], four["match"]["mean"]) == (0.0992, 0.0, 0.9875, 0.0, 0.8545)
+          assert (mc["value"]["mean"], mc["goal"]["mean"], mc["goal"]["max"], mc["match"]["mean"]) == (0.0987, 0.9911, 1.0, 0.8091)
+          assert (one["entropy"]["mean"], four["entropy"]["mean"], mc["entropy"]["mean"]) == (0.8042, 0.8146, 0.8195)
+          assert (one["train_return_last100"]["mean"], four["train_return_last100"]["mean"], mc["train_return_last100"]["mean"]) == (0.0254, 0.0272, 0.0216)
+          assert (one["critic_mae"]["mean"], four["critic_mae"]["mean"], mc["critic_mae"]["mean"]) == (0.0712, 0.069, 0.0954)
+          assert (one["critic_start"]["mean"], four["critic_start"]["mean"], mc["critic_start"]["mean"]) == (0.0315, 0.0384, 0.0466)
+          assert (one["exact_policy_start"]["mean"], four["exact_policy_start"]["mean"], mc["exact_policy_start"]["mean"]) == (0.0268, 0.0246, 0.0206)
+          assert (one["seeds_above_95"], four["seeds_above_95"], mc["seeds_above_95"], q["seeds_above_95"]) == (10, 10, 10, 10)
+          assert (q["value"]["mean"], q["value"]["sd"], q["goal"]["mean"], q["match"]["mean"]) == (0.0975, 0.0007, 0.9995, 0.8318)
+          assert "entropy" not in q and "critic_mae" not in q
+
+          p = data["paired"]
+          a = p["one_step_minus_monte_carlo"]
+          assert (a["match"]["mean_diff"], a["match"]["left_wins"], a["match"]["ties"]) == (0.0909, 8, 2)
+          assert (a["critic_mae"]["mean_diff"], a["critic_mae"]["left_wins"], a["critic_mae"]["right_wins"]) == (-0.0241, 0, 10)
+          assert (a["goal"]["left_wins"], a["goal"]["right_wins"], a["goal"]["ties"]) == (1, 4, 5)
+          b = p["one_step_minus_four_step"]
+          assert (b["match"]["left_wins"], b["match"]["right_wins"], b["match"]["ties"]) == (7, 1, 2)
+          assert (b["value"]["right_wins"], b["value"]["ties"]) == (1, 9)
+          c = p["four_step_minus_monte_carlo"]
+          assert (c["critic_mae"]["left_wins"], c["critic_mae"]["right_wins"]) == (1, 9)
+          assert (c["match"]["left_wins"], c["match"]["right_wins"]) == (6, 1)
+
+          prog = derived["checkpoint_mean"]
+          for name in ("one_step", "four_step", "monte_carlo", "q_reference"):
+              rows = data["runs"][name] if name in data["runs"] else data["q_reference"]
+              for cp in ("500", "1000", "1500", "2000"):
+                  expected = round(statistics.mean(row["progress"][cp]["value"] for row in rows), 4)
+                  assert abs(prog[name][cp]["value"] - expected) <= 0.0002
+          assert (prog["one_step"]["500"]["value"], prog["four_step"]["500"]["value"], prog["monte_carlo"]["500"]["value"], prog["q_reference"]["2000"]["value"]) == (0.0988, 0.0745, -0.0649, 0.0975)
+          assert (prog["one_step"]["500"]["critic_mae"], prog["four_step"]["500"]["critic_mae"], prog["monte_carlo"]["500"]["critic_mae"]) == (0.0876, 0.0771, 0.1143)
+          spans = derived["spans"]
+          assert (spans["actor_critic_value_span"], spans["actor_critic_success_span"]) == (0.0005, 0.0037)
+          assert (spans["q_value_gap_min"], spans["q_value_gap_max"], spans["q_success_gap_min"], spans["q_success_gap_max"]) == (0.0012, 0.0017, 0.0084, 0.0121)
+
+          nonterminal, terminal = hand["nonterminal"], hand["terminal"]
+          assert (nonterminal["target"], nonterminal["delta"], nonterminal["new_value_s"]) == (0.14, 0.04, 0.104)
+          assert (nonterminal["update_chosen_logit"], nonterminal["update_other_logit"]) == (0.0008, -0.0008)
+          assert (terminal["target"], terminal["delta"], terminal["new_value_s"]) == (-0.04, -0.14, 0.086)
+          assert (terminal["update_chosen_logit"], terminal["update_other_logit"]) == (-0.0028, 0.0028)
+          assert hand["actor_scores"] == {"theta_A_if_A": 0.4, "theta_A_if_B": -0.6, "theta_B_if_A": -0.4, "theta_B_if_B": 0.6}
+          print("ac bounds ok", one["value"]["mean"], four["critic_mae"]["mean"], mc["critic_mae"]["mean"], q["goal"]["mean"])
+          PY

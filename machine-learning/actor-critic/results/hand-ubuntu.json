@@ -1,0 +1,38 @@
+{
+  "gamma": 0.9,
+  "p_a": 0.6,
+  "p_b": 0.4,
+  "alpha": 0.05,
+  "beta": 0.1,
+  "nonterminal": {
+    "reward": -0.04,
+    "value_s": 0.1,
+    "value_next": 0.2,
+    "target": 0.14,
+    "delta": 0.04,
+    "new_value_s": 0.104,
+    "chosen": "A",
+    "chosen_score": 0.4,
+    "update_chosen_logit": 0.0008,
+    "update_other_logit": -0.0008
+  },
+  "terminal": {
+    "reward": -0.04,
+    "value_s": 0.1,
+    "value_next": 0.0,
+    "target": -0.04,
+    "delta": -0.14,
+    "new_value_s": 0.086,
+    "chosen": "A",
+    "chosen_score": 0.4,
+    "update_chosen_logit": -0.0028,
+    "update_other_logit": 0.0028
+  },
+  "actor_scores": {
+    "theta_A_if_A": 0.4,
+    "theta_A_if_B": -0.6,
+    "theta_B_if_A": -0.4,
+    "theta_B_if_B": 0.6
+  },
+  "notes": "For chosen A, theta_A gets 1-pA=0.4 and theta_B gets -pB=-0.4. For chosen B, theta_A gets -pA=-0.6 and theta_B gets 1-pB=0.6. Both hand rows choose A, including the terminal row with delta=-0.14."
+}
