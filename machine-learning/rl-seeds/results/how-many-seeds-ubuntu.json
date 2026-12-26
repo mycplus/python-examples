@@ -1,0 +1,226 @@
+{
+  "runs_per_method": 400,
+  "pool": {
+    "lambda 0": {
+      "mean": 370.9,
+      "median": 500.0,
+      "middle_half_mean": 428.1,
+      "sd": 164.6,
+      "solved": 0.5775
+    },
+    "lambda 0.5": {
+      "mean": 450.6,
+      "median": 500.0,
+      "middle_half_mean": 500.0,
+      "sd": 120.7,
+      "solved": 0.8475
+    },
+    "lambda 0.95": {
+      "mean": 489.2,
+      "median": 500.0,
+      "middle_half_mean": 500.0,
+      "sd": 60.6,
+      "solved": 0.9675
+    },
+    "REINFORCE": {
+      "mean": 481.5,
+      "median": 500.0,
+      "middle_half_mean": 500.0,
+      "sd": 54.1,
+      "solved": 0.8675
+    }
+  },
+  "wrong_winner": {
+    "lambda 0.95 against lambda 0.5": {
+      "1": {
+        "wrong": 0.0325,
+        "tie": 0.7991,
+        "right": 0.1684
+      },
+      "3": {
+        "wrong": 0.0787,
+        "tie": 0.5163,
+        "right": 0.405
+      },
+      "5": {
+        "wrong": 0.1057,
+        "tie": 0.3284,
+        "right": 0.5659
+      },
+      "10": {
+        "wrong": 0.1222,
+        "tie": 0.1095,
+        "right": 0.7682
+      },
+      "20": {
+        "wrong": 0.0869,
+        "tie": 0.0125,
+        "right": 0.9005
+      },
+      "50": {
+        "wrong": 0.0175,
+        "tie": 0.0,
+        "right": 0.9825
+      }
+    },
+    "lambda 0.95 against lambda 0": {
+      "1": {
+        "wrong": 0.0284,
+        "tie": 0.5217,
+        "right": 0.4499
+      },
+      "3": {
+        "wrong": 0.0454,
+        "tie": 0.1396,
+        "right": 0.815
+      },
+      "5": {
+        "wrong": 0.037,
+        "tie": 0.0387,
+        "right": 0.9243
+      },
+      "10": {
+        "wrong": 0.0121,
+        "tie": 0.0015,
+        "right": 0.9864
+      },
+      "20": {
+        "wrong": 0.0007,
+        "tie": 0.0,
+        "right": 0.9993
+      },
+      "50": {
+        "wrong": 0.0,
+        "tie": 0.0,
+        "right": 1.0
+      }
+    }
+  },
+  "false_alarm": {
+    "3": {
+      "bars": 0.237,
+      "permutation": 0.0
+    },
+    "5": {
+      "bars": 0.3015,
+      "permutation": 0.003
+    },
+    "10": {
+      "bars": 0.295,
+      "permutation": 0.008
+    },
+    "20": {
+      "bars": 0.203,
+      "permutation": 0.0413
+    },
+    "50": {
+      "bars": 0.1685,
+      "permutation": 0.0493
+    }
+  },
+  "found": {
+    "lambda 0.5": {
+      "3": {
+        "bars": 0.1948,
+        "permutation": 0.0
+      },
+      "5": {
+        "bars": 0.3332,
+        "permutation": 0.0022
+      },
+      "10": {
+        "bars": 0.5373,
+        "permutation": 0.0107
+      },
+      "20": {
+        "bars": 0.6088,
+        "permutation": 0.1123
+      },
+      "50": {
+        "bars": 0.7702,
+        "permutation": 0.5255
+      }
+    },
+    "lambda 0": {
+      "3": {
+        "bars": 0.509,
+        "permutation": 0.0
+      },
+      "5": {
+        "bars": 0.7442,
+        "permutation": 0.0858
+      },
+      "10": {
+        "bars": 0.8578,
+        "permutation": 0.4308
+      },
+      "20": {
+        "bars": 0.9667,
+        "permutation": 0.8582
+      },
+      "50": {
+        "bars": 0.9992,
+        "permutation": 0.998
+      }
+    }
+  },
+  "coverage": {
+    "3": 0.3665,
+    "5": 0.523,
+    "10": 0.782,
+    "20": 0.8998,
+    "50": 0.9285
+  },
+  "best_of": {
+    "lambda 0": {
+      "1": 371.5,
+      "3": 483.4,
+      "5": 497.6,
+      "10": 500.0
+    },
+    "lambda 0.5": {
+      "1": 450.5,
+      "3": 499.1,
+      "5": 500.0,
+      "10": 500.0
+    },
+    "lambda 0.95": {
+      "1": 489.1,
+      "3": 500.0,
+      "5": 500.0,
+      "10": 500.0
+    }
+  },
+  "cliff": {
+    "2000 agents, one seed": {
+      "rate": 0.844,
+      "interval": [
+        0.827,
+        0.859
+      ]
+    },
+    "50 agents, one seed each": {
+      "rate": 0.92,
+      "interval": [
+        0.812,
+        0.968
+      ]
+    },
+    "40 batches of 50": {
+      "mean": 0.8205,
+      "lowest": 0.72,
+      "highest": 0.92,
+      "sd": 0.0501,
+      "sd_if_independent": 0.0513
+    },
+    "same seed, two algorithms": {
+      "correlation": 0.146,
+      "sd_of_difference": 5.613,
+      "sd_if_independent": 6.055
+    },
+    "50 of 50": [
+      0.929,
+      1.0
+    ]
+  }
+}

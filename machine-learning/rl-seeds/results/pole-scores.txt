@@ -1,0 +1,4 @@
+lambda 0.95: mean 489.2, 387 of 400 at 475 or more (306 s)
+lambda 0: mean 370.9, 231 of 400 at 475 or more (330 s)
+lambda 0.5: mean 450.6, 339 of 400 at 475 or more (304 s)
+REINFORCE: mean 481.5, 347 of 400 at 475 or more (302 s)

@@ -1,4 +1,4 @@
 Ubuntu 24.04.5 LTS
-Python 3.12.3
-pytest 9.0.2
-numpy 2.4.2 pytest 9.0.2
+seeds_lab.py, hand_check.py: Python 3.12.3, numpy 2.4.2
+quick_start.py, how_many_seeds.py: Python 3.13.18, numpy 2.5.5
+pole_scores.py: Python 3.13.18, numpy 2.5.5, torch 2.15.0 (CPU only)
