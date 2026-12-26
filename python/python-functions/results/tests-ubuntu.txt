@@ -8,8 +8,20 @@ test_hits_and_timing (test_functions.TestMeasurements.test_hits_and_timing) ... 
 test_mutable_defaults_and_counter (test_functions.TestMeasurements.test_mutable_defaults_and_counter) ... ok
 test_order_and_trace (test_functions.TestMeasurements.test_order_and_trace) ... ok
 test_repeat_and_counter_decorator (test_functions.TestMeasurements.test_repeat_and_counter_decorator) ... ok
+test_registry_returns_the_function_unchanged (test_traps.TestDecorators.test_registry_returns_the_function_unchanged) ... ok
+test_retry_gives_up_and_lets_other_errors_through (test_traps.TestDecorators.test_retry_gives_up_and_lets_other_errors_through) ... ok
+test_timer_reports_when_the_function_fails (test_traps.TestDecorators.test_timer_reports_when_the_function_fails) ... ok
+test_timer_waits_for_async_functions (test_traps.TestDecorators.test_timer_waits_for_async_functions) ... ok
+test_cache_does_not_help_with_depth (test_traps.TestTraps.test_cache_does_not_help_with_depth) ... ok
+test_cache_keys_depend_on_the_way_of_calling (test_traps.TestTraps.test_cache_keys_depend_on_the_way_of_calling) ... ok
+test_cached_list_is_shared (test_traps.TestTraps.test_cached_list_is_shared) ... ok
+test_cached_method_keeps_the_object (test_traps.TestTraps.test_cached_method_keeps_the_object) ... ok
+test_default_list_grows (test_traps.TestTraps.test_default_list_grows) ... ok
+test_loop_agrees_with_the_known_value (test_traps.TestTraps.test_loop_agrees_with_the_known_value) ... ok
+test_simple_timer_misses_async_and_generators (test_traps.TestTraps.test_simple_timer_misses_async_and_generators) ... ok
+test_stacking (test_traps.TestTraps.test_stacking) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.004s
+Ran 22 tests in 0.365s
 
 OK

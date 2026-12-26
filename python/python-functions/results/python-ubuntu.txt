@@ -1,2 +1,3 @@
 Ubuntu 24.04.5 LTS
-Python 3.12.3
+functions_lab.py, hand_check.py, experiments.py: Python 3.12.3
+decorators.py, traps.py: Python 3.12.13, 3.13.18 and 3.14.6

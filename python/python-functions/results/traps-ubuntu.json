@@ -1,0 +1,57 @@
+{
+  "python": "3.13.18",
+  "timer, milliseconds for 100 ms of work": {
+    "normal": 100.27,
+    "async": 0.01,
+    "generator": 0.0
+  },
+  "mutable default, seen after each call": [
+    [
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "changed cached list": {
+    "second call": [
+      "cat",
+      "dog",
+      "OOPS"
+    ]
+  },
+  "cache keys": {
+    "calls": 5,
+    "body runs": 4
+  },
+  "object still in memory": {
+    "cache on a method": true,
+    "cached_property": false
+  },
+  "deep recursion": {
+    "limit": "1000",
+    "fib(300)": "63 digits",
+    "fib(2000)": "RecursionError"
+  },
+  "timer reports": {
+    "timer above retry": 1,
+    "timer below retry": 3
+  },
+  "wrapper cost, nanoseconds": {
+    "plain call": 40.3,
+    "one wrapper adds": 52.9,
+    "three wrappers add": 155.6
+  },
+  "fib(30), microseconds": {
+    "recursion": 92762,
+    "cached recursion, empty cache": 4.122,
+    "plain loop": 0.615,
+    "answer already in the cache": 0.047
+  }
+}
