@@ -1,0 +1,15 @@
+tree vs flat             100  322 won   6 drawn 172 lost  score 0.650 +- 0.021
+tree vs flat             400  327 won  14 drawn 159 lost  score 0.668 +- 0.021
+tree vs flat            1600  374 won  20 drawn 106 lost  score 0.768 +- 0.019
+tree vs random           100  492 won   0 drawn   8 lost  score 0.984 +- 0.006
+tree vs lookahead 4      100  332 won  22 drawn 146 lost  score 0.686 +- 0.020
+tree vs lookahead 4      400  439 won  21 drawn  40 lost  score 0.899 +- 0.013
+tree vs lookahead 4     1600  467 won  16 drawn  17 lost  score 0.950 +- 0.009
+tree vs lookahead 6      100  287 won  41 drawn 172 lost  score 0.615 +- 0.022
+tree vs lookahead 6      400  409 won  34 drawn  57 lost  score 0.852 +- 0.014
+tree vs lookahead 6     1600  443 won  19 drawn  38 lost  score 0.905 +- 0.013
+c against 1.0            0.0   35 won   1 drawn 464 lost  score 0.071 +- 0.012
+c against 1.0           0.25  192 won  30 drawn 278 lost  score 0.414 +- 0.022
+c against 1.0            0.5  265 won  19 drawn 216 lost  score 0.549 +- 0.021
+c against 1.0            1.4  221 won  25 drawn 254 lost  score 0.467 +- 0.022
+c against 1.0            2.8  206 won  24 drawn 270 lost  score 0.436 +- 0.022
