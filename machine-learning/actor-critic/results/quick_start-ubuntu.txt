@@ -1,0 +1,8 @@
+after  12480 steps: last 20 trips  177 steps
+after  24960 steps: last 20 trips  394 steps
+after  37440 steps: last 20 trips  500 steps
+after  49920 steps: last 20 trips  500 steps
+after  62400 steps: last 20 trips  500 steps
+after  74880 steps: last 20 trips  500 steps
+after  87360 steps: last 20 trips  500 steps
+after  99840 steps: last 20 trips  500 steps

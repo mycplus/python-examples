@@ -8,6 +8,9 @@ Companion code for [Actor-Critic Methods: Combining Value and Policy Learning](h
 | `rl_core.py` | RL02 5x5 floor and exact evaluation |
 | `derived.py` | Checkpoint means, critic averages and spans from `results/ac.json` |
 | `hand_check.py` | One-step nonterminal and terminal advantage, critic update and actor logit updates |
+| `quick_start.py` | The program from the article: an actor and a critic learn to balance a pole, one agent, about half a minute |
+| `two_networks.py` | 20 agents on the pole: how far to look ahead, how often to train the critic, reusing a batch with and without a limit (PPO), and REINFORCE without a critic. About three minutes |
+| `tests/test_two_networks.py` | 5 tests for the advantage calculation, small runs and the stored results |
 | `tests/test_ac.py` | 10 tests for hand updates, evaluation, deterministic small runs, captures and derived aggregates |
 | `summarize_results.py` | Compares Windows and Ubuntu captures; writes `summary.json` |
 | `run_all.ps1` | Windows check: environment, tests, ruff, hand check, experiment, derived, summary |
@@ -19,11 +22,13 @@ Companion code for [Actor-Critic Methods: Combining Value and Policy Learning](h
 python ac_lab.py --out results/ac.json
 python hand_check.py
 python derived.py
+python quick_start.py
+python two_networks.py
 python -m pytest -q
 python summarize_results.py
 ```
 
-The full experiment takes about a minute and a half. It uses NumPy 2.4.2 and pytest 9.0.2. On Windows, `.\run_all.ps1` runs everything; set `$env:PYTHON` if the global `python` is not the interpreter you want.
+The full experiment takes about a minute and a half. It uses NumPy 2.4.2, PyTorch 2.15.0 (for `quick_start.py` and `two_networks.py`) and pytest 9.0.2. On Windows, `.\run_all.ps1` runs everything; set `$env:PYTHON` if the global `python` is not the interpreter you want.
 
 ## Measured result
 
@@ -33,5 +38,5 @@ The full experiment takes about a minute and a half. It uses NumPy 2.4.2 and pyt
 
 - Runs on Python 3.12, 3.13 and 3.14, on Linux and Windows.
 - `ruff check` is clean.
-- 10 tests pass.
+- 15 tests pass.
 - Bounds check floor summaries, critic values and MAE, checkpoints, paired comparisons, spans, Q reference and hand values.

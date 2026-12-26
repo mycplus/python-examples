@@ -1,0 +1,5 @@
+quick_start.py with four seeds: average length of the last 20 trips at each printed line
+seed 0: 177 394 500 500 500 500 500 500 
+seed 1: 214 454 476 451 500 500 500 500 
+seed 2: 178 147 348 500 500 500 500 500 
+seed 3: 107 374 500 500 500 500 500 500 

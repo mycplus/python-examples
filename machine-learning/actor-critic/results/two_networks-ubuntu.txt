@@ -1,0 +1,63 @@
+== no critic (REINFORCE)
+  mean at the end: 496
+  agents at 475 or more: 19
+  sorted: [422, 493, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  first check with a mean of 475 or more: 80000
+  mean score every 5,000 steps: [323, 346, 379, 384, 407, 411, 449, 465, 471, 458, 451, 454, 470, 470, 462, 476, 488, 496, 496, 496]
+  (13 seconds)
+== trust 0, one step
+  mean at the end: 356
+  agents at 475 or more: 10
+  sorted: [14, 103, 147, 183, 185, 213, 226, 259, 370, 433, 488, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  first check with a mean of 475 or more: None
+  mean score every 5,000 steps: [72, 101, 202, 274, 288, 309, 273, 246, 316, 367, 354, 414, 344, 357, 331, 318, 342, 404, 350, 357]
+  (14 seconds)
+== trust 0.5
+  mean at the end: 441
+  agents at 475 or more: 16
+  sorted: [119, 180, 246, 286, 496, 499, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  first check with a mean of 475 or more: None
+  mean score every 5,000 steps: [104, 194, 250, 310, 380, 418, 394, 408, 360, 366, 433, 435, 429, 414, 419, 452, 432, 425, 412, 442]
+  (14 seconds)
+== trust 0.95
+  mean at the end: 481
+  agents at 475 or more: 19
+  sorted: [119, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  first check with a mean of 475 or more: 30000
+  mean score every 5,000 steps: [306, 271, 290, 406, 444, 490, 500, 500, 500, 500, 500, 498, 494, 481, 466, 475, 482, 485, 480, 481]
+  (14 seconds)
+== trust 1
+  mean at the end: 500
+  agents at 475 or more: 20
+  sorted: [500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  first check with a mean of 475 or more: 35000
+  mean score every 5,000 steps: [323, 259, 308, 339, 419, 428, 500, 500, 500, 485, 486, 500, 494, 492, 484, 450, 484, 469, 460, 500]
+  (15 seconds)
+== critic trained once per batch
+  mean at the end: 468
+  agents at 475 or more: 18
+  sorted: [132, 238, 480, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  first check with a mean of 475 or more: 60000
+  mean score every 5,000 steps: [209, 253, 250, 267, 323, 364, 404, 378, 389, 460, 471, 484, 466, 481, 486, 482, 485, 484, 454, 467]
+  (8 seconds)
+== 128 steps, one pass
+  mean at the end: 500
+  agents at 475 or more: 20
+  sorted: [500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  first check with a mean of 475 or more: 60000
+  mean score every 5,000 steps: [184, 323, 293, 320, 323, 377, 356, 362, 399, 424, 446, 486, 472, 500, 500, 500, 500, 500, 500, 500]
+  (19 seconds)
+== 128 steps, ten passes
+  mean at the end: 46
+  agents at 475 or more: 0
+  sorted: [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 219, 254, 288]
+  first check with a mean of 475 or more: None
+  mean score every 5,000 steps: [170, 294, 252, 136, 151, 132, 164, 94, 56, 67, 95, 63, 76, 62, 73, 30, 29, 33, 37, 47]
+  (47 seconds)
+== 128 steps, ten passes, limited (PPO)
+  mean at the end: 500
+  agents at 475 or more: 20
+  sorted: [500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  first check with a mean of 475 or more: 25000
+  mean score every 5,000 steps: [298, 347, 448, 473, 477, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  (30 seconds)
