@@ -1,0 +1,6 @@
+runs in the file: 0
+  1 neighbours: 87.9% on average, 81.0% to 92.5%
+  5 neighbours: 90.8% on average, 86.0% to 94.5%
+ 15 neighbours: 91.9% on average, 87.0% to 95.5%
+ 45 neighbours: 89.6% on average, 86.0% to 93.0%
+135 neighbours: 78.3% on average, 74.5% to 83.0%

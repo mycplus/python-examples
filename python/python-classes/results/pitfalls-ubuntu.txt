@@ -1,0 +1,33 @@
+python: 3.12.13
+field without annotation: {'repr': "missing_annotation.<locals>.Run(model='b')", 'tags of the other run': ['best']}
+types are not checked: {'accepted': "Settings(model='tree', layers=(64, 32), rate='0.1')"}
+tuple after JSON: {'before': '(64, 32)', 'after': '[64, 32]', 'equal': False, 'hash': "unhashable type: 'list'"}
+nested dataclass after JSON: {'settings after': 'dict', 'equal': False}
+frozen object with a list: {'members': ['changed anyway']}
+invalid value after creation: {'score': 90}
+three starts of Python: {'different hash values': 3, 'different keys': 1, 'key': 'defc189a'}
+equal with the same nan: True
+cost: {'normal class': {'bytes': 88, 'ns': 162}, 'dataclass': {'bytes': 88, 'ns': 161}, 'dataclass, slots': {'bytes': 56, 'ns': 154}, 'dataclass, frozen': {'bytes': 88, 'ns': 409}, 'namedtuple': {'bytes': 72, 'ns': 225}, 'dictionary': {'bytes': 184, 'ns': 111}}
+
+python: 3.13.18
+field without annotation: {'repr': "missing_annotation.<locals>.Run(model='b')", 'tags of the other run': ['best']}
+types are not checked: {'accepted': "Settings(model='tree', layers=(64, 32), rate='0.1')"}
+tuple after JSON: {'before': '(64, 32)', 'after': '[64, 32]', 'equal': False, 'hash': "unhashable type: 'list'"}
+nested dataclass after JSON: {'settings after': 'dict', 'equal': False}
+frozen object with a list: {'members': ['changed anyway']}
+invalid value after creation: {'score': 90}
+three starts of Python: {'different hash values': 3, 'different keys': 1, 'key': 'defc189a'}
+equal with the same nan: False
+cost: {'normal class': {'bytes': 96, 'ns': 108}, 'dataclass': {'bytes': 96, 'ns': 112}, 'dataclass, slots': {'bytes': 56, 'ns': 151}, 'dataclass, frozen': {'bytes': 96, 'ns': 458}, 'namedtuple': {'bytes': 72, 'ns': 230}, 'dictionary': {'bytes': 184, 'ns': 102}}
+
+python: 3.14.6
+field without annotation: {'repr': "missing_annotation.<locals>.Run(model='b')", 'tags of the other run': ['best']}
+types are not checked: {'accepted': "Settings(model='tree', layers=(64, 32), rate='0.1')"}
+tuple after JSON: {'before': '(64, 32)', 'after': '[64, 32]', 'equal': False, 'hash': "unhashable type: 'list'"}
+nested dataclass after JSON: {'settings after': 'dict', 'equal': False}
+frozen object with a list: {'members': ['changed anyway']}
+invalid value after creation: {'score': 90}
+three starts of Python: {'different hash values': 3, 'different keys': 1, 'key': 'defc189a'}
+equal with the same nan: False
+cost: {'normal class': {'bytes': 96, 'ns': 107}, 'dataclass': {'bytes': 96, 'ns': 109}, 'dataclass, slots': {'bytes': 56, 'ns': 99}, 'dataclass, frozen': {'bytes': 96, 'ns': 315}, 'namedtuple': {'bytes': 80, 'ns': 229}, 'dictionary': {'bytes': 184, 'ns': 101}}
+
