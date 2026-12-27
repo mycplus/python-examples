@@ -1,0 +1,24 @@
+k-nearest neighbours {'scaled': 0.7512, 'not scaled': 0.6433}
+support vector machine {'scaled': 0.7657, 'not scaled': 0.5609}
+logistic regression {'scaled': 0.7941, 'not scaled': 0.7941}
+random forest {'scaled': 0.7764, 'not scaled': 0.7764}
+gradient boosting {'scaled': 0.7427, 'not scaled': 0.7427}
+k-nearest neighbours {'median and flag': 0.7512, 'median only': 0.7438}
+support vector machine {'median and flag': 0.7657, 'median only': 0.7454}
+logistic regression {'median and flag': 0.7941, 'median only': 0.7742}
+random forest {'median and flag': 0.7764, 'median only': 0.7738}
+gradient boosting {'median and flag': 0.7427, 'median only': 0.7417}
+k-nearest neighbours {'one-hot': 0.7512, 'numbered': 0.7361, 'target': 0.7671, 'left out': 0.7315}
+support vector machine {'one-hot': 0.7657, 'numbered': 0.723, 'target': 0.7588, 'left out': 0.7204}
+logistic regression {'one-hot': 0.7941, 'numbered': 0.7573, 'target': 0.7913, 'left out': 0.7556}
+random forest {'one-hot': 0.7764, 'numbered': 0.7483, 'target': 0.7659, 'left out': 0.7247}
+gradient boosting {'one-hot': 0.7427, 'numbered': 0.7331, 'target': 0.7309, 'left out': 0.6914}
+settings {'train': 1000, 'test': 5000, 'runs': 20, 'cancelled': 0.342, 'income missing': 0.25, 'cancelled when income is missing': 0.498, 'cancelled when income is known': 0.29}
+scaling {'k-nearest neighbours': {'scaled': 0.7512, 'not scaled': 0.6433}, 'support vector machine': {'scaled': 0.7657, 'not scaled': 0.5609}, 'logistic regression': {'scaled': 0.7941, 'not scaled': 0.7941}, 'random forest': {'scaled': 0.7764, 'not scaled': 0.7764}, 'gradient boosting': {'scaled': 0.7427, 'not scaled': 0.7427}}
+missing income {'k-nearest neighbours': {'median and flag': 0.7512, 'median only': 0.7438}, 'support vector machine': {'median and flag': 0.7657, 'median only': 0.7454}, 'logistic regression': {'median and flag': 0.7941, 'median only': 0.7742}, 'random forest': {'median and flag': 0.7764, 'median only': 0.7738}, 'gradient boosting': {'median and flag': 0.7427, 'median only': 0.7417}}
+city {'k-nearest neighbours': {'one-hot': 0.7512, 'numbered': 0.7361, 'target': 0.7671, 'left out': 0.7315}, 'support vector machine': {'one-hot': 0.7657, 'numbered': 0.723, 'target': 0.7588, 'left out': 0.7204}, 'logistic regression': {'one-hot': 0.7941, 'numbered': 0.7573, 'target': 0.7913, 'left out': 0.7556}, 'random forest': {'one-hot': 0.7764, 'numbered': 0.7483, 'target': 0.7659, 'left out': 0.7247}, 'gradient boosting': {'one-hot': 0.7427, 'numbered': 0.7331, 'target': 0.7309, 'left out': 0.6914}}
+neighbours among the 25 closest incomes {'new customers': 3778, 'not scaled': 1.0, 'scaled': 0.1347}
+logistic regression iterations {'scaled': 19, 'not scaled': 640}
+flags {'flags scaled': {'auc': 0.9897, 'accuracy': 0.9542}, 'flags left at 0 and 1': {'auc': 0.9897, 'accuracy': 0.9619}, 'no flags': {'auc': 0.9888, 'accuracy': 0.961}, 'scaled flag values': {'present': -0.31, 'missing': 3.22}}
+leaks {'scaling and medians': {'inside the pipeline': 0.7226, 'on the whole table': 0.7228}, 'average per postcode': {'inside the pipeline': 0.499, 'on the whole table': 0.8152}}
+scaler fitted again {'customers over 60 who cancel': 0.1875, 'predicted with the stored scaler': 0.198, 'predicted with a new scaler': 0.3425, 'one customer scaled alone': [0.0, 0.0]}

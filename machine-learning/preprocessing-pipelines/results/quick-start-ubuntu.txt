@@ -1,0 +1,6 @@
+ age  income  visits    city
+70.0     NaN     6.0 city 07
+57.0 36400.0     3.0 city 19
+49.0 22600.0     6.0 city 13
+columns before and after: 4 34
+chance of cancelling: 0.714

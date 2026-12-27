@@ -26,6 +26,8 @@ Run "Unit tests" @($py, "-m", "pytest", "-q")
 Run "ruff check" @($py, "-m", "ruff", "check", ".")
 Run "hand_check.py" @($py, "hand_check.py")
 Run "preprocess_lab.py" @($py, "preprocess_lab.py", "--out", "results/preprocessing.json")
+Run "quick_start.py" @($py, "quick_start.py")
+Run "what_matters.py" @($py, "what_matters.py", "--out", "results/what-matters-windows.json")
 Run "summarize_results.py" @($py, "summarize_results.py")
 
 [System.IO.File]::WriteAllLines($out, $lines, (New-Object System.Text.UTF8Encoding($false)))
