@@ -34,16 +34,6 @@ def test_cpu_modes_match_serial_and_use_two_workers() -> None:
     assert asyncio_run["distinct_workers"] == 1
 
 
-def test_serial_uses_one_worker() -> None:
-    assert lab.run_once("serial", "wait", tasks=3, wait_delay=0.001)["distinct_workers"] == 1
-    assert lab.run_once("serial", "cpu", tasks=3, cpu_inner=100)["distinct_workers"] == 1
-
-
-def test_asyncio_uses_one_worker() -> None:
-    assert lab.run_once("asyncio", "wait", tasks=5, wait_delay=0.001)["distinct_workers"] == 1
-    assert lab.run_once("asyncio", "cpu", tasks=3, cpu_inner=100)["distinct_workers"] == 1
-
-
 def test_unknown_mode_rejected() -> None:
     try:
         lab.run_once("greenlets", "wait", tasks=2, wait_delay=0.001)

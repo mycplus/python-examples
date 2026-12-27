@@ -1,0 +1,58 @@
+{
+  "python": "3.12.16",
+  "global lock": true,
+  "cores": 4,
+  "200 requests, seconds by number at once": {
+    "threads": {
+      "1": 10.249,
+      "8": 1.3195,
+      "32": 0.3756,
+      "128": 0.1412
+    },
+    "asyncio": {
+      "1": 10.203,
+      "8": 1.313,
+      "32": 0.3716,
+      "128": 0.1285
+    }
+  },
+  "computing with 4 workers, seconds": {
+    "primes in Python": {
+      "one by one": 1.6407,
+      "threads": 1.6946,
+      "processes": 0.5072
+    },
+    "SHA-256 in C, 512 MB": {
+      "one by one": 1.0284,
+      "threads": 0.3052,
+      "processes": 1.4024
+    },
+    "20,000 tiny tasks": {
+      "one by one": 0.0011,
+      "processes": 4.7957,
+      "processes, chunksize=1000": 0.0098
+    }
+  },
+  "start of a pool, milliseconds": {
+    "default": "fork",
+    "fork": 11.2,
+    "spawn": 114.0,
+    "forkserver": 63.7
+  },
+  "ten jobs in asyncio, seconds": {
+    "await asyncio.sleep": 0.1,
+    "time.sleep": 1.0,
+    "asyncio.to_thread": 0.2
+  },
+  "four threads add to one number": {
+    "expected": 800000,
+    "without a lock": 800000,
+    "with a lock": 800000
+  },
+  "eight threads sell tickets": {
+    "seats": 100,
+    "sold without a lock": 107,
+    "sold with a lock": 100
+  },
+  "process pool without a main guard": "works: [0, 1, 4]"
+}

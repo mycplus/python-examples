@@ -1,0 +1,6 @@
+40 answers, one by one        2.01 s
+40 answers, 20 threads        0.11 s
+40 answers, asyncio           0.10 s
+primes, one by one            1.48 s
+primes, 20 threads            0.49 s
+primes, 4 processes           0.56 s

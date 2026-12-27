@@ -1,0 +1,10 @@
+python: 3.14.11
+global lock: False
+cores: 4
+200 requests, seconds by number at once: {'threads': {'1': 10.253, '8': 1.2991, '32': 0.3666, '128': 0.1213}, 'asyncio': {'1': 10.194, '8': 1.308, '32': 0.373, '128': 0.1282}}
+computing with 4 workers, seconds: {'primes in Python': {'one by one': 1.4724, 'threads': 0.4537, 'processes': 0.4206}, 'SHA-256 in C, 512 MB': {'one by one': 1.0239, 'threads': 0.3008, 'processes': 1.9549}, '20,000 tiny tasks': {'one by one': 0.001, 'processes': 1.0626, 'processes, chunksize=1000': 0.0053}}
+start of a pool, milliseconds: {'default': 'forkserver', 'forkserver': 10.5, 'fork': 19.7, 'spawn': 147.6}
+ten jobs in asyncio, seconds: {'await asyncio.sleep': 0.1, 'time.sleep': 1.0, 'asyncio.to_thread': 0.2}
+four threads add to one number: {'expected': 800000, 'without a lock': 275468, 'with a lock': 800000}
+eight threads sell tickets: {'seats': 100, 'sold without a lock': 103, 'sold with a lock': 100}
+process pool without a main guard: fails: RuntimeError: An attempt has been made to start a new process
