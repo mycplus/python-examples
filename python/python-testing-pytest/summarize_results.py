@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -72,6 +73,7 @@ def main() -> None:
     out = RESULTS / ("summary-ubuntu.json" if suffix == "ubuntu" else "summary.json")
     out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "more_tests"], cwd=HERE, check=True)
 
 
 if __name__ == "__main__":

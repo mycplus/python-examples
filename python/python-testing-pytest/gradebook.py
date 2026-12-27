@@ -49,7 +49,7 @@ def drop_lowest(scores: list[float], count: int = 1) -> list[float]:
 def load_scores(path: str | Path) -> list[dict[str, object]]:
     """Read student,score rows from a CSV file, skipping blank lines."""
     path = Path(path)
-    with path.open(newline="", encoding="utf-8") as handle:
+    with path.open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames != ["student", "score"]:
             raise ValueError("CSV header must be student,score")
@@ -79,10 +79,10 @@ def summarize(path: str | Path) -> dict[str, dict[str, object]]:
     result: dict[str, dict[str, object]] = {}
     for name in names:
         values = [float(row["score"]) for row in rows if row["student"] == name]
-        average = mean(values)
+        average = round(mean(values), 2)
         result[name] = {
             "n": len(values),
-            "mean": round(average, 2),
+            "mean": average,
             "letter": letter_grade(average),
             "pass": average >= PASS_MARK,
         }

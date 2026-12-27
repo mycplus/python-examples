@@ -1,0 +1,10 @@
+tests without assertions: 18 of 44 broken versions noticed
+53 tests: 42 of 44 broken versions noticed
+54 tests: 43 of 44 broken versions noticed
+python: 3.13.18
+two bugs in the code, 54 tests: {'result': '54 passed', 'lines': '62 of 62', 'branches': '24 of 24', 'percent': 100.0}
+two bugs in the code, new tests: 3 failed, 1 passed
+no test for the second half of an or: {'result': '53 passed', 'lines': '62 of 62', 'branches': '24 of 24', 'percent': 100.0}
+tests without assertions: {'result': '54 passed', 'lines': '62 of 62', 'branches': '24 of 24', 'percent': 100.0}
+fixture shared by a module: {'both tests': '1 failed, 1 passed', 'second test alone': '1 passed, 1 deselected'}
+broken versions: {'number': 44, 'noticed': {'tests without assertions': 18, '53 tests': 42, '54 tests': 43}, 'missed by 53 tests': ['line 33: not scores or len(scores) != len(weights) -> not scores', "line 58: row.get('student') or '' -> row.get('student')"]}
