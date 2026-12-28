@@ -1,0 +1,3 @@
+0.979 against 0.953
+wins 17, losses 1, ties 2
+p value 0.050

@@ -1,0 +1,221 @@
+{
+  "settings": {
+    "rows": 200,
+    "splits": 20,
+    "tables": 2000
+  },
+  "wine": {
+    "logistic - knn": {
+      "difference": 0.0278,
+      "wins": 14,
+      "losses": 2,
+      "simple p": 0.0027,
+      "corrected p": 0.232,
+      "corrected p, 142 rows": 0.178
+    },
+    "logistic - tree": {
+      "difference": 0.075,
+      "wins": 15,
+      "losses": 0,
+      "simple p": 0.0005,
+      "corrected p": 0.153,
+      "corrected p, 142 rows": 0.108
+    },
+    "knn - tree": {
+      "difference": 0.0472,
+      "wins": 12,
+      "losses": 6,
+      "simple p": 0.0141,
+      "corrected p": 0.345,
+      "corrected p, 142 rows": 0.286
+    }
+  },
+  "equal models": {
+    "higher average": 0.999,
+    "simple t-test": 0.393,
+    "wins and losses": 0.291,
+    "corrected t-test": 0.045,
+    "one split: B ahead": 0.45,
+    "one split: tie": 0.108,
+    "one split: A ahead": 0.442,
+    "all splits: B ahead": 0.491,
+    "true accuracy A": 0.7747,
+    "true accuracy B": 0.7747
+  },
+  "B is better": {
+    "higher average": 0.999,
+    "simple t-test": 0.724,
+    "wins and losses": 0.625,
+    "corrected t-test": 0.266,
+    "one split: B ahead": 0.709,
+    "one split: tie": 0.094,
+    "one split: A ahead": 0.198,
+    "all splits: B ahead": 0.92,
+    "true accuracy A": 0.7747,
+    "true accuracy B": 0.8356
+  },
+  "equal models, 100 splits": {
+    "higher average": 1.0,
+    "simple t-test": 0.72,
+    "wins and losses": 0.656,
+    "corrected t-test": 0.03,
+    "one split: B ahead": 0.462,
+    "one split: tie": 0.098,
+    "one split: A ahead": 0.44,
+    "all splits: B ahead": 0.478,
+    "true accuracy A": 0.7747,
+    "true accuracy B": 0.7747
+  },
+  "B is better, 100 splits": {
+    "higher average": 1.0,
+    "simple t-test": 0.886,
+    "wins and losses": 0.85,
+    "corrected t-test": 0.304,
+    "one split: B ahead": 0.712,
+    "one split: tie": 0.108,
+    "one split: A ahead": 0.18,
+    "all splits: B ahead": 0.948,
+    "true accuracy A": 0.7747,
+    "true accuracy B": 0.8356
+  },
+  "B is better, 1000 rows": {
+    "higher average": 1.0,
+    "simple t-test": 0.992,
+    "wins and losses": 0.982,
+    "corrected t-test": 0.856,
+    "one split: B ahead": 0.916,
+    "one split: tie": 0.024,
+    "one split: A ahead": 0.06,
+    "all splits: B ahead": 1.0,
+    "true accuracy A": 0.7814,
+    "true accuracy B": 0.8413
+  },
+  "tuning": {
+    "svm, default": 0.8731,
+    "svm, tuned": 0.8914,
+    "boosting, default": 0.8905,
+    "boosting, tuned": 0.8951,
+    "svm default beats boosting default": 0,
+    "svm default beats boosting tuned": 0,
+    "svm tuned beats boosting default": 13,
+    "svm tuned beats boosting tuned": 8,
+    "runs": 20,
+    "candidates": 30
+  },
+  "same rows": {
+    "logistic regression": 0.9782,
+    "random forest": 0.9618,
+    "spread, same rows": 0.0188,
+    "spread, separate rows": 0.0226
+  },
+  "tables": {
+    "wine": {
+      "rows": 178,
+      "logistic regression": 0.9917,
+      "k-nearest neighbours": 0.9667,
+      "decision tree": 0.9194,
+      "random forest": 0.9861,
+      "gradient boosting": 0.9722,
+      "p value, best against second": 0.608
+    },
+    "breast cancer": {
+      "rows": 569,
+      "logistic regression": 0.9816,
+      "k-nearest neighbours": 0.964,
+      "decision tree": 0.9281,
+      "random forest": 0.9553,
+      "gradient boosting": 0.9588,
+      "p value, best against second": 0.006
+    },
+    "digits": {
+      "rows": 1797,
+      "logistic regression": 0.9681,
+      "k-nearest neighbours": 0.9722,
+      "decision tree": 0.8439,
+      "random forest": 0.9731,
+      "gradient boosting": 0.9683,
+      "p value, best against second": 0.754
+    },
+    "curved": {
+      "rows": 1000,
+      "logistic regression": 0.8105,
+      "k-nearest neighbours": 0.7515,
+      "decision tree": 0.743,
+      "random forest": 0.8215,
+      "gradient boosting": 0.825,
+      "p value, best against second": 0.751
+    }
+  },
+  "milliseconds": {
+    "logistic regression": {
+      "1000": {
+        "train": 4.21,
+        "predict": 0.69
+      },
+      "10000": {
+        "train": 11.08,
+        "predict": 0.79
+      },
+      "100000": {
+        "train": 129.57,
+        "predict": 0.62
+      }
+    },
+    "k-nearest neighbours": {
+      "1000": {
+        "train": 3.32,
+        "predict": 30.82
+      },
+      "10000": {
+        "train": 12.2,
+        "predict": 73.64
+      },
+      "100000": {
+        "train": 177.57,
+        "predict": 379.77
+      }
+    },
+    "decision tree": {
+      "1000": {
+        "train": 6.41,
+        "predict": 0.37
+      },
+      "10000": {
+        "train": 101.97,
+        "predict": 0.49
+      },
+      "100000": {
+        "train": 1796.12,
+        "predict": 0.7
+      }
+    },
+    "random forest": {
+      "1000": {
+        "train": 545.27,
+        "predict": 54.24
+      },
+      "10000": {
+        "train": 2612.24,
+        "predict": 65.08
+      },
+      "100000": {
+        "train": 37469.29,
+        "predict": 73.92
+      }
+    },
+    "gradient boosting": {
+      "1000": {
+        "train": 224.1,
+        "predict": 5.25
+      },
+      "10000": {
+        "train": 287.89,
+        "predict": 3.71
+      },
+      "100000": {
+        "train": 984.3,
+        "predict": 4.11
+      }
+    }
+  }
+}

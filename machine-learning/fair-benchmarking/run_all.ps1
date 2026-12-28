@@ -26,6 +26,7 @@ Run "Unit tests" @($py, "-m", "pytest", "-q")
 Run "ruff check" @($py, "-m", "ruff", "check", ".")
 Run "hand_check.py" @($py, "hand_check.py")
 Run "benchmark_lab.py" @($py, "benchmark_lab.py", "--out", "results/benchmark.json")
+Run "quick_start.py" @($py, "quick_start.py")
 Run "summarize_results.py" @($py, "summarize_results.py")
 
 [System.IO.File]::WriteAllLines($out, $lines, (New-Object System.Text.UTF8Encoding($false)))
