@@ -1,0 +1,3 @@
+n = 3233, phi = 3120, e = 17, d = 2753
+65 encrypted is 2790
+2790 decrypted is 65
